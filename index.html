@@ -3,394 +3,884 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Mahmoud Mohamed Abdelhafez — Aspiring Data Analyst, Computer Science & AI student, and DEPI Data Analytics trainee.">
+  <title>Mahmoud Mohamed Abdelhafez | Aspiring Data Analyst Portfolio</title>
+  <meta name="description" content="Portfolio of Mahmoud Mohamed Abdelhafez — Aspiring Data Analyst, second-year Computer Science & AI student at Al-Azhar University, and DEPI Data Analytics trainee skilled in Python, SQL, Power BI, Tableau, and Excel.">
+  <meta name="keywords" content="Mahmoud Mohamed Abdelhafez, Aspiring Data Analyst, Junior Data Analyst, Python Data Analysis, SQL Server, Power BI, Tableau, Excel, Data Analytics Portfolio, DEPI, Al-Azhar University">
   <meta name="author" content="Mahmoud Mohamed Abdelhafez">
-  <meta name="theme-color" content="#0b1120">
-  <title>Mahmoud Mohamed Abdelhafez | Aspiring Data Analyst</title>
+  <meta name="theme-color" content="#070f1a">
+  <link rel="canonical" href="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <!-- Open Graph / Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/">
+  <meta property="og:title" content="Mahmoud Mohamed Abdelhafez | Aspiring Data Analyst">
+  <meta property="og:description" content="Real-world Data Analytics projects in Python, SQL Server, Power BI, and Tableau by Mahmoud Mohamed Abdelhafez.">
+  <meta property="og:image" content="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/assets/projects/power-bi-superstore/01_executive_overview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mahmoud Mohamed Abdelhafez | Aspiring Data Analyst">
+  <meta name="twitter:description" content="Portfolio showcasing end-to-end data cleaning, SQL warehousing, EDA, and interactive Power BI & Tableau dashboards.">
+  <meta name="twitter:image" content="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/assets/projects/power-bi-superstore/01_executive_overview.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Mahmoud Mohamed Abdelhafez",
+    "jobTitle": "Aspiring Data Analyst",
+    "url": "https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/",
+    "email": "mailto:mahmoud.m.abdelhafez0@gmail.com",
+    "affiliation": {
+      "@type": "EducationalOrganization",
+      "name": "Faculty of Computers and Artificial Intelligence, Al-Azhar University"
+    },
+    "sameAs": [
+      "https://github.com/Mahmoud-Abdelhafez1",
+      "https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez"
+    ],
+    "knowsAbout": ["Python", "Pandas", "NumPy", "SQL", "SQL Server", "Power BI", "Tableau", "Microsoft Excel", "Data Cleaning", "Exploratory Data Analysis"]
+  }
+  </script>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
   <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="Mahmoud Mohamed home">
-        <span class="brand-mark">M</span>
-        <span>Mahmoud Mohamed</span>
+    <nav class="container nav" aria-label="Primary navigation">
+      <a class="brand" href="#home" aria-label="Mahmoud Mohamed Abdelhafez home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mahmoud Abdelhafez</span>
       </a>
 
-      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav-links">
+        <span class="nav-toggle-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
       </button>
 
-      <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#journey">Journey</a>
-        <a href="#contact">Contact</a>
-      </div>
+      <ul class="nav-links" id="primary-nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#journey">Credentials</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-mobile-only"><a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+        <li class="nav-mobile-only"><a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+      </ul>
 
-      <a class="nav-github" href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noreferrer">
-        GitHub <span aria-hidden="true">↗</span>
-      </a>
+      <div class="nav-actions">
+        <a class="nav-icon-link" href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <a class="nav-icon-link" href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
     </nav>
   </header>
 
-  <main>
-    <section class="hero section" id="home">
+  <main id="main-content">
+    <!-- Hero (Immediate visibility — no scroll-reveal opacity lock above the fold) -->
+    <section class="hero" id="home" aria-labelledby="hero-heading">
       <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span class="status-dot"></span> Open to learning & opportunities</p>
-          <p class="kicker">Computer Science & AI Student · DEPI Data Analytics Trainee</p>
-          <h1>Mahmoud Mohamed<br><span>Abdelhafez</span></h1>
-          <h2>Aspiring Data Analyst</h2>
-          <p class="hero-text">
-            I work with data to clean it, understand it, and turn it into clear insights
-            that can support better decisions.
+        <div class="hero-copy">
+          <p class="hero-eyebrow">
+            <span class="hero-eyebrow-line" aria-hidden="true"></span>
+            Computer Science &amp; AI Student | DEPI Data Analytics
+          </p>
+          <h1 id="hero-heading">Mahmoud Mohamed Abdelhafez</h1>
+          <p class="hero-role">Aspiring Data Analyst</p>
+          <p class="hero-summary">
+            I turn raw data into meaningful insights through analysis, visualization, and business-focused problem solving.
           </p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">View My Projects <span>↓</span></a>
-            <a class="btn btn-ghost" href="#contact">Get In Touch <span>↗</span></a>
+            <a class="btn btn-primary" href="#projects">
+              <span>View My Projects</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+            </a>
+            <a class="btn btn-secondary" href="#contact">
+              <span>Contact Me</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
           </div>
 
-          <div class="quick-links" aria-label="Social links">
-            <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noreferrer">LinkedIn</a>
-            <span>·</span>
-            <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noreferrer">GitHub</a>
-            <span>·</span>
-            <a href="mailto:mahmoud.m.abdelhafez0@gmail.com">Email</a>
+          <div class="hero-social" aria-label="Direct profiles">
+            <a class="social-link" href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              <span>github.com/Mahmoud-Abdelhafez1</span>
+            </a>
+            <a class="social-link" href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+              <span>LinkedIn Profile</span>
+            </a>
+            <a class="social-link" href="mailto:mahmoud.m.abdelhafez0@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+              <span>mahmoud.m.abdelhafez0@gmail.com</span>
+            </a>
           </div>
         </div>
 
-        <div class="hero-visual reveal">
-          <div class="image-frame">
-            <div class="image-grid"></div>
-            <div class="image-outline"></div>
-            <img src="assets/profile.jpg" alt="Mahmoud Mohamed Abdelhafez" class="profile-image">
-            <div class="floating-card card-python">
-              <span class="mini-icon">Py</span>
-              <div><strong>Python</strong><small>Data Analysis</small></div>
+        <div class="hero-visual">
+          <div class="portrait-studio">
+            <div class="portrait-mat">
+              <div class="portrait-canvas">
+                <img src="assets/profile.jpg" width="1024" height="1024" alt="Portrait of Mahmoud Mohamed Abdelhafez, Aspiring Data Analyst">
+              </div>
             </div>
-            <div class="floating-card card-sql">
-              <span class="mini-icon sql">SQL</span>
-              <div><strong>SQL</strong><small>Data & Databases</small></div>
+            <div class="studio-telemetry">
+              <div class="telemetry-top">
+                <span class="telemetry-label">Analytics Telemetry</span>
+                <span class="telemetry-meta tnum">Verified Portfolio</span>
+              </div>
+              <svg class="telemetry-chart" viewBox="0 0 360 44" fill="none" aria-hidden="true">
+                <line x1="0" y1="39" x2="360" y2="39" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+                <rect x="8" y="25" width="20" height="14" rx="2" fill="rgba(45,212,191,0.22)"/>
+                <rect x="44" y="19" width="20" height="20" rx="2" fill="rgba(45,212,191,0.30)"/>
+                <rect x="80" y="23" width="20" height="16" rx="2" fill="rgba(45,212,191,0.25)"/>
+                <rect x="116" y="14" width="20" height="25" rx="2" fill="rgba(45,212,191,0.38)"/>
+                <rect x="152" y="17" width="20" height="22" rx="2" fill="rgba(45,212,191,0.32)"/>
+                <rect x="188" y="10" width="20" height="29" rx="2" fill="rgba(45,212,191,0.44)"/>
+                <rect x="224" y="13" width="20" height="26" rx="2" fill="rgba(45,212,191,0.38)"/>
+                <rect x="260" y="8" width="20" height="31" rx="2" fill="rgba(45,212,191,0.52)"/>
+                <rect x="296" y="10" width="20" height="29" rx="2" fill="rgba(45,212,191,0.48)"/>
+                <rect x="332" y="5" width="20" height="34" rx="2" fill="rgba(45,212,191,0.68)"/>
+                <path d="M18 23 L54 17 L90 21 L126 12 L162 15 L198 8 L234 11 L270 6 L306 8 L342 3" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="126" cy="12" r="2.8" fill="#2dd4bf"/>
+                <circle cx="270" cy="6" r="2.8" fill="#2dd4bf"/>
+                <circle cx="342" cy="3" r="3.2" fill="#eef3f8" stroke="#2dd4bf" stroke-width="1.8"/>
+              </svg>
+              <div class="telemetry-stats">
+                <div class="telemetry-stat">
+                  <strong>7 Repos</strong>
+                  <span>Case Studies</span>
+                </div>
+                <div class="telemetry-stat">
+                  <strong>4 BI &amp; Code</strong>
+                  <span>Core Stacks</span>
+                </div>
+                <div class="telemetry-stat">
+                  <strong>Al-Azhar</strong>
+                  <span>DEPI Track</span>
+                </div>
+              </div>
+              <div class="telemetry-stack" aria-label="Primary toolset">
+                <span>Python</span>
+                <span>SQL Server</span>
+                <span>Power BI</span>
+                <span>Tableau</span>
+                <span>Excel</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-border" id="about">
-      <div class="container two-column">
-        <div class="section-heading reveal">
-          <p class="section-number">01 / ABOUT</p>
-          <h2>Learning by working<br>with real data.</h2>
-        </div>
-
-        <div class="about-copy reveal">
-          <p class="lead">
-            I'm Mahmoud Mohamed Abdelhafez, a Computer Science & AI student at Al-Azhar University
-            and a Data Analytics trainee at the Digital Egypt Pioneers Initiative (DEPI).
-          </p>
-          <p>
-            I'm building my skills in data analysis through practical projects using Python, SQL,
-            Excel, and data visualization tools. I enjoy working with raw data, cleaning and
-            organizing it, exploring patterns, and turning the results into insights that are
-            easier to understand and use.
-          </p>
-          <p>
-            I'm currently focused on developing my skills toward a career as a Data Analyst,
-            while continuing to build practical projects and improve my understanding of data
-            and business problems.
-          </p>
-
-          <div class="about-facts">
-            <div><span>Based in</span><strong>Egypt</strong></div>
-            <div><span>Focus</span><strong>Data Analytics</strong></div>
-            <div><span>Education</span><strong>Data Science</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section-border" id="skills">
+    <!-- About -->
+    <section class="section section-divided" id="about" aria-labelledby="about-heading">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-number">02 / SKILLS</p>
-          <h2>Tools I use to<br>work with data.</h2>
+        <div class="about-grid">
+          <div class="reveal">
+            <div class="section-header" style="margin-bottom: 0;">
+              <span class="section-kicker">About</span>
+              <h2 id="about-heading">Building practical analytics habits through real datasets.</h2>
+            </div>
+
+            <dl class="about-facts">
+              <div class="fact-row">
+                <dt>Location</dt>
+                <dd>Egypt</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Academic Track</dt>
+                <dd>B.Sc. Computer Science &amp; AI (2nd Year)</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Practical Training</dt>
+                <dd>DEPI Data Analytics Track</dd>
+              </div>
+              <div class="fact-row">
+                <dt>Target Roles</dt>
+                <dd>Internships &amp; Junior Data Analyst</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="about-narrative reveal">
+            <p class="lead-paragraph">
+              I am a second-year student at the Faculty of Computers and Artificial Intelligence at Al-Azhar University (Data Science specialization) and a Data Analytics trainee in the Digital Egypt Pioneers Initiative (DEPI).
+            </p>
+            <p>
+              My focus is on building reliable analytical workflows from the ground up. Across my university coursework and DEPI training, I have concentrated on the parts of data work that determine whether a dashboard can actually be trusted: auditing raw tables for duplicates and invalid values, standardizing messy text and dates, modeling relational Star Schemas in SQL Server, and computing clear business KPIs.
+            </p>
+            <p>
+              I test what I learn on complete end-to-end projects—from cleaning 4,000 noisy e-commerce order logs and 100,000 NYC taxi trip rows in Python to designing interactive multi-page dashboards in Power BI and Tableau. My goal is to join an analytics team as an intern or junior analyst where careful data preparation and clear visual communication support real business decisions.
+            </p>
+          </div>
         </div>
 
-        <div class="skill-grid">
-          <article class="skill-card reveal">
-            <span class="skill-index">01</span>
-            <h3>Programming & Analysis</h3>
-            <p>Python-based analysis and data manipulation for practical projects.</p>
-            <div class="tags">
-              <span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span>
-            </div>
+        <div class="workflow-strip reveal" aria-label="Analytical methodology">
+          <article class="workflow-step">
+            <span class="workflow-num">01</span>
+            <h3>Understand Context</h3>
+            <p>Define the business question, dataset grain, and which metrics actually inform decisions.</p>
           </article>
-
-          <article class="skill-card reveal">
-            <span class="skill-index">02</span>
-            <h3>Databases</h3>
-            <p>Querying relational data and building structured analysis workflows.</p>
-            <div class="tags">
-              <span>SQL</span><span>SQL Server</span><span>SSMS</span>
-            </div>
+          <article class="workflow-step">
+            <span class="workflow-num">02</span>
+            <h3>Clean &amp; Model</h3>
+            <p>Audit missing values, duplicates, out-of-bounds records, and shape normalized tables or Star Schemas.</p>
           </article>
-
-          <article class="skill-card reveal">
-            <span class="skill-index">03</span>
-            <h3>Data & Reporting</h3>
-            <p>Preparing data, exploring patterns, and communicating findings clearly.</p>
-            <div class="tags">
-              <span>Excel</span><span>Data Cleaning</span><span>EDA</span><span>Visualization</span>
-            </div>
+          <article class="workflow-step">
+            <span class="workflow-num">03</span>
+            <h3>Explore &amp; Quantify</h3>
+            <p>Calculate KPIs, segment drivers, correlations, and margin or operational anomalies.</p>
           </article>
-
-          <article class="skill-card skill-card-learning reveal">
-            <span class="skill-index">04</span>
-            <h3>Currently Learning</h3>
-            <p>Expanding my reporting and dashboarding skills for the next stage of my workflow.</p>
-            <div class="learning-pill"><span></span> Power BI</div>
+          <article class="workflow-step">
+            <span class="workflow-num">04</span>
+            <h3>Communicate Clearly</h3>
+            <p>Design focused charts, interactive BI views, and concise recommendations for stakeholders.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section section-border" id="projects">
+    <!-- Technical Skills -->
+    <section class="section section-divided" id="skills" aria-labelledby="skills-heading">
       <div class="container">
-        <div class="projects-head reveal">
-          <div class="section-heading">
-            <p class="section-number">03 / PROJECTS</p>
-            <h2>Selected work.</h2>
-          </div>
-          <p class="projects-intro">
-            A selection of practical projects where I used data cleaning, analysis, SQL,
-            visualization, and structured problem solving.
+        <div class="section-header reveal">
+          <span class="section-kicker">Technical Stack</span>
+          <h2 id="skills-heading">Tools and methods applied across projects.</h2>
+          <p class="section-lead">
+            Libraries and platforms listed here reflect technologies directly used in published repositories, separated from areas I am actively deepening.
           </p>
         </div>
 
-        <div class="project-list">
-          <article class="project-card featured reveal">
-            <div class="project-top">
-              <span class="project-number">01</span>
-              <span class="project-status">Completed</span>
+        <div class="skills-grid">
+          <article class="skill-panel reveal">
+            <div class="skill-panel-head">
+              <div class="skill-panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              </div>
+              <span class="skill-status-label">Applied in Projects</span>
             </div>
-            <div class="project-body">
-              <p class="project-type">Python · Pandas · NumPy · Matplotlib</p>
+            <h3>Programming &amp; Data Analysis</h3>
+            <p>Cleaning messy exports, engineering features, running statistical summaries, and automating multi-panel visual reports.</p>
+            <div class="skill-tags">
+              <span class="tag-primary">Python</span>
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>Matplotlib</span>
+              <span>Seaborn</span>
+              <span>pyodbc</span>
+              <span>Jupyter Notebook</span>
+              <span>Data Cleaning</span>
+              <span>EDA</span>
+            </div>
+          </article>
+
+          <article class="skill-panel reveal">
+            <div class="skill-panel-head">
+              <div class="skill-panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
+              </div>
+              <span class="skill-status-label">Applied in Projects</span>
+            </div>
+            <h3>Databases &amp; Modeling</h3>
+            <p>Designing normalized Star Schemas, staging CSV imports, writing analytical T-SQL queries, and building reporting views.</p>
+            <div class="skill-tags">
+              <span class="tag-primary">SQL</span>
+              <span class="tag-primary">SQL Server (T-SQL)</span>
+              <span>SSMS</span>
+              <span>Star Schema Design</span>
+              <span>CTEs &amp; Window Functions</span>
+              <span>Relational Views</span>
+              <span>BULK INSERT</span>
+            </div>
+          </article>
+
+          <article class="skill-panel reveal">
+            <div class="skill-panel-head">
+              <div class="skill-panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
+              </div>
+              <span class="skill-status-label">Applied in Projects</span>
+            </div>
+            <h3>Business Intelligence &amp; Visualization</h3>
+            <p>Translating cleaned datasets into executive KPI dashboards, drill-through views, calculated fields, and structured spreadsheets.</p>
+            <div class="skill-tags">
+              <span class="tag-primary">Power BI</span>
+              <span>Power Query (M)</span>
+              <span>DAX</span>
+              <span class="tag-primary">Tableau</span>
+              <span>Tableau Public</span>
+              <span class="tag-primary">Excel</span>
+              <span>PivotTables</span>
+              <span>Data Visualization</span>
+              <span>Business Analysis</span>
+            </div>
+          </article>
+
+          <article class="skill-panel skill-panel-learning reveal">
+            <div class="skill-panel-head">
+              <div class="skill-panel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              </div>
+              <span class="skill-status-label">Currently Developing</span>
+            </div>
+            <h3>Next-Stage Analytical Depth</h3>
+            <p>Expanding beyond foundational dashboards into deeper semantic modeling, query optimization, and scalable data preparation.</p>
+            <div class="skill-tags">
+              <span>Advanced DAX Time Intelligence</span>
+              <span>SQL Query Optimization</span>
+              <span>Automated ETL Workflows</span>
+              <span>Statistical Hypothesis Testing</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section section-divided" id="projects" aria-labelledby="projects-heading">
+      <div class="container">
+        <div class="projects-toolbar reveal">
+          <div class="section-header">
+            <span class="section-kicker">Featured Projects</span>
+            <h2 id="projects-heading">Analytical case studies &amp; BI dashboards.</h2>
+            <p class="section-lead">
+              Every project below links to its live GitHub repository, verified metrics from actual notebooks or models, real dashboard visuals, and a dedicated case study breakdown.
+            </p>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by tool">
+            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (7)</button>
+            <button class="filter-btn" type="button" data-filter="powerbi" aria-pressed="false">Power BI</button>
+            <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python</button>
+            <button class="filter-btn" type="button" data-filter="sql" aria-pressed="false">SQL Server</button>
+            <button class="filter-btn" type="button" data-filter="tableau" aria-pressed="false">Tableau</button>
+          </div>
+        </div>
+
+        <!-- Tier 1: Flagship Case Studies -->
+        <div class="flagship-stack" data-project-group="flagship">
+          <!-- Flagship 1: Power BI Superstore -->
+          <article class="project-flagship reveal" data-categories="powerbi">
+            <div class="project-media">
+              <div class="project-screenshot-frame">
+                <img src="assets/projects/power-bi-superstore/01_executive_overview.png" width="1687" height="927" loading="lazy" alt="Power BI Superstore Sales Dashboard Executive Overview showing $2.3M Sales, $286.4K Profit, 12.47% Margin, and dynamic metric controls">
+              </div>
+              <div class="project-media-caption">
+                <span>Executive Overview · 4 dashboard views documented</span>
+                <span>PBIX + Star Schema</span>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-line">
+                <span class="project-tier-label">Flagship BI Case Study</span>
+                <span class="project-dataset-meta tnum">5,009 Orders · 793 Customers</span>
+              </div>
+
+              <h3>Power BI Superstore Sales Dashboard</h3>
+              <p class="project-desc">
+                Interactive 6-page Star Schema report built in Power BI Desktop featuring dynamic Sales vs. Profit metric switching, prior-year comparisons, discount band leakage diagnostics, and order-level drill-through.
+              </p>
+
+              <div class="project-insight-box">
+                <strong>Business Value:</strong> Quantifies where aggressive discounting (&gt;20% band drives -$135K net loss) and West region returns (11.73% vs. 2.92%–3.32% elsewhere) erode retail margins.
+              </div>
+
+              <div class="project-kpis">
+                <div class="kpi-item"><strong>$2.30M</strong><span>Total Sales</span></div>
+                <div class="kpi-item"><strong>$286.4K</strong><span>Total Profit</span></div>
+                <div class="kpi-item"><strong>12.47%</strong><span>Profit Margin</span></div>
+                <div class="kpi-item"><strong>5.91%</strong><span>Return Rate</span></div>
+              </div>
+
+              <div class="project-tools">
+                <span>Power BI</span>
+                <span>DAX</span>
+                <span>Power Query</span>
+                <span>Star Schema</span>
+              </div>
+
+              <div class="project-actions">
+                <a class="btn btn-primary btn-sm" href="projects/power-bi-superstore.html">View Case Study</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/power-bi-superstore-sales-dashboard" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Flagship 2: Bunn & Brew -->
+          <article class="project-flagship reveal" data-categories="python sql">
+            <div class="project-media">
+              <div class="project-screenshot-frame">
+                <img src="assets/projects/bunn-brew/dashboard_1_financial_commercial.png" width="2417" height="1706" loading="lazy" alt="Bunn &amp; Brew Financial and Commercial Performance dashboard showing EGP 12,032,474 gross revenue, channel share, and AOV by shipping threshold">
+              </div>
+              <div class="project-media-caption">
+                <span>Financial &amp; Commercial Dashboard · 3 executive panels</span>
+                <span>Python + T-SQL</span>
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-line">
+                <span class="project-tier-label">Flagship End-to-End Analytics</span>
+                <span class="project-dataset-meta tnum">4,000 Raw → 3,870 Clean Orders</span>
+              </div>
+
+              <h3>Bunn &amp; Brew E-Commerce Analytics</h3>
+              <p class="project-desc">
+                End-to-end cleaning pipeline, SQL Server relational database (BunnBrewDB), and three Matplotlib/Seaborn executive dashboards auditing Egyptian specialty coffee and tea orders logged across Instagram DM, WhatsApp, and web checkout.
+              </p>
+
+              <div class="project-insight-box">
+                <strong>Business Value:</strong> Replaced chaotic bilingual manual logs with validated billing rules, showing free-shipping orders (&ge; 1,500 EGP) average EGP 8,206 vs. EGP 564 for paid delivery.
+              </div>
+
+              <div class="project-kpis">
+                <div class="kpi-item"><strong>EGP 12.03M</strong><span>Gross Revenue</span></div>
+                <div class="kpi-item"><strong>EGP 9.80M</strong><span>Net Realized</span></div>
+                <div class="kpi-item"><strong>80.5%</strong><span>Delivered Rate</span></div>
+                <div class="kpi-item"><strong>3.95 / 5.0</strong><span>CSAT Score</span></div>
+              </div>
+
+              <div class="project-tools">
+                <span>Python</span>
+                <span>Pandas</span>
+                <span>SQL Server</span>
+                <span>Matplotlib</span>
+                <span>Seaborn</span>
+              </div>
+
+              <div class="project-actions">
+                <a class="btn btn-primary btn-sm" href="projects/bunn-brew-analytics.html">View Case Study</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/bunn-brew-ecommerce-analytics" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Tier 2: Core Analytical Deep-Dives -->
+        <div class="projects-grid" data-project-group="core">
+          <!-- Core 3: NYC Taxi / Uber -->
+          <article class="project-card reveal" data-categories="python">
+            <div class="project-media">
+              <div class="project-screenshot-frame">
+                <img src="assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" width="2082" height="734" loading="lazy" alt="NYC Taxi hourly trip volume and distance vs fare scatter plot across 98,315 cleaned records">
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-line">
+                <span class="project-tier-label">Data Cleaning &amp; EDA</span>
+                <span class="project-dataset-meta tnum">98,315 Clean Trips</span>
+              </div>
+
+              <h3>NYC Yellow Taxi / Uber Trip Analysis</h3>
+              <p class="project-desc">
+                Audited 100,000 NYC Yellow Taxi records—filtering negative fares, zero-passenger rows, extreme speeds, and out-of-bounds GPS coordinates—to analyze trip economics, rate codes, and payment behavior.
+              </p>
+
+              <div class="project-insight-box">
+                <strong>Key Finding:</strong> Distance (r = 0.89) and duration (r = 0.82) drive fare amounts; credit cards cover 66.7% of trips with a 20.84% average tip.
+              </div>
+
+              <div class="project-kpis">
+                <div class="kpi-item"><strong>$1.60M</strong><span>Total Revenue</span></div>
+                <div class="kpi-item"><strong>$13.18</strong><span>Avg Fare</span></div>
+                <div class="kpi-item"><strong>14.33 min</strong><span>Avg Duration</span></div>
+                <div class="kpi-item"><strong>$6.03</strong><span>Fare / Mile</span></div>
+              </div>
+
+              <div class="project-tools">
+                <span>Python</span>
+                <span>Pandas</span>
+                <span>NumPy</span>
+                <span>Matplotlib</span>
+                <span>Seaborn</span>
+              </div>
+
+              <div class="project-actions">
+                <a class="btn btn-primary btn-sm" href="projects/nyc-taxi-analysis.html">View Case Study</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Core 4: Superstore Python EDA -->
+          <article class="project-card reveal" data-categories="python">
+            <div class="project-media">
+              <div class="project-screenshot-frame">
+                <img src="assets/projects/superstore-python/dashboard-1.png" width="1387" height="985" loading="lazy" alt="Superstore Sales Analysis Python Matplotlib dashboard comparing sales and profit by category and year">
+              </div>
+            </div>
+
+            <div class="project-content">
+              <div class="project-meta-line">
+                <span class="project-tier-label">Exploratory Analysis</span>
+                <span class="project-dataset-meta tnum">9,994 Records</span>
+              </div>
+
               <h3>Superstore Sales Analysis</h3>
-              <p>
-                An exploratory analysis of Superstore sales data to understand sales performance,
-                profitability, discounts, and customer orders.
+              <p class="project-desc">
+                Structured Python exploratory analysis of the Sample Superstore 2019 dataset covering date engineering, IQR outlier investigation, discount-margin correlation, and regional performance.
               </p>
-              <div class="project-work">
-                <span>Data Cleaning</span>
-                <span>KPI Analysis</span>
-                <span>Outlier Investigation</span>
-                <span>Visualization</span>
+
+              <div class="project-insight-box">
+                <strong>Key Finding:</strong> Technology leads sales (36.4%) and profit, while Tables (-$17.7K) lose money and discounts correlate negatively with profit (r = -0.22).
               </div>
-              <div class="metrics">
-                <div><strong>$2.30M</strong><span>Sales</span></div>
-                <div><strong>$286.40K</strong><span>Profit</span></div>
-                <div><strong>5,009</strong><span>Orders</span></div>
-                <div><strong>12.47%</strong><span>Margin</span></div>
+
+              <div class="project-kpis">
+                <div class="kpi-item"><strong>$2,297,201</strong><span>Total Sales</span></div>
+                <div class="kpi-item"><strong>$286,397</strong><span>Total Profit</span></div>
+                <div class="kpi-item"><strong>5,009</strong><span>Total Orders</span></div>
+                <div class="kpi-item"><strong>12.47%</strong><span>Profit Margin</span></div>
               </div>
-            </div>
-            <div class="project-footer">
-              <span>Practical data analysis project</span>
-              <a href="https://github.com/Mahmoud-Abdelhafez1/superstore-sales-analysis" target="_blank" rel="noreferrer">
-                View on GitHub ↗
-              </a>
+
+              <div class="project-tools">
+                <span>Python</span>
+                <span>Pandas</span>
+                <span>NumPy</span>
+                <span>Matplotlib</span>
+                <span>Seaborn</span>
+              </div>
+
+              <div class="project-actions">
+                <a class="btn btn-primary btn-sm" href="projects/superstore-python-eda.html">View Case Study</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/superstore-sales-analysis" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
             </div>
           </article>
 
-          <article class="project-card reveal">
-            <div class="project-top">
-              <span class="project-number">02</span>
-              <span class="project-status">Completed</span>
-            </div>
-            <div class="project-body">
-              <p class="project-type">SQL Server · SSMS · SQL</p>
-              <h3>Superstore Sales Database</h3>
-              <p>
-                A relational database project built from Superstore sales data to organize the
-                data into a structured schema and analyze business performance using SQL.
-              </p>
-              <div class="project-work">
-                <span>Relational Schema</span>
-                <span>JOINs</span>
-                <span>CTEs</span>
-                <span>Business KPIs</span>
-              </div>
-              <div class="metrics">
-                <div><strong>$501K</strong><span>Sales</span></div>
-                <div><strong>$39.7K</strong><span>Profit</span></div>
-                <div><strong>1,175</strong><span>Orders</span></div>
-                <div><strong>7.92%</strong><span>Margin</span></div>
+          <!-- Core 5: SQL Server Superstore -->
+          <article class="project-card reveal" data-categories="sql python">
+            <div class="project-media">
+              <div class="project-screenshot-frame">
+                <img src="assets/projects/sql-server-superstore/dashboard_overview.png" width="1778" height="985" loading="lazy" alt="Central Superstore SQL Server and Python overview dashboard with category sales, top customers, and profit by discount band">
               </div>
             </div>
-            <div class="project-footer">
-              <span>SQL analysis & database design</span>
-              <span class="coming-soon">Project page coming soon</span>
-            </div>
-          </article>
 
-          <article class="project-card reveal">
-            <div class="project-top">
-              <span class="project-number">03</span>
-              <span class="project-status">Completed</span>
-            </div>
-            <div class="project-body">
-              <p class="project-type">Python · Pandas · Matplotlib · Seaborn</p>
-              <h3>NYC Uber Trips Analysis</h3>
-              <p>
-                An exploratory analysis of NYC Uber trip data to understand trip duration,
-                demand patterns, fare behavior, and relationships between trip characteristics.
-              </p>
-              <div class="project-work">
-                <span>Data Cleaning</span>
-                <span>Time Analysis</span>
-                <span>Correlation</span>
-                <span>Visualization</span>
+            <div class="project-content">
+              <div class="project-meta-line">
+                <span class="project-tier-label">SQL Data Warehouse</span>
+                <span class="project-dataset-meta tnum">2,323 Line Items</span>
               </div>
-              <div class="metrics">
-                <div><strong>16.96</strong><span>Avg. Duration</span></div>
-                <div><strong>11,573</strong><span>8 AM Trips</span></div>
-                <div><strong>0.89</strong><span>Distance–Fare</span></div>
-                <div><strong>0.82</strong><span>Duration–Fare</span></div>
-              </div>
-            </div>
-            <div class="project-footer">
-              <span>Exploratory data analysis</span>
-              <span class="coming-soon">Project page coming soon</span>
-            </div>
-          </article>
 
-          <article class="project-card project-ongoing reveal">
-            <div class="project-top">
-              <span class="project-number">04</span>
-              <span class="project-status ongoing">Ongoing</span>
-            </div>
-            <div class="project-body">
-              <p class="project-type">Python · SQL · FAOSTAT · UN Comtrade</p>
-              <h3>FoodResilience</h3>
-              <p>
-                An ongoing agriculture, food, trade, and weather data project that brings together
-                multiple sources and prepares them for structured analysis.
+              <h3>Central Superstore SQL Analytics</h3>
+              <p class="project-desc">
+                Designed a 5-dimension Star Schema in SQL Server (SSMS), built a staging-to-warehouse T-SQL pipeline, and connected Python via pyodbc to render an executive KPI dashboard.
               </p>
-              <div class="project-work">
-                <span>Data Cleaning</span>
-                <span>Standardization</span>
-                <span>Data Integration</span>
-                <span>Multi-source Data</span>
+
+              <div class="project-insight-box">
+                <strong>Key Finding:</strong> Un-discounted orders achieve a 31.3% margin (+$76.1K), whereas high-discount orders drop to -135.3% (-$40.8K loss).
               </div>
-              <div class="source-list">
-                <span>FAOSTAT</span><span>UN Comtrade</span><span>Weather Data</span>
+
+              <div class="project-kpis">
+                <div class="kpi-item"><strong>$501,240</strong><span>Total Sales</span></div>
+                <div class="kpi-item"><strong>$39,706</strong><span>Total Profit</span></div>
+                <div class="kpi-item"><strong>1,175</strong><span>Orders</span></div>
+                <div class="kpi-item"><strong>7.92%</strong><span>Profit Margin</span></div>
               </div>
-            </div>
-            <div class="project-footer">
-              <span>Currently in development</span>
-              <span class="coming-soon">More details soon</span>
+
+              <div class="project-tools">
+                <span>SQL Server</span>
+                <span>T-SQL</span>
+                <span>SSMS</span>
+                <span>Star Schema</span>
+                <span>pyodbc</span>
+              </div>
+
+              <div class="project-actions">
+                <a class="btn btn-primary btn-sm" href="projects/sql-server-superstore.html">View Case Study</a>
+                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/sql-server-superstore-analytics" target="_blank" rel="noopener noreferrer">GitHub</a>
+              </div>
             </div>
           </article>
         </div>
+
+        <!-- Tier 3: Cross-Platform BI Comparison (Same Dataset, Two Implementations) -->
+        <div class="comparison-band reveal" data-project-group="comparison">
+          <div class="comparison-band-head">
+            <h3>Global Country Data Comparison: Power BI &amp; Tableau</h3>
+            <p>
+              Two separate Business Intelligence implementations built on the same global socioeconomic dataset (229+ countries across GDP, health, energy, and trade) to compare semantic modeling and visual storytelling workflows across platforms.
+            </p>
+          </div>
+
+          <div class="comparison-grid" id="comparison-grid">
+            <!-- Implementation A: Power BI -->
+            <article class="project-card" data-categories="powerbi">
+              <div class="project-media">
+                <div class="project-screenshot-frame">
+                  <img src="assets/projects/power-bi-country/01_economic_health_overview.png" width="1437" height="807" loading="lazy" alt="Power BI Global Country Comparison Economic and Health Overview showing $55.64T GDP, 6.45bn population, and $8.82T exports">
+                </div>
+              </div>
+
+              <div class="project-content">
+                <div class="project-meta-line">
+                  <span class="project-tier-label">Power BI Implementation</span>
+                  <span class="project-dataset-meta tnum">229 Cleaned Countries</span>
+                </div>
+
+                <h3>Global Country Comparison — Power BI</h3>
+                <p class="project-desc">
+                  6-page interactive Power BI report featuring Power Query (M) cleaning from 264 raw rows down to 229 countries, 25+ DAX measures, income/longevity slicers, Azure Map visuals, and a Table/Chart view bookmark toggle.
+                </p>
+
+                <div class="project-kpis">
+                  <div class="kpi-item"><strong>$55.64T</strong><span>Total GDP</span></div>
+                  <div class="kpi-item"><strong>$8.82T</strong><span>Global Exports</span></div>
+                  <div class="kpi-item"><strong>67.65 yrs</strong><span>Avg Life Exp.</span></div>
+                  <div class="kpi-item"><strong>25+ DAX</strong><span>Custom Measures</span></div>
+                </div>
+
+                <div class="project-tools">
+                  <span>Power BI</span>
+                  <span>Power Query (M)</span>
+                  <span>DAX</span>
+                  <span>Azure Map</span>
+                </div>
+
+                <div class="project-actions">
+                  <a class="btn btn-primary btn-sm" href="projects/power-bi-country-comparison.html">View Case Study</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/power-bi-global-country-analysis" target="_blank" rel="noopener noreferrer">GitHub</a>
+                  <a class="btn btn-secondary btn-sm" href="https://drive.google.com/file/d/1mYR__azl7dSa7gGItMw7GjfXV7P8SWjp/view?usp=sharing" target="_blank" rel="noopener noreferrer">Video Demo</a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Implementation B: Tableau -->
+            <article class="project-card" data-categories="tableau">
+              <div class="project-media">
+                <div class="project-screenshot-frame">
+                  <img src="assets/projects/tableau-country/04_global_development_story.png" width="1253" height="783" loading="lazy" alt="Tableau Global Development Story combining choropleth map, GDP vs life expectancy scatter plot, and top economies treemap">
+                </div>
+              </div>
+
+              <div class="project-content">
+                <div class="project-meta-line">
+                  <span class="project-tier-label">Tableau Implementation</span>
+                  <span class="project-dataset-meta tnum">3 Dashboards + 1 Story</span>
+                </div>
+
+                <h3>Global Country Comparison — Tableau</h3>
+                <p class="project-desc">
+                  Published Tableau Public workbook pairing 3 coordinated dashboards with a Global Development Story—highlighting the 21-year longevity gap across income tiers, trade surpluses/deficits, and a 4-quadrant inflation/unemployment matrix.
+                </p>
+
+                <div class="project-kpis">
+                  <div class="kpi-item"><strong>229–237</strong><span>Territories</span></div>
+                  <div class="kpi-item"><strong>21 Years</strong><span>Longevity Gap</span></div>
+                  <div class="kpi-item"><strong>69 / 222</strong><span>Trade Surplus</span></div>
+                  <div class="kpi-item"><strong>Live</strong><span>Tableau Public</span></div>
+                </div>
+
+                <div class="project-tools">
+                  <span>Tableau Desktop</span>
+                  <span>Tableau Public</span>
+                  <span>Calculated Fields</span>
+                  <span>Story Points</span>
+                </div>
+
+                <div class="project-actions">
+                  <a class="btn btn-primary btn-sm" href="projects/tableau-country-comparison.html">View Case Study</a>
+                  <a class="btn btn-secondary btn-sm" href="https://public.tableau.com/views/Mini_Project_17928596175180/Map-GDPperCapita?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">Live Dashboard</a>
+                  <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/tableau-global-country-analysis" target="_blank" rel="noopener noreferrer">GitHub</a>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <p class="filter-empty is-hidden" id="filter-empty">No projects match the selected filter.</p>
       </div>
     </section>
 
-    <section class="section section-border" id="journey">
+    <!-- Education, Training & Verified Certifications -->
+    <section class="section section-divided" id="journey" aria-labelledby="journey-heading">
       <div class="container">
-        <div class="section-heading reveal">
-          <p class="section-number">04 / JOURNEY</p>
-          <h2>Building skills<br>one project at a time.</h2>
+        <div class="section-header reveal">
+          <span class="section-kicker">Education &amp; Credentials</span>
+          <h2 id="journey-heading">Academic foundation, training, and verified certificates.</h2>
         </div>
 
-        <div class="journey-grid">
+        <div class="journey-timeline">
           <article class="journey-card reveal">
-            <span class="timeline-label">2025 — 2029</span>
+            <span class="journey-period">2025 – 2029 · Second Year</span>
             <h3>Al-Azhar University</h3>
-            <p class="journey-title">Faculty of Computers & Artificial Intelligence</p>
+            <p class="journey-subtitle">Faculty of Computers and Artificial Intelligence — Data Science</p>
             <p>
-              Data Science Department. Building a foundation in computer science, programming,
-              data, and analytical problem solving.
+              Developing core computer science fundamentals in programming, algorithms, data structures, databases, and structured problem solving while specializing in Data Science.
             </p>
           </article>
 
           <article class="journey-card reveal">
-            <span class="timeline-label">Current Training</span>
-            <h3>Digital Egypt Pioneers Initiative</h3>
-            <p class="journey-title">DEPI · Data Analytics Track</p>
+            <span class="journey-period">DEPI Track · Practical Training</span>
+            <h3>Digital Egypt Pioneers Initiative (DEPI)</h3>
+            <p class="journey-subtitle">Data Analytics Track</p>
             <p>
-              Practical training focused on data handling, Python, SQL, visualization,
-              and professional development.
+              Hands-on applied training in data cleaning, exploratory analysis with Python and Pandas, SQL Server relational modeling, Microsoft Excel reporting, and interactive dashboarding in Power BI and Tableau.
             </p>
           </article>
         </div>
 
-        <div class="workflow reveal">
-          <div class="workflow-step">
-            <span>01</span><strong>Understand</strong>
-            <p>Understand the dataset, its structure, and the purpose of the analysis.</p>
+        <div class="certifications-wrap reveal">
+          <div class="certifications-head">
+            <h3>Verified Certificates</h3>
+            <p>Selected data, Python, and AI credentials with official verification IDs and links.</p>
           </div>
-          <div class="workflow-step">
-            <span>02</span><strong>Clean</strong>
-            <p>Check missing values, duplicates, data types, and inconsistent values.</p>
-          </div>
-          <div class="workflow-step">
-            <span>03</span><strong>Analyze</strong>
-            <p>Explore patterns, compare groups, and calculate relevant metrics.</p>
-          </div>
-          <div class="workflow-step">
-            <span>04</span><strong>Communicate</strong>
-            <p>Present findings through clear visualizations and simple explanations.</p>
+
+          <div class="certs-grid">
+            <article class="cert-card">
+              <div class="cert-top">
+                <span class="cert-issuer">IBM SkillsBuild · Credly</span>
+                <span class="cert-date">Aug 14, 2026</span>
+              </div>
+              <h4>Data Fundamentals</h4>
+              <p class="cert-detail">Foundational concepts in data analytics workflows, data preparation, visualization principles, and analytical roles.</p>
+              <div class="cert-meta">
+                <span class="cert-id">Credly Verified Badge</span>
+                <a class="cert-verify" href="https://www.credly.com/badges/bcc869a2-7e51-47c5-81b5-dc4fd5d34ab6" target="_blank" rel="noopener noreferrer">Verify Credential &#8599;</a>
+              </div>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-top">
+                <span class="cert-issuer">Google · Coursera</span>
+                <span class="cert-date">Nov 28, 2026</span>
+              </div>
+              <h4>Google AI Professional Certificate (8 Courses)</h4>
+              <p class="cert-detail">Completed all 8 courses including <em>AI for Data Analysis</em>, <em>AI for Research and Insights</em>, and <em>AI Fundamentals</em>.</p>
+              <div class="cert-meta">
+                <span class="cert-id">ID: FKQD4D3Y772G</span>
+                <a class="cert-verify" href="https://coursera.org/verify/professional-cert/FKQD4D3Y772G" target="_blank" rel="noopener noreferrer">Verify Certificate &#8599;</a>
+              </div>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-top">
+                <span class="cert-issuer">DataCamp</span>
+                <span class="cert-date">Oct 2026</span>
+              </div>
+              <h4>Intermediate Python &amp; Introduction to Python</h4>
+              <p class="cert-detail">Applied Python programming track covering data structures, control flow, dictionaries, and Matplotlib/Pandas foundations.</p>
+              <div class="cert-meta">
+                <span class="cert-id">Cert #50,429,711 &amp; #50,402,544</span>
+                <span class="cert-date">8 hrs completed</span>
+              </div>
+            </article>
+
+            <article class="cert-card">
+              <div class="cert-top">
+                <span class="cert-issuer">Oracle University &amp; ITIDA / TIEC</span>
+                <span class="cert-date">2026</span>
+              </div>
+              <h4>Oracle AI for You &amp; InnovEgypt Program</h4>
+              <p class="cert-detail">Completed Oracle University's <em>AI for You</em> assessment (100% score) alongside ITIDA/TIEC's 45-hour InnovEgypt startup program.</p>
+              <div class="cert-meta">
+                <span class="cert-id">InnovEgypt ID: C0595S26T1095</span>
+                <span class="cert-date">Verified Records</span>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section contact-section" id="contact">
-      <div class="container contact-card reveal">
-        <div>
-          <p class="section-number">05 / CONTACT</p>
-          <h2>Let's work with data.</h2>
-          <p>
-            Have a dataset you'd like to organize, clean, or explore?
-            Feel free to get in touch.
-          </p>
-        </div>
+    <!-- Contact -->
+    <section class="section section-divided" id="contact" aria-labelledby="contact-heading">
+      <div class="container">
+        <div class="contact-panel reveal">
+          <div class="contact-copy">
+            <span class="section-kicker">Contact</span>
+            <h2 id="contact-heading">Open to internships, junior roles, and analytical collaborations.</h2>
+            <p>
+              If you are hiring for a Data Analyst Intern, looking for a Junior Data Analyst to support reporting and data preparation, or need help cleaning and visualizing a dataset, I would be glad to connect.
+            </p>
+            <div class="contact-opportunities">
+              <span>Data Analyst Internships</span>
+              <span>Junior Data Analyst Roles</span>
+              <span>Freelance Data Cleaning &amp; BI</span>
+            </div>
+          </div>
 
-        <div class="contact-links">
-          <a class="contact-link" href="mailto:mahmoud.m.abdelhafez0@gmail.com">
-            <span>Email</span>
-            <strong>mahmoud.m.abdelhafez0@gmail.com</strong>
-            <span>↗</span>
-          </a>
-          <a class="contact-link" href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noreferrer">
-            <span>LinkedIn</span>
-            <strong>Mahmoud Mohamed Abdelhafez</strong>
-            <span>↗</span>
-          </a>
-          <a class="contact-link" href="https://wa.me/201015040213" target="_blank" rel="noreferrer">
-            <span>WhatsApp</span>
-            <strong>+20 10 1504 0213</strong>
-            <span>↗</span>
-          </a>
+          <div class="contact-channels">
+            <div class="channel-row">
+              <a class="channel-info" href="mailto:mahmoud.m.abdelhafez0@gmail.com">
+                <div class="channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                </div>
+                <div class="channel-meta">
+                  <span>Email</span>
+                  <strong>mahmoud.m.abdelhafez0@gmail.com</strong>
+                </div>
+              </a>
+              <div class="channel-actions">
+                <button class="channel-pill-btn" type="button" id="copy-email-btn" data-email="mahmoud.m.abdelhafez0@gmail.com">
+                  <span id="copy-email-label">Copy</span>
+                </button>
+                <a class="channel-action" href="mailto:mahmoud.m.abdelhafez0@gmail.com">Send Email</a>
+              </div>
+            </div>
+
+            <a class="channel-row" href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">
+              <div class="channel-info">
+                <div class="channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
+                </div>
+                <div class="channel-meta">
+                  <span>LinkedIn</span>
+                  <strong>Mahmoud Mohamed Abdelhafez</strong>
+                </div>
+              </div>
+              <span class="channel-action">Connect</span>
+            </a>
+
+            <a class="channel-row" href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">
+              <div class="channel-info">
+                <div class="channel-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                </div>
+                <div class="channel-meta">
+                  <span>GitHub</span>
+                  <strong>github.com/Mahmoud-Abdelhafez1</strong>
+                </div>
+              </div>
+              <span class="channel-action">Explore Code</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <strong>Mahmoud Mohamed Abdelhafez</strong>
-        <span>Aspiring Data Analyst</span>
+      <div class="footer-brand">
+        <strong>Mahmoud Mohamed Abdelhafez</strong> &middot; Aspiring Data Analyst
       </div>
-      <div class="footer-right">
-        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noreferrer">LinkedIn ↗</a>
-        <span>© <span id="year"></span> Mahmoud Mohamed Abdelhafez</span>
+      <div class="footer-links">
+        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com">Email</a>
+        <span>&copy; <span id="year">2026</span></span>
       </div>
     </div>
   </footer>

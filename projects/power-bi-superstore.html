@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Power BI Superstore Sales &amp; Profit Dashboard | Mahmoud Mohamed Abdelhafez</title>
+  <meta name="description" content="Interactive 6-page Star Schema report in Power BI Desktop analyzing $2.30M in retail sales, discount-driven margin erosion, and regional return patterns.">
+  <meta name="author" content="Mahmoud Mohamed Abdelhafez">
+  <meta name="theme-color" content="#08101c">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#case-main">Skip to case study content</a>
+
+  <header class="site-header subpage-header">
+    <nav class="container nav" aria-label="Case study navigation">
+      <a class="brand" href="../index.html" aria-label="Mahmoud Mohamed Abdelhafez portfolio home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mahmoud Abdelhafez</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="case-nav-links">
+        <span class="nav-toggle-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <ul class="nav-links" id="case-nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a class="active" href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#journey">Credentials</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li class="nav-mobile-only"><a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+        <li class="nav-mobile-only"><a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="nav-icon-link" href="https://github.com/Mahmoud-Abdelhafez1/power-bi-superstore-sales-dashboard" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Project Repo</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="case-main">
+    <section class="case-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../index.html#projects">&larr; Back to Featured Projects</a>
+        <div>
+          <span class="section-kicker">Flagship BI Case Study</span>
+        </div>
+        <h1>Power BI Superstore Sales &amp; Profit Dashboard</h1>
+        <p class="case-subtitle">Interactive 6-page Star Schema report in Power BI Desktop analyzing $2.30M in retail sales, discount-driven margin erosion, and regional return patterns.</p>
+
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/Mahmoud-Abdelhafez1/power-bi-superstore-sales-dashboard" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>View GitHub Repository</span></a> <a class="btn btn-secondary" href="../index.html#projects">All Projects</a>
+        </div>
+
+        <div class="case-kpi-strip" aria-label="Verified project metrics">
+          <div class="case-kpi-card"><strong>$2.30M</strong><span>Total Sales ($2,297,201)</span></div>
+          <div class="case-kpi-card"><strong>$286.4K</strong><span>Total Profit ($286,397)</span></div>
+          <div class="case-kpi-card"><strong>12.47%</strong><span>Overall Profit Margin</span></div>
+          <div class="case-kpi-card"><strong>5.91%</strong><span>Return Rate ($180.5K Lost)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-gallery-section" aria-labelledby="visualizations-heading">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <span class="section-kicker">Visualizations</span>
+          <h2 id="visualizations-heading">Dashboard &amp; chart gallery.</h2>
+          <p class="section-lead">Select any view below to switch panels, or click the main preview to inspect full size.</p>
+        </div>
+
+        <div class="gallery-stage">
+          <div class="gallery-main-frame" id="gallery-main-frame" role="button" tabindex="0" aria-label="Open enlarged screenshot view">
+            <img id="gallery-main-img" src="../assets/projects/power-bi-superstore/01_executive_overview.png" alt="Power BI Executive Overview page with Sales/Profit switcher and KPI cards">
+          </div>
+          <div class="gallery-caption-bar">
+            <p class="gallery-caption" id="gallery-caption">Page 1 — Executive Overview: KPI cards, dynamic Sales vs. Profit toggle, monthly trend vs. Prior Year, and category breakdown.</p>
+            <span class="gallery-zoom-hint">Click preview to enlarge</span>
+          </div>
+          <div class="gallery-thumbs" role="group" aria-label="Select dashboard view">
+            <button class="gallery-thumb active" type="button" data-src="../assets/projects/power-bi-superstore/01_executive_overview.png" data-alt="Power BI Executive Overview page with Sales/Profit switcher and KPI cards" data-caption="Page 1 — Executive Overview: KPI cards, dynamic Sales vs. Profit toggle, monthly trend vs. Prior Year, and category breakdown." aria-pressed="true">
+              <img src="../assets/projects/power-bi-superstore/01_executive_overview.png" loading="lazy" alt="Executive Overview thumbnail">
+              <span>Executive Overview</span>
+            </button>
+            <button class="gallery-thumb" type="button" data-src="../assets/projects/power-bi-superstore/02_product_overview.png" data-alt="Power BI Product Overview page showing Sales vs Profit scatter and Discount Band impact" data-caption="Page 2 — Product Overview: Sub-category sales vs. profit scatter, Top 10 products table, and Profit by Discount Band waterfall." aria-pressed="false">
+              <img src="../assets/projects/power-bi-superstore/02_product_overview.png" loading="lazy" alt="Product Overview thumbnail">
+              <span>Product Overview</span>
+            </button>
+            <button class="gallery-thumb" type="button" data-src="../assets/projects/power-bi-superstore/03_customer_analysis.png" data-alt="Power BI Customer Analysis page showing segment mix and financial summary" data-caption="Page 3 — Customer Analysis: 793 customers, $458.61 AOV, 6.32 orders/customer, and segment share (Consumer 50.56%)." aria-pressed="false">
+              <img src="../assets/projects/power-bi-superstore/03_customer_analysis.png" loading="lazy" alt="Customer Analysis thumbnail">
+              <span>Customer Analysis</span>
+            </button>
+            <button class="gallery-thumb" type="button" data-src="../assets/projects/power-bi-superstore/04_regions_analysis.png" data-alt="Power BI Regions Analysis page showing US map, West region 11.73% return rate, and ship mode speed" data-caption="Page 4 — Regions Analysis: State margin map, return rate by region (11.73% in West), and average delivery days by ship mode." aria-pressed="false">
+              <img src="../assets/projects/power-bi-superstore/04_regions_analysis.png" loading="lazy" alt="Regions Analysis thumbnail">
+              <span>Regions Analysis</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body" aria-label="Analytical case study breakdown">
+      <div class="container case-grid">
+        <article class="case-block">
+          <h2>Business Problem</h2>
+          <p>Retail decision-makers lacked a unified view linking revenue growth, discount depth, shipping speed, and product returns. Flat order spreadsheets obscured how heavy discounting and localized return spikes quietly reduced net profit across categories and U.S. regions.</p>
+        </article>
+
+        <article class="case-block">
+          <h2>Dataset</h2>
+          <p>Sample Superstore 2019 dataset (5,009 orders across 793 customers from 2016 to 2019), modeled in Power BI into a normalized Star Schema comprising Fact_Orders alongside Dim_Customer, Dim_Product, Dim_Location, Dim_Date, People, and a Metric Selector parameter table.</p>
+        </article>
+
+        <article class="case-block">
+          <h2>Data Cleaning &amp; Preparation</h2>
+          <ul class="case-list">
+            <li>Separated flat transactional order rows into normalized dimension tables and a central Fact_Orders table in Power Query.</li>
+            <li>Engineered analytical bands: Discount Band (No Discount, Low 0–20%, High &gt;20%) and Delivery Speed (Fast 0–2d, Normal 3–5d, Slow 6+d).</li>
+            <li>Joined regional return records via IsReturned flags to quantify lost sales and regional return concentration.</li>
+          </ul>
+        </article>
+
+        <article class="case-block">
+          <h2>Analysis Methodology</h2>
+          <ul class="case-list">
+            <li>Built custom DAX measures for Total Sales, Total Profit, Profit Margin %, Return Rate %, Prior Year (PY) comparison, and Avg Delivery Days.</li>
+            <li>Implemented a dynamic Sales vs. Profit Metric Selector parameter so executives can toggle charts across pages without duplicate visuals.</li>
+            <li>Designed 6 coordinated views: Overview, Products, Customers, Regions, Order Detail (drill-through), and custom report tooltips.</li>
+          </ul>
+        </article>
+
+        <article class="case-block full-span">
+          <h2>Tools Used</h2>
+          <ul class="case-list">
+            <li>Power BI Desktop (PBIR report format &amp; embedded DataModel)</li>
+            <li>DAX (Time intelligence, dynamic KPI switching, margin &amp; return ratios)</li>
+            <li>Power Query (Star-schema table shaping and conditional banding)</li>
+            <li>Microsoft Excel source dataset (Sample - Superstore 2019.xls)</li>
+          </ul>
+        </article>
+
+        <article class="case-block">
+          <h2>Key Analytical Findings</h2>
+          <ul class="case-list">
+            <li>No-discount orders generated +$321K in profit and Low (0–20%) discounts added +$101K, whereas High (&gt;20%) discounts caused -$135K in net losses.</li>
+            <li>Technology leads revenue ($836.2K) and Copiers generate the highest sub-category profit (+$55.6K), while Tables (-$17.7K) and Supplies (-$1.2K) operate at a loss.</li>
+            <li>Overall return rate is 5.91% ($180.50K lost sales), heavily concentrated in the West region (11.73% return rate vs. 2.92%–3.32% elsewhere).</li>
+            <li>Consumer accounts represent 50.56% ($1.2M) of sales, with customers averaging $458.61 per order and 6.32 orders overall.</li>
+          </ul>
+        </article>
+
+        <article class="case-block">
+          <h2>Business Recommendations</h2>
+          <ul class="case-list">
+            <li>Cap discounts above 20% and require approval workflows on deeply discounted furniture items like Tables and Bookcases.</li>
+            <li>Audit fulfillment, packaging, and product quality issues driving the West region&#x27;s 11.73% return rate (more than 3.5x other regions).</li>
+            <li>Target retention bundles toward repeat Consumer and Corporate buyers to build on the 6.32 orders-per-customer baseline.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-pager" aria-label="More case studies">
+      <div class="container pager-grid">
+        <a class="pager-link prev" href="tableau-country-comparison.html">
+          <span>&larr; Previous Project</span>
+          <strong>Global Country Comparison — Tableau</strong>
+        </a>
+        <a class="pager-link next" href="bunn-brew-analytics.html">
+          <span>Next Project &rarr;</span>
+          <strong>Bunn &amp; Brew E-Commerce End-to-End Analytics</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <p class="lightbox-title" id="lightbox-title"></p>
+        <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+      </div>
+      <img class="lightbox-img" id="lightbox-img" src="../assets/projects/power-bi-superstore/01_executive_overview.png" alt="Power BI Executive Overview page with Sales/Profit switcher and KPI cards">
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Mahmoud Mohamed Abdelhafez</strong> &middot; Aspiring Data Analyst
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com">Email</a>
+        <span>&copy; <span id="year">2026</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

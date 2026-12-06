@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NYC Yellow Taxi / Uber Trip Analysis | Mahmoud Mohamed Abdelhafez</title>
+  <meta name="description" content="Data quality auditing, geospatial GPS filtering, feature engineering, and fare economics across 100,000 NYC trip records.">
+  <meta name="author" content="Mahmoud Mohamed Abdelhafez">
+  <meta name="theme-color" content="#08101c">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <script>
+    document.documentElement.classList.add("js");
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#case-main">Skip to case study content</a>
+
+  <header class="site-header subpage-header">
+    <nav class="container nav" aria-label="Case study navigation">
+      <a class="brand" href="../index.html" aria-label="Mahmoud Mohamed Abdelhafez portfolio home">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mahmoud Abdelhafez</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="case-nav-links">
+        <span class="nav-toggle-lines" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </button>
+
+      <ul class="nav-links" id="case-nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#skills">Skills</a></li>
+        <li><a class="active" href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#journey">Credentials</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+        <li class="nav-mobile-only"><a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
+        <li class="nav-mobile-only"><a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a class="nav-icon-link" href="https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>Project Repo</span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="case-main">
+    <section class="case-hero">
+      <div class="container">
+        <a class="breadcrumb" href="../index.html#projects">&larr; Back to Featured Projects</a>
+        <div>
+          <span class="section-kicker">Data Cleaning &amp; EDA Case Study</span>
+        </div>
+        <h1>NYC Yellow Taxi / Uber Trip Analysis</h1>
+        <p class="case-subtitle">Data quality auditing, geospatial GPS filtering, feature engineering, and fare economics across 100,000 NYC trip records.</p>
+
+        <div class="case-actions">
+          <a class="btn btn-primary" href="https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>View GitHub Repository</span></a> <a class="btn btn-secondary" href="../index.html#projects">All Projects</a>
+        </div>
+
+        <div class="case-kpi-strip" aria-label="Verified project metrics">
+          <div class="case-kpi-card"><strong>98,315</strong><span>Clean Trips (98.3%)</span></div>
+          <div class="case-kpi-card"><strong>$1,604,427</strong><span>Total Trip Revenue</span></div>
+          <div class="case-kpi-card"><strong>$13.18</strong><span>Average Fare ($6.03/mi)</span></div>
+          <div class="case-kpi-card"><strong>14.33 min</strong><span>Average Duration</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-gallery-section" aria-labelledby="visualizations-heading">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 24px;">
+          <span class="section-kicker">Visualizations</span>
+          <h2 id="visualizations-heading">Dashboard &amp; chart gallery.</h2>
+          <p class="section-lead">Select any view below to switch panels, or click the main preview to inspect full size.</p>
+        </div>
+
+        <div class="gallery-stage">
+          <div class="gallery-main-frame" id="gallery-main-frame" role="button" tabindex="0" aria-label="Open enlarged screenshot view">
+            <img id="gallery-main-img" src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" alt="Hourly trips volume and Trip Distance vs Fare Amount scatter plot">
+          </div>
+          <div class="gallery-caption-bar">
+            <p class="gallery-caption" id="gallery-caption">Hourly Demand &amp; Distance vs. Fare: Volume across available hours (00:00–14:00, 8 AM peak) and linear distance–fare scaling with JFK $52 flat-rate band.</p>
+            <span class="gallery-zoom-hint">Click preview to enlarge</span>
+          </div>
+          <div class="gallery-thumbs" role="group" aria-label="Select dashboard view">
+            <button class="gallery-thumb active" type="button" data-src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" data-alt="Hourly trips volume and Trip Distance vs Fare Amount scatter plot" data-caption="Hourly Demand &amp; Distance vs. Fare: Volume across available hours (00:00–14:00, 8 AM peak) and linear distance–fare scaling with JFK $52 flat-rate band." aria-pressed="true">
+              <img src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" loading="lazy" alt="Hourly &amp; Fare Scaling thumbnail">
+              <span>Hourly &amp; Fare Scaling</span>
+            </button>
+            <button class="gallery-thumb" type="button" data-src="../assets/projects/nyc-taxi/executive_kpis.png" data-alt="Executive KPI summary card grid for 98,315 cleaned NYC taxi trips" data-caption="Executive KPI Scorecard: Post-cleaning totals across revenue, average fare, distance, duration, fare per mile, and credit card tipping." aria-pressed="false">
+              <img src="../assets/projects/nyc-taxi/executive_kpis.png" loading="lazy" alt="Executive KPIs thumbnail">
+              <span>Executive KPIs</span>
+            </button>
+            <button class="gallery-thumb" type="button" data-src="../assets/projects/nyc-taxi/payment_and_rate_analysis.png" data-alt="Trips by payment type and average fare by NYC TLC rate code" data-caption="Payment &amp; Rate Code Economics: Credit Card (66.7%) vs. Cash (33.1%) share alongside flat-rate airport and metered fare averages." aria-pressed="false">
+              <img src="../assets/projects/nyc-taxi/payment_and_rate_analysis.png" loading="lazy" alt="Payment &amp; Rate Codes thumbnail">
+              <span>Payment &amp; Rate Codes</span>
+            </button>
+            <button class="gallery-thumb" type="button" data-src="../assets/projects/nyc-taxi/correlation_matrix.png" data-alt="Correlation heatmap of NYC taxi trip metrics" data-caption="Correlation Heatmap: Strong fare correlation with distance (r = 0.89) and duration (r = 0.82), versus near-zero impact from passenger count (r = 0.01)." aria-pressed="false">
+              <img src="../assets/projects/nyc-taxi/correlation_matrix.png" loading="lazy" alt="Correlation Matrix thumbnail">
+              <span>Correlation Matrix</span>
+            </button>
+            <button class="gallery-thumb" type="button" data-src="../assets/projects/nyc-taxi/pickup_density_map.png" data-alt="Geospatial scatter density map of NYC taxi pickups" data-caption="Pickup Density Map: Validated NYC bounding-box GPS pickups concentrated across Manhattan and JFK/LaGuardia airport corridors." aria-pressed="false">
+              <img src="../assets/projects/nyc-taxi/pickup_density_map.png" loading="lazy" alt="Pickup Density Map thumbnail">
+              <span>Pickup Density Map</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-body" aria-label="Analytical case study breakdown">
+      <div class="container case-grid">
+        <article class="case-block">
+          <h2>Business Problem</h2>
+          <p>Raw transportation telemetry frequently contains invalid meter entries—such as negative fares, zero-passenger logs, impossible speeds, and zeroed or out-of-bounds GPS coordinates—that corrupt revenue and operational KPIs unless systematically filtered.</p>
+        </article>
+
+        <article class="case-block">
+          <h2>Dataset</h2>
+          <p>100,000 trip records across 19 columns (uber_data.csv) accompanied by the official NYC TLC Yellow Taxi Data Dictionary. Timestamp auditing shows this 100k-row sample spans two partial dates (March 1 and March 10, 2016, hours 00:00–14:00).</p>
+        </article>
+
+        <article class="case-block">
+          <h2>Data Cleaning &amp; Preparation</h2>
+          <ul class="case-list">
+            <li>Removed 101 records with fare_amount &lt;= 0 and 3 records with zero passengers.</li>
+            <li>Filtered 990 out-of-bounds GPS rows outside NYC boundaries (latitude 40.0–41.5, longitude -75.0 to -73.0).</li>
+            <li>Removed 30 extreme-speed anomalies (&gt;100 mph) and invalid duration/distance entries, retaining 98,315 validated trips (98.3%).</li>
+          </ul>
+        </article>
+
+        <article class="case-block">
+          <h2>Analysis Methodology</h2>
+          <ul class="case-list">
+            <li>Parsed pickup and dropoff timestamps to engineer duration_min, pickup_hour, speed_mph, fare_per_mile, and tip_percentage.</li>
+            <li>Mapped numeric payment_type and RatecodeID identifiers using the official NYC TLC data dictionary.</li>
+            <li>Computed Pearson correlation matrices and geospatial pickup plots while explicitly documenting partial-day sampling constraints.</li>
+          </ul>
+        </article>
+
+        <article class="case-block full-span">
+          <h2>Tools Used</h2>
+          <ul class="case-list">
+            <li>Python (Pandas, NumPy)</li>
+            <li>Matplotlib &amp; Seaborn (Visualizations &amp; Correlation Heatmaps)</li>
+            <li>Jupyter Notebook</li>
+            <li>NYC TLC Yellow Taxi Data Dictionary</li>
+          </ul>
+        </article>
+
+        <article class="case-block">
+          <h2>Key Analytical Findings</h2>
+          <ul class="case-list">
+            <li>Cleaned trips generated $1,604,426.87 total revenue, averaging $13.18 fare, 3.04 miles distance, 14.33 minutes duration, and $6.03 fare per mile.</li>
+            <li>Trip distance (r = 0.89) and duration (r = 0.82) strongly drive fare_amount, while passenger_count (r = 0.01) has virtually no correlation with price.</li>
+            <li>Credit cards represent 66.7% of trips (65,622 rides) and record a 20.84% average tip, whereas cash tips are not captured in meter logs.</li>
+            <li>Standard metered trips account for 97.44% of volume ($12.09 avg fare), while JFK flat-rate ($52.00) and Newark ($66.81 avg) trips represent high-ticket airport runs.</li>
+          </ul>
+        </article>
+
+        <article class="case-block">
+          <h2>Business Recommendations</h2>
+          <ul class="case-list">
+            <li>Enforce ingestion checks to reject &lt;= $0 fares, zero passengers, and out-of-bounds GPS coordinates before KPI aggregation.</li>
+            <li>Monitor JFK and Newark airport rate codes separately from standard street-hail metrics due to distinct flat-rate and long-haul economics.</li>
+            <li>Encourage digital card settlements to preserve tip transparency and streamline reconciliation.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-pager" aria-label="More case studies">
+      <div class="container pager-grid">
+        <a class="pager-link prev" href="bunn-brew-analytics.html">
+          <span>&larr; Previous Project</span>
+          <strong>Bunn &amp; Brew E-Commerce End-to-End Analytics</strong>
+        </a>
+        <a class="pager-link next" href="superstore-python-eda.html">
+          <span>Next Project &rarr;</span>
+          <strong>Superstore Sales Analysis (Python EDA)</strong>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+    <div class="lightbox-inner">
+      <div class="lightbox-head">
+        <p class="lightbox-title" id="lightbox-title"></p>
+        <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
+      </div>
+      <img class="lightbox-img" id="lightbox-img" src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" alt="Hourly trips volume and Trip Distance vs Fare Amount scatter plot">
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>Mahmoud Mohamed Abdelhafez</strong> &middot; Aspiring Data Analyst
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com">Email</a>
+        <span>&copy; <span id="year">2026</span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,22 +1,56 @@
-# Mahmoud Mohamed Abdelhafez — Portfolio
+# Mahmoud Mohamed Abdelhafez — Data Analyst Portfolio
 
-A responsive, static portfolio built with plain HTML, CSS, and JavaScript.
+Personal portfolio website for **Mahmoud Mohamed Abdelhafez** — Aspiring Data Analyst, second-year Computer Science & AI student (Data Science specialization) at Al-Azhar University, and Digital Egypt Pioneers Initiative (DEPI) Data Analytics trainee.
 
-## Files
+**Live Website:** <https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/>
 
-- `index.html` — page structure and content
-- `styles.css` — responsive design and visual styling
-- `script.js` — mobile navigation, active section state, reveal animations, current year
-- `assets/profile.jpg` — profile photo
+---
 
-## Run locally
+## Featured Case Studies
 
-Open `index.html` in a browser.
+1. **[Power BI Superstore Sales & Profit Dashboard](https://github.com/Mahmoud-Abdelhafez1/power-bi-superstore-sales-dashboard)** — 6-page Star Schema Power BI report with DAX dynamic metric switching (`$2.30M` sales, `12.47%` profit margin, discount band & regional return diagnostics).
+2. **[Bunn & Brew E-Commerce Analytics](https://github.com/Mahmoud-Abdelhafez1/bunn-brew-ecommerce-analytics)** — 9-step Python cleaning pipeline (`4,000` raw → `3,870` validated orders), SQL Server schema (`BunnBrewDB`), and 3 executive dashboards (`EGP 12.03M` gross revenue).
+3. **[NYC Yellow Taxi / Uber Trip Analysis](https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis)** — Geospatial & fare validation across `100,000` records (`98,315` clean trips, `$1.60M` revenue, distance–fare correlation `r = 0.89`).
+4. **[Superstore Sales Analysis (Python EDA)](https://github.com/Mahmoud-Abdelhafez1/superstore-sales-analysis)** — Exploratory analysis across `9,994` retail records (`$2,297,200.86` sales, `$286,397.02` profit, category & discount analysis).
+5. **[Central Superstore SQL Server Analytics](https://github.com/Mahmoud-Abdelhafez1/sql-server-superstore-analytics)** — 5-dimension SQL Server Star Schema, T-SQL analytical queries, and `pyodbc`/Matplotlib executive dashboard (`1,175` orders, `$501,239.75` sales).
+6. **[Global Country Comparison — Power BI](https://github.com/Mahmoud-Abdelhafez1/power-bi-global-country-analysis)** — 6-page Power BI semantic model (`229` countries, `25+` DAX measures across GDP, health, energy, and trade).
+7. **[Global Country Comparison — Tableau](https://github.com/Mahmoud-Abdelhafez1/tableau-global-country-analysis)** — 3 coordinated Tableau dashboards + Global Development Story ([Live on Tableau Public](https://public.tableau.com/views/Mini_Project_17928596175180/Map-GDPperCapita?:language=en-US&:display_count=n&:origin=viz_share_link)).
 
-For a local development server in VS Code, you can use Live Server.
+---
 
-## GitHub Pages
+## Tech Stack & Structure
 
-Upload the contents of this folder to the repository that serves your GitHub Pages site. Keep `index.html` in the repository root.
+Built without external frontend frameworks using **semantic HTML5**, **modern CSS3 with design tokens**, and **Vanilla JavaScript** with progressive enhancement (all content and navigation remain functional if JavaScript is disabled).
 
-No build step or framework is required.
+```text
+mahmoud-portfolio/
+├── index.html                  # Main portfolio landing page
+├── styles.css                  # Design tokens, responsive grids, and case-study styles
+├── script.js                   # Navigation drawer, section tracking, project filters, gallery lightbox
+├── .nojekyll                   # Direct static file serving on GitHub Pages
+├── README.md
+├── assets/
+│   ├── favicon.svg             # Vector monogram icon
+│   ├── profile.jpg             # Profile portrait
+│   └── projects/               # Verified project dashboard & chart screenshots
+└── projects/                   # Dedicated case-study pages for each project
+    ├── power-bi-superstore.html
+    ├── bunn-brew-analytics.html
+    ├── nyc-taxi-analysis.html
+    ├── superstore-python-eda.html
+    ├── sql-server-superstore.html
+    ├── power-bi-country-comparison.html
+    └── tableau-country-comparison.html
+```
+
+---
+
+## Local Preview
+
+Serve the repository folder over HTTP (for example using Python):
+
+```bash
+python -m http.server 8000
+```
+
+Then visit `http://localhost:8000` in your browser.

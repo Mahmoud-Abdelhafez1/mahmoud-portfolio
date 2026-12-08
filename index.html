@@ -1,890 +1,1246 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mahmoud Mohamed Abdelhafez | Aspiring Data Analyst Portfolio</title>
-  <meta name="description" content="Portfolio of Mahmoud Mohamed Abdelhafez — Aspiring Data Analyst, second-year Computer Science & AI student at Al-Azhar University, and DEPI Data Analytics trainee skilled in Python, SQL, Power BI, Tableau, and Excel.">
-  <meta name="keywords" content="Mahmoud Mohamed Abdelhafez, Aspiring Data Analyst, Junior Data Analyst, Python Data Analysis, SQL Server, Power BI, Tableau, Excel, Data Analytics Portfolio, DEPI, Al-Azhar University">
-  <meta name="author" content="Mahmoud Mohamed Abdelhafez">
-  <meta name="theme-color" content="#070f1a">
-  <link rel="canonical" href="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-
-  <!-- Open Graph / Social Preview -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/">
-  <meta property="og:title" content="Mahmoud Mohamed Abdelhafez | Aspiring Data Analyst">
-  <meta property="og:description" content="Real-world Data Analytics projects in Python, SQL Server, Power BI, and Tableau by Mahmoud Mohamed Abdelhafez.">
-  <meta property="og:image" content="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/assets/projects/power-bi-superstore/01_executive_overview.png">
-
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Mahmoud Mohamed Abdelhafez | Aspiring Data Analyst">
-  <meta name="twitter:description" content="Portfolio showcasing end-to-end data cleaning, SQL warehousing, EDA, and interactive Power BI & Tableau dashboards.">
-  <meta name="twitter:image" content="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/assets/projects/power-bi-superstore/01_executive_overview.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css">
-
-  <script>
-    document.documentElement.classList.add("js");
-  </script>
-
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Mahmoud Mohamed Abdelhafez",
-    "jobTitle": "Aspiring Data Analyst",
-    "url": "https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/",
-    "email": "mailto:mahmoud.m.abdelhafez0@gmail.com",
-    "affiliation": {
-      "@type": "EducationalOrganization",
-      "name": "Faculty of Computers and Artificial Intelligence, Al-Azhar University"
-    },
-    "sameAs": [
-      "https://github.com/Mahmoud-Abdelhafez1",
-      "https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez"
-    ],
-    "knowsAbout": ["Python", "Pandas", "NumPy", "SQL", "SQL Server", "Power BI", "Tableau", "Microsoft Excel", "Data Cleaning", "Exploratory Data Analysis"]
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mahmoud Mohamed Abdelhafez | Data Analyst | Power BI, SQL & Python</title>
+<meta name="description" content="Mahmoud Mohamed Abdelhafez is a Data Analyst and Computer Science & AI student at Al-Azhar University, building Power BI dashboards, SQL data models, and Python cleaning pipelines." />
+<meta name="author" content="Mahmoud Mohamed Abdelhafez" />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<link rel="canonical" href="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/" />
+<meta name="theme-color" content="#04100F" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Mahmoud Mohamed Abdelhafez | Data Analyst" />
+<meta property="og:description" content="Power BI, SQL Server, Python and Tableau case studies from an early-career data analyst in Cairo." />
+<meta property="og:url" content="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/" />
+<meta property="og:image" content="https://mahmoud-abdelhafez1.github.io/mahmoud-portfolio/assets/profile.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304100F'/%3E%3Cpath d='M20 42 L20 28 M32 42 L32 20 M44 42 L44 32' stroke='%2334D3C8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%237DF3E8'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  if (localStorage.getItem('theme') === 'light') {
+    document.documentElement.classList.remove('dark');
+  } else {
+    document.documentElement.classList.add('dark');
   }
-  </script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          ink: { 950:'#04100F', 900:'#061917', 800:'#08211F', 700:'#0B2B28', 600:'#103A36' },
+          tealx: { glow:'#7DF3E8', DEFAULT:'#0d9488', dark:'#34D3C8', soft:'#5EEAD4' },
+          paper: { DEFAULT:'#FFFFFF', dim:'#D6E4E2' },
+        },
+        fontFamily: {
+          display: ['"Manrope"','sans-serif'],
+          body: ['"Inter"','sans-serif'],
+          mono: ['"IBM Plex Mono"','monospace'],
+        },
+        boxShadow: {
+          glow: '0 0 40px -10px rgba(125,243,232,0.35)',
+          'glow-sm': '0 0 18px -6px rgba(125,243,232,0.45)',
+        },
+      },
+    },
+  }
+</script>
+<style>
+  *{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none;transition:background-color .4s ease,color .4s ease}
+  @media (max-width:1024px),(hover:none){body{cursor:auto}}
+  ::selection{background:rgba(13,148,136,.28)}
+  .dark ::selection{background:rgba(125,243,232,.26);color:#fff}
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+  .dark ::-webkit-scrollbar-thumb{background:#103A36}
+  ::-webkit-scrollbar-thumb:hover{background:#0d9488}
+
+  .glass{background:rgba(255,255,255,.62);border:1px solid rgba(13,148,136,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 4px 15px -2px rgba(13,148,136,.06);transition:all .35s ease}
+  .dark .glass{background:rgba(11,43,40,.55);border:1px solid rgba(125,243,232,.12);box-shadow:0 8px 32px -12px rgba(0,0,0,.5)}
+  .glass-hover:hover{transform:translateY(-4px);border-color:rgba(13,148,136,.32);box-shadow:0 10px 30px -10px rgba(13,148,136,.22)}
+  .dark .glass-hover:hover{border-color:rgba(125,243,232,.4);box-shadow:0 0 40px -8px rgba(125,243,232,.28)}
+
+  .text-gradient{background:linear-gradient(120deg,#0d9488 0%,#065f56 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;color:transparent;display:inline-block}
+  .dark .text-gradient{background:linear-gradient(120deg,#fff 0%,#7df3e8 60%,#34d3c8 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:inline-block}
+
+  .typing-cursor{display:inline-block;width:3px;background-color:#0d9488;margin-left:4px;animation:blink 1s step-end infinite}
+  .dark .typing-cursor{background-color:#7df3e8}
+  @keyframes blink{50%{opacity:0}}
+
+  .grid-bg{background-image:linear-gradient(rgba(13,148,136,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,.055) 1px,transparent 1px);background-size:44px 44px}
+  .dark .grid-bg{background-image:linear-gradient(rgba(125,243,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,243,232,.05) 1px,transparent 1px)}
+
+  .section-eyebrow{font-family:'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:600;color:#0d9488}
+  .dark .section-eyebrow{color:#5eead4;font-weight:400}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+  .reveal-scale{opacity:0;transform:scale(.94);transition:opacity .7s ease,transform .7s ease}
+  .reveal-scale.visible{opacity:1;transform:scale(1)}
+
+  @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .animate-floatY{animation:floatY 5s ease-in-out infinite}
+  @keyframes pulseGlow{0%,100%{opacity:.55;filter:blur(18px)}50%{opacity:1;filter:blur(26px)}}
+  .animate-pulseGlow{animation:pulseGlow 3.2s ease-in-out infinite}
+
+  /* ---------- cinematic intro ---------- */
+  #preloader{position:fixed;inset:0;z-index:200;overflow:hidden;opacity:1;visibility:visible;
+    background:radial-gradient(ellipse at 50% 38%,rgba(13,148,136,.16) 0%,rgba(6,10,14,.04) 36%,transparent 62%),
+      radial-gradient(ellipse at 74% 26%,rgba(52,150,211,.10) 0%,transparent 34%),
+      radial-gradient(ellipse at 16% 80%,rgba(16,58,54,.55) 0%,transparent 40%),
+      #03090b;
+    font-family:'Inter',sans-serif;color:#fff;
+    transition:opacity .75s cubic-bezier(.22,1,.36,1),visibility .75s linear}
+  #preloader.is-finishing{opacity:0;visibility:hidden;pointer-events:none}
+  #preloader *{box-sizing:border-box}
+  .search-intro{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:32px}
+  .search-intro-stage{position:relative;width:min(1040px,100%);min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+
+  .skip-intro{position:absolute;right:18px;bottom:18px;z-index:120;padding:8px 14px;border-radius:999px;
+    border:1px solid rgba(186,220,232,.18);background:rgba(255,255,255,.04);color:rgba(216,244,249,.62);
+    font:500 .66rem 'IBM Plex Mono',monospace;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}
+  .skip-intro:hover{color:#fff;border-color:rgba(125,243,232,.5)}
+
+  .search-top-label{position:absolute;top:12px;left:50%;transform:translateX(-50%) translateY(14px);opacity:0;
+    font:500 .68rem 'IBM Plex Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:rgba(186,220,232,.55);
+    transition:opacity .7s ease,transform .7s cubic-bezier(.22,1,.36,1);white-space:nowrap}
+  .search-top-label.visible{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  .search-box{position:relative;display:flex;align-items:center;gap:12px;width:min(720px,100%);min-height:64px;padding:0 18px;
+    border:1px solid rgba(164,205,220,.14);border-radius:999px;background:linear-gradient(135deg,rgba(255,255,255,.075),rgba(255,255,255,.03));
+    backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+    box-shadow:0 22px 85px rgba(0,0,0,.42),0 0 48px rgba(61,167,209,.08),0 0 0 1px rgba(125,243,232,.045) inset;
+    opacity:0;transform:translateY(14px) scale(.95);
+    transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),border-color .35s ease,box-shadow .45s ease}
+  .search-box.visible{opacity:1;transform:translateY(0) scale(1)}
+  .search-box.is-searching{border-color:rgba(125,243,232,.6);box-shadow:0 16px 70px rgba(13,148,136,.2),0 0 48px rgba(125,243,232,.1),0 0 0 1px rgba(125,243,232,.11) inset;transform:translateY(0) scale(.97)}
+
+  .search-intro-stage.query-submitted .search-box{position:absolute;top:2%;left:50%;width:min(780px,100%);transform:translate(-50%,0) scale(.93);opacity:1;z-index:20}
+  .search-intro-stage.query-submitted .search-top-label{opacity:.22;transform:translateX(-50%) translateY(-8px)}
+
+  .search-query{flex:1;min-width:0;color:#f4fbfd;font-family:'Manrope','Inter',sans-serif;font-size:clamp(.95rem,1.8vw,1.16rem);
+    font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+  .search-query-cursor{display:inline-block;width:2px;height:1.1em;margin-left:5px;vertical-align:-.16em;border-radius:4px;background:#7df3e8;box-shadow:0 0 12px rgba(125,243,232,.55);animation:blink 1s step-end infinite}
+  .name-accent{color:#7dd3fc;text-shadow:0 0 6px rgba(125,211,252,.6),0 0 20px rgba(56,189,248,.35)}
+
+  .search-action-icon{width:40px;height:40px;margin-left:auto;display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+    border-radius:50%;border:1px solid rgba(125,243,232,.12);background:rgba(255,255,255,.03);color:#d5f0f7;
+    cursor:pointer;transition:transform .25s ease,background .25s ease,box-shadow .25s ease}
+  .search-action-icon.ready{border-color:rgba(125,243,232,.28);background:radial-gradient(circle,rgba(125,243,232,.14),rgba(255,255,255,.02) 66%);box-shadow:0 0 22px rgba(125,243,232,.1)}
+  .search-action-icon.is-clicked{transform:scale(.88);background:rgba(125,243,232,.16);box-shadow:0 0 0 8px rgba(125,243,232,.04),0 0 28px rgba(125,243,232,.24)}
+
+  .search-ai-overview{position:absolute;left:50%;top:13%;width:min(820px,96%);opacity:0;transform:translate(-50%,18px) scale(.97);filter:blur(8px);
+    pointer-events:none;z-index:14;transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1)}
+  .search-ai-overview.visible{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}
+  .search-ai-overview.hiding{opacity:0;transform:translate(-50%,-14px) scale(.985);filter:blur(5px)}
+  .ai-overview-intro{margin:0 0 10px;color:rgba(236,246,249,.9);font:500 clamp(.85rem,1.5vw,1rem)/1.55 'Inter',sans-serif}
+  .ai-response-card{position:relative;overflow:hidden;border:1px solid rgba(178,211,222,.12);border-radius:18px;
+    background:linear-gradient(145deg,rgba(255,255,255,.062),rgba(255,255,255,.022));backdrop-filter:blur(20px);
+    box-shadow:0 22px 75px rgba(0,0,0,.3),0 0 0 1px rgba(125,243,232,.03) inset}
+  .ai-response-header{min-height:52px;display:flex;align-items:center;gap:10px;padding:0 17px;border-bottom:1px solid rgba(178,211,222,.09)}
+  .ai-response-icon{width:27px;height:27px;display:flex;align-items:center;justify-content:center;border-radius:8px;
+    background:linear-gradient(135deg,rgba(125,243,232,.15),rgba(14,165,233,.12));border:1px solid rgba(125,243,232,.1);color:#bcf4f0}
+  .ai-response-kicker{color:rgba(188,226,235,.46);font:500 .56rem 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+  .ai-response-title{margin-top:2px;color:#f0fbfd;font:700 clamp(.92rem,1.7vw,1.04rem)/1.2 'Manrope',sans-serif;letter-spacing:-.02em}
+  .ai-response-body{min-height:86px;padding:15px 18px 16px;color:rgba(218,239,244,.74);font:400 clamp(.76rem,1.4vw,.88rem)/1.72 'Inter',sans-serif}
+  .ai-stream-cursor{display:inline-block;width:2px;height:1.02em;margin-left:4px;vertical-align:-.16em;border-radius:3px;background:#7df3e8;animation:blink .9s step-end infinite}
+
+  .professional-results{position:absolute;left:0;right:0;top:33%;height:460px;opacity:0;pointer-events:none;transition:opacity .45s ease}
+  .professional-results.visible{opacity:1}
+  .professional-profile-panel{position:absolute;left:50%;top:0;width:min(880px,94%);transform:translate(-50%,26px) scale(.97);padding:22px;
+    border:1px solid rgba(171,217,231,.12);border-radius:22px;
+    background:radial-gradient(circle at 95% 8%,rgba(125,243,232,.07),transparent 22%),
+      radial-gradient(circle at 8% 100%,rgba(14,165,233,.07),transparent 26%),
+      linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.026));
+    backdrop-filter:blur(22px);box-shadow:0 24px 80px rgba(0,0,0,.32);
+    opacity:0;filter:blur(10px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1)}
+  .professional-results.visible .professional-profile-panel{opacity:1;transform:translate(-50%,0) scale(1);filter:blur(0)}
+  .pp-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:15px}
+  .pp-avatar{width:56px;height:56px;padding:2px;border-radius:16px;background:linear-gradient(145deg,rgba(125,243,232,.75),rgba(14,165,233,.3))}
+  .pp-avatar img{width:100%;height:100%;object-fit:cover;border-radius:14px;display:block}
+  .pp-kicker,.pp-label{display:block;color:rgba(190,230,240,.46);font:500 .56rem 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase}
+  .pp-heading h2{margin:4px 0 0;color:#f5fcfe;font:800 clamp(1.15rem,2.5vw,1.65rem)/1.1 'Manrope',sans-serif;letter-spacing:-.035em}
+  .pp-heading p{margin-top:6px;color:#5eead4;font:600 .72rem 'Inter',sans-serif}
+  .pp-status{display:inline-flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid rgba(125,243,232,.12);border-radius:999px;
+    color:rgba(216,244,249,.5);font:500 .52rem 'IBM Plex Mono',monospace;letter-spacing:.12em;white-space:nowrap}
+  .status-dot{width:6px;height:6px;border-radius:50%;background:#7df3e8;box-shadow:0 0 10px rgba(125,243,232,.65)}
+  .pp-divider{height:1px;margin:18px 0;background:linear-gradient(90deg,transparent,rgba(125,243,232,.16),transparent)}
+  .pp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .pp-card{display:flex;gap:11px;padding:13px;border:1px solid rgba(171,217,231,.08);border-radius:15px;background:rgba(255,255,255,.022)}
+  .pp-card.featured{border-color:rgba(125,243,232,.16)}
+  .pp-icon{width:33px;height:33px;flex:0 0 auto;display:flex;align-items:center;justify-content:center;border-radius:10px;
+    border:1px solid rgba(125,243,232,.11);background:rgba(125,243,232,.05);color:#aef2ea}
+  .pp-card h3{margin-top:5px;color:rgba(241,250,252,.92);font:700 .76rem/1.35 'Manrope',sans-serif}
+  .pp-card p{margin-top:4px;color:rgba(207,232,238,.55);font:400 .6rem/1.5 'Inter',sans-serif}
+  .pp-skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .pp-skills span{padding:5px 8px;border:1px solid rgba(171,217,231,.08);border-radius:999px;background:rgba(255,255,255,.02);
+    color:rgba(210,235,240,.55);font:500 .49rem 'IBM Plex Mono',monospace;letter-spacing:.05em}
+
+  .search-merge-core{position:absolute;left:50%;top:52%;width:20px;height:20px;border-radius:50%;
+    background:radial-gradient(circle,#e6fffd 0%,#7df3e8 32%,rgba(125,243,232,.18) 70%,transparent 72%);
+    box-shadow:0 0 35px rgba(125,243,232,.55),0 0 100px rgba(14,165,233,.28);
+    transform:translate(-50%,-50%) scale(.2);opacity:0;transition:transform .7s cubic-bezier(.22,1,.36,1),opacity .5s ease;z-index:8}
+  .search-merge-core.active{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .search-merge-core.pulse{animation:mergePulse .65s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes mergePulse{
+    0%{transform:translate(-50%,-50%) scale(.6);box-shadow:0 0 28px rgba(125,243,232,.35)}
+    50%{transform:translate(-50%,-50%) scale(3.2);box-shadow:0 0 45px rgba(125,243,232,.75),0 0 160px rgba(14,165,233,.42)}
+    100%{transform:translate(-50%,-50%) scale(.35);box-shadow:0 0 26px rgba(125,243,232,.28)}}
+  .search-ripple{position:absolute;left:50%;top:52%;width:20px;height:20px;border:1px solid rgba(125,243,232,.3);border-radius:50%;
+    transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none}
+  .search-ripple.active{animation:rippleOut 1s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes rippleOut{0%{opacity:.65;transform:translate(-50%,-50%) scale(.2)}75%{opacity:.2}100%{opacity:0;transform:translate(-50%,-50%) scale(15)}}
+
+  .search-identity{position:absolute;left:50%;top:52%;width:min(640px,100%);text-align:center;opacity:0;
+    transform:translate(-50%,-46%) scale(.9);filter:blur(10px);pointer-events:none;
+    transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1),filter .7s cubic-bezier(.22,1,.36,1)}
+  .search-identity.visible{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0)}
+  .identity-avatar{width:64px;height:64px;margin:0 auto 16px;padding:2px;border-radius:20px;
+    background:linear-gradient(145deg,rgba(125,243,232,.78),rgba(14,165,233,.4),rgba(255,255,255,.06));
+    box-shadow:0 0 35px rgba(125,243,232,.14)}
+  .identity-avatar img{width:100%;height:100%;object-fit:cover;border-radius:18px;display:block}
+  .identity-kicker{margin-bottom:12px;font:500 .64rem 'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;color:rgba(174,218,229,.5)}
+  .identity-name{margin:0;font:800 clamp(1.9rem,6vw,4rem)/1.03 'Manrope',sans-serif;letter-spacing:-.05em;
+    background:linear-gradient(100deg,#fff 0%,#d9fdfa 42%,#7df3e8 72%,#38bdf8 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .identity-role{margin-top:10px;color:#aef2ea;font:700 clamp(.95rem,2.3vw,1.3rem) 'Inter',sans-serif;letter-spacing:-.02em}
+  .identity-slogan{margin-top:14px;color:rgba(201,229,235,.52);font:500 clamp(.74rem,1.6vw,.9rem) 'Inter',sans-serif}
+  .identity-line{width:0;height:1px;margin:18px auto 0;background:linear-gradient(90deg,transparent,rgba(125,243,232,.55),transparent);transition:width 1s cubic-bezier(.22,1,.36,1)}
+  .search-identity.visible .identity-line{width:min(240px,55%)}
+
+  .cursor-arrow{position:fixed;left:0;top:0;width:24px;height:24px;opacity:0;pointer-events:none;z-index:999;
+    transform-origin:5px 4px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(125,243,232,.28));
+    transition:opacity .18s ease,transform .16s ease}
+  #cursor-wrap.ready .cursor-arrow{opacity:1}
+  #cursor-wrap.hovering .cursor-arrow{transform:rotate(-8deg) scale(1.12)}
+
+  @media (max-width:760px){
+    .search-intro{padding:18px}
+    .search-box{min-height:56px;padding:0 12px;gap:8px}
+    .search-intro-stage{min-height:90vh}
+    .search-intro-stage.query-submitted .search-box{top:2.4%;width:96%;transform:translate(-50%,0) scale(.98)}
+    .search-ai-overview{top:15%;width:96%}
+    .ai-response-body{min-height:104px;padding:12px 13px 14px;font-size:.72rem}
+    .professional-results{top:36%;height:56%;min-height:360px}
+    .professional-profile-panel{width:100%;padding:14px;border-radius:16px}
+    .pp-head{grid-template-columns:auto 1fr;gap:10px}
+    .pp-status{grid-column:2;justify-self:start;margin-top:-2px}
+    .pp-avatar{width:44px;height:44px;border-radius:13px}
+    .pp-grid{grid-template-columns:1fr;gap:8px}
+    .pp-card{padding:10px;border-radius:12px}
+    .pp-card h3{font-size:.68rem}
+    .pp-card p{font-size:.54rem}
+    .pp-skills span{font-size:.44rem}
+    .identity-name{font-size:clamp(1.5rem,7.5vw,2.2rem)}
+    .search-query{font-size:.82rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    #preloader *,#preloader{animation:none!important;transition-duration:.01ms!important}
+    .reveal,.reveal-scale{opacity:1!important;transform:none!important}
+  }
+</style>
 </head>
 
-<body>
-  <a class="skip-link" href="#main-content">Skip to main content</a>
+<body class="bg-[#F1F7F6] text-[#071816] dark:bg-ink-900 dark:text-white antialiased">
+<noscript><style>#preloader{display:none!important}.reveal,.reveal-scale{opacity:1!important;transform:none!important}</style></noscript>
 
-  <header class="site-header" id="top">
-    <nav class="container nav" aria-label="Primary navigation">
-      <a class="brand" href="#home" aria-label="Mahmoud Mohamed Abdelhafez home">
-        <span class="brand-mark" aria-hidden="true">M</span>
-        <span>Mahmoud Abdelhafez</span>
-      </a>
+<!-- CINEMATIC INTRO -->
+<div id="preloader" role="status" aria-label="Intro animation, press Escape to skip">
+  <div class="search-intro">
+    <div class="search-intro-stage" id="intro-stage">
+      <div class="search-top-label" id="intro-label">Personal Search Preview</div>
 
-      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-nav-links">
-        <span class="nav-toggle-lines" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
+      <div class="search-box" id="intro-box">
+        <span aria-hidden="true"><i data-lucide="search" style="width:19px;height:19px;color:rgba(213,240,247,.72)"></i></span>
+        <span class="search-query" id="intro-query"><span class="search-query-cursor" aria-hidden="true"></span></span>
+        <button type="button" class="search-action-icon" id="intro-action" aria-label="Open profile">
+          <i data-lucide="bar-chart-3" style="width:17px;height:17px"></i>
+        </button>
+      </div>
+
+      <section class="search-ai-overview" id="intro-ai" aria-live="polite">
+        <p class="ai-overview-intro" id="intro-ai-intro"></p>
+        <div class="ai-response-card">
+          <div class="ai-response-header">
+            <span class="ai-response-icon" aria-hidden="true"><i data-lucide="sparkles" style="width:14px;height:14px"></i></span>
+            <div>
+              <div class="ai-response-kicker">Profile Summary</div>
+              <div class="ai-response-title">Mahmoud Mohamed Abdelhafez</div>
+            </div>
+          </div>
+          <div class="ai-response-body">
+            <span id="intro-ai-text"></span><span class="ai-stream-cursor" aria-hidden="true"></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="professional-results" id="intro-results">
+        <section class="professional-profile-panel">
+          <div class="pp-head">
+            <div class="pp-avatar"><img src="assets/profile.jpg" alt="" /></div>
+            <div class="pp-heading">
+              <span class="pp-kicker">Professional snapshot</span>
+              <h2>Mahmoud Mohamed Abdelhafez</h2>
+              <p>Data Analyst &middot; Business Intelligence &middot; Cairo</p>
+            </div>
+            <div class="pp-status"><span class="status-dot"></span><span>PROFILE</span></div>
+          </div>
+          <div class="pp-divider"></div>
+          <div class="pp-grid">
+            <article class="pp-card featured">
+              <div class="pp-icon"><i data-lucide="bar-chart-3" style="width:16px;height:16px"></i></div>
+              <div>
+                <span class="pp-label">Core stack</span>
+                <h3>SQL Server &middot; Python &middot; Power BI</h3>
+                <p>Cleaning pipelines, star schemas, KPI dashboards.</p>
+              </div>
+            </article>
+            <article class="pp-card">
+              <div class="pp-icon"><i data-lucide="graduation-cap" style="width:16px;height:16px"></i></div>
+              <div>
+                <span class="pp-label">Education</span>
+                <h3>B.Sc. Computer Science &amp; AI</h3>
+                <p>Al-Azhar University &middot; Data Science track</p>
+              </div>
+            </article>
+            <article class="pp-card">
+              <div class="pp-icon"><i data-lucide="briefcase" style="width:16px;height:16px"></i></div>
+              <div>
+                <span class="pp-label">Training</span>
+                <h3>DEPI &mdash; Data Analytics</h3>
+                <p>Digital Egypt Pioneers Initiative</p>
+              </div>
+            </article>
+            <article class="pp-card">
+              <div class="pp-icon"><i data-lucide="target" style="width:16px;height:16px"></i></div>
+              <div>
+                <span class="pp-label">Open to</span>
+                <h3>Data Analyst internships</h3>
+                <p>Junior analyst roles &amp; freelance BI work</p>
+              </div>
+            </article>
+          </div>
+          <div class="pp-skills">
+            <span>DATA CLEANING</span><span>STAR SCHEMA</span><span>DASHBOARDS</span><span>EDA</span>
+          </div>
+        </section>
+      </div>
+
+      <div class="search-merge-core" id="intro-merge" aria-hidden="true"></div>
+      <div class="search-ripple" id="intro-ripple" aria-hidden="true"></div>
+
+      <div class="search-identity" id="intro-identity" aria-hidden="true">
+        <div class="identity-avatar"><img src="assets/profile.jpg" alt="" /></div>
+        <div class="identity-kicker">Profile found</div>
+        <h2 class="identity-name">Mahmoud Abdelhafez</h2>
+        <div class="identity-role">Data Analyst</div>
+        <div class="identity-slogan">&ldquo;I clean messy data and turn it into decisions.&rdquo;</div>
+        <div class="identity-line"></div>
+      </div>
+
+      <button type="button" class="skip-intro" id="skip-intro">Skip intro</button>
+    </div>
+  </div>
+</div>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor-wrap" class="pointer-events-none fixed inset-0 z-[100] hidden lg:block" aria-hidden="true">
+  <div class="cursor-arrow" id="cursor-arrow">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible">
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#7DF3E8"/><stop offset="100%" stop-color="#38BDF8"/>
+        </linearGradient>
+      </defs>
+      <path d="M5.6 3 19.6 15.6l-6.6 1.1 3.4 5.3-2.6 1.6-3.4-5.4-4.1 5L5.6 3Z" fill="url(#cg)" stroke="#04100F" stroke-width="1.1" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<button id="scroll-top" aria-label="Scroll to top"
+  class="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-tealx dark:bg-tealx-dark text-white dark:text-ink-950 shadow-lg opacity-0 translate-y-10 pointer-events-none transition-all duration-300 hover:scale-110 active:scale-95">
+  <i data-lucide="arrow-up" style="width:22px;height:22px"></i>
+</button>
+
+<a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[210] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900">Skip to content</a>
+
+<!-- NAVBAR -->
+<header id="navbar" class="fixed inset-x-0 top-0 z-50 transition-all duration-500 bg-transparent">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10">
+    <button data-scroll="home" data-cursor-hover class="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white transition-transform hover:scale-105 active:scale-95">
+      <i data-lucide="bar-chart-2" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i>
+      Mahmoud<span class="text-tealx dark:text-tealx-glow">.</span>
+    </button>
+
+    <ul class="hidden items-center gap-8 lg:flex" id="nav-desktop">
+      <li><button data-scroll="home" data-nav class="nav-link relative font-body text-sm font-medium text-slate-900 dark:text-white">Home</button></li>
+      <li><button data-scroll="about" data-nav class="nav-link relative font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">About</button></li>
+      <li><button data-scroll="skills" data-nav class="nav-link relative font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Skills</button></li>
+      <li><button data-scroll="experience" data-nav class="nav-link relative font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Experience</button></li>
+      <li><button data-scroll="projects" data-nav class="nav-link relative font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Projects</button></li>
+      <li><button data-scroll="certificates" data-nav class="nav-link relative font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Certificates</button></li>
+      <li><button data-scroll="contact" data-nav class="nav-link relative font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Contact</button></li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle" aria-label="Toggle dark mode"
+        class="rounded-full p-2 text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-all hover:rotate-12 hover:scale-110 active:scale-95 glass">
+        <i data-lucide="moon" class="block dark:hidden" style="width:18px;height:18px"></i>
+        <i data-lucide="sun" class="hidden dark:block" style="width:18px;height:18px"></i>
       </button>
+      <button id="menu-btn" class="p-1 text-slate-900 dark:text-white lg:hidden transition-transform active:scale-90" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" style="width:26px;height:26px"></i>
+      </button>
+    </div>
+  </nav>
 
-      <ul class="nav-links" id="primary-nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#journey">Credentials</a></li>
-        <li><a href="#contact">Contact</a></li>
-        <li class="nav-mobile-only"><a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
-        <li class="nav-mobile-only"><a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
-      </ul>
+  <div id="mobile-menu" class="glass overflow-hidden lg:hidden" style="max-height:0;transition:max-height .35s ease">
+    <ul class="flex flex-col gap-1 px-6 pb-6 pt-2" id="mobile-links"></ul>
+  </div>
+</header>
 
-      <div class="nav-actions">
-        <a class="nav-icon-link" href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <a class="nav-icon-link" href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-          <span>LinkedIn</span>
-        </a>
-      </div>
-    </nav>
-  </header>
+<main id="main-content">
 
-  <main id="main-content">
-    <!-- Hero (Immediate visibility — no scroll-reveal opacity lock above the fold) -->
-    <section class="hero" id="home" aria-labelledby="hero-heading">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">
-            <span class="hero-eyebrow-line" aria-hidden="true"></span>
-            Computer Science &amp; AI Student | DEPI Data Analytics
-          </p>
-          <h1 id="hero-heading">Mahmoud Mohamed Abdelhafez</h1>
-          <p class="hero-role">Aspiring Data Analyst</p>
-          <p class="hero-summary">
-            I turn raw data into meaningful insights through analysis, visualization, and business-focused problem solving.
-          </p>
+  <!-- HERO -->
+  <section id="home" class="relative flex min-h-screen items-center overflow-hidden pt-28 pb-20">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute inset-0 grid-bg opacity-60" style="mask-image:radial-gradient(ellipse at center,black 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,black 10%,transparent 75%)"></div>
+      <svg class="absolute -bottom-10 left-0 w-[140%] opacity-10 dark:opacity-[0.18]" viewBox="0 0 1200 300" fill="none">
+        <path d="M0 220 L100 190 L200 230 L300 140 L400 180 L500 90 L600 150 L700 70 L800 120 L900 60 L1000 100 L1100 40 L1200 90"
+          stroke="#0d9488" class="dark:stroke-[#7DF3E8]" stroke-width="2"/>
+      </svg>
+      <span class="absolute h-1.5 w-1.5 rounded-full bg-tealx/70 dark:bg-tealx-glow/70 animate-floatY" style="top:15%;left:12%"></span>
+      <span class="absolute h-1.5 w-1.5 rounded-full bg-tealx/70 dark:bg-tealx-glow/70 animate-floatY" style="top:30%;left:70%;animation-delay:.8s"></span>
+      <span class="absolute h-1.5 w-1.5 rounded-full bg-tealx/70 dark:bg-tealx-glow/70 animate-floatY" style="top:62%;left:38%;animation-delay:1.4s"></span>
+    </div>
 
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#projects">
-              <span>View My Projects</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
-            </a>
-            <a class="btn btn-secondary" href="#contact">
-              <span>Contact Me</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </a>
-          </div>
+    <div class="relative mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-16 px-6 lg:grid-cols-2 lg:px-10">
+      <div class="reveal">
+        <p class="section-eyebrow mb-5 flex items-center gap-2">
+          <span class="h-1.5 w-1.5 rounded-full bg-tealx dark:bg-tealx-glow"></span>
+          Data Analyst &middot; Cairo, Egypt
+        </p>
+        <h1 class="font-display text-4xl font-extrabold leading-[1.07] text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
+          Mahmoud Mohamed<br class="hidden sm:block" /> Abdelhafez
+        </h1>
 
-          <div class="hero-social" aria-label="Direct profiles">
-            <a class="social-link" href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              <span>github.com/Mahmoud-Abdelhafez1</span>
-            </a>
-            <a class="social-link" href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-              <span>LinkedIn Profile</span>
-            </a>
-            <a class="social-link" href="mailto:mahmoud.m.abdelhafez0@gmail.com">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-              <span>mahmoud.m.abdelhafez0@gmail.com</span>
-            </a>
-          </div>
+        <div class="mt-5 flex min-h-[64px] items-center sm:min-h-[74px]">
+          <span id="typewriter" class="font-display text-xl font-semibold leading-snug text-gradient sm:text-2xl"></span>
+          <span class="typing-cursor h-6 sm:h-7"></span>
         </div>
 
-        <div class="hero-visual">
-          <div class="portrait-studio">
-            <div class="portrait-mat">
-              <div class="portrait-canvas">
-                <img src="assets/profile.jpg" width="1024" height="1024" alt="Portrait of Mahmoud Mohamed Abdelhafez, Aspiring Data Analyst">
-              </div>
-            </div>
-            <div class="studio-telemetry">
-              <div class="telemetry-top">
-                <span class="telemetry-label">Analytics Telemetry</span>
-                <span class="telemetry-meta tnum">Verified Portfolio</span>
-              </div>
-              <svg class="telemetry-chart" viewBox="0 0 360 44" fill="none" aria-hidden="true">
-                <line x1="0" y1="39" x2="360" y2="39" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
-                <rect x="8" y="25" width="20" height="14" rx="2" fill="rgba(45,212,191,0.22)"/>
-                <rect x="44" y="19" width="20" height="20" rx="2" fill="rgba(45,212,191,0.30)"/>
-                <rect x="80" y="23" width="20" height="16" rx="2" fill="rgba(45,212,191,0.25)"/>
-                <rect x="116" y="14" width="20" height="25" rx="2" fill="rgba(45,212,191,0.38)"/>
-                <rect x="152" y="17" width="20" height="22" rx="2" fill="rgba(45,212,191,0.32)"/>
-                <rect x="188" y="10" width="20" height="29" rx="2" fill="rgba(45,212,191,0.44)"/>
-                <rect x="224" y="13" width="20" height="26" rx="2" fill="rgba(45,212,191,0.38)"/>
-                <rect x="260" y="8" width="20" height="31" rx="2" fill="rgba(45,212,191,0.52)"/>
-                <rect x="296" y="10" width="20" height="29" rx="2" fill="rgba(45,212,191,0.48)"/>
-                <rect x="332" y="5" width="20" height="34" rx="2" fill="rgba(45,212,191,0.68)"/>
-                <path d="M18 23 L54 17 L90 21 L126 12 L162 15 L198 8 L234 11 L270 6 L306 8 L342 3" stroke="#38bdf8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="126" cy="12" r="2.8" fill="#2dd4bf"/>
-                <circle cx="270" cy="6" r="2.8" fill="#2dd4bf"/>
-                <circle cx="342" cy="3" r="3.2" fill="#eef3f8" stroke="#2dd4bf" stroke-width="1.8"/>
-              </svg>
-              <div class="telemetry-stats">
-                <div class="telemetry-stat">
-                  <strong>7 Repos</strong>
-                  <span>Case Studies</span>
-                </div>
-                <div class="telemetry-stat">
-                  <strong>4 BI &amp; Code</strong>
-                  <span>Core Stacks</span>
-                </div>
-                <div class="telemetry-stat">
-                  <strong>Al-Azhar</strong>
-                  <span>DEPI Track</span>
-                </div>
-              </div>
-              <div class="telemetry-stack" aria-label="Primary toolset">
-                <span>Python</span>
-                <span>SQL Server</span>
-                <span>Power BI</span>
-                <span>Tableau</span>
-                <span>Excel</span>
-              </div>
-            </div>
-          </div>
+        <p class="mt-3 max-w-lg font-body text-base leading-relaxed text-slate-600 dark:text-paper-dim/80">
+          Computer Science &amp; AI student at Al-Azhar University and a DEPI Data Analytics trainee.
+          I clean undocumented exports in Python, model them in SQL Server, and build Power BI
+          dashboards that answer one specific business question.
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-4">
+          <button data-scroll="projects" data-cursor-hover
+            class="group flex items-center gap-2 rounded-full bg-tealx px-6 py-3 font-body text-sm font-semibold text-white shadow-md dark:bg-tealx-dark dark:text-ink-950 dark:shadow-glow transition-all duration-300 hover:-translate-y-1 hover:scale-105 active:scale-95">
+            View my work
+            <i data-lucide="arrow-right" class="transition-transform group-hover:translate-x-1" style="width:16px;height:16px"></i>
+          </button>
+          <a href="assets/Mahmoud-Abdelhafez-CV.pdf" download data-cursor-hover
+            class="group flex items-center gap-2 rounded-full border border-tealx/25 bg-white/50 px-6 py-3 font-body text-sm font-semibold text-slate-700 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-tealx hover:bg-tealx/5 dark:border-tealx-soft/40 dark:bg-transparent dark:text-white dark:hover:border-tealx-glow active:scale-95">
+            <i data-lucide="download" style="width:16px;height:16px" class="text-tealx dark:text-white"></i> Download CV
+          </a>
+          <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" data-cursor-hover
+            class="flex items-center gap-2 rounded-full border border-slate-300/70 px-6 py-3 font-body text-sm font-semibold text-slate-600 transition-all duration-300 hover:-translate-y-1 hover:border-tealx hover:text-tealx dark:border-white/15 dark:text-paper-dim/80 dark:hover:border-tealx-glow dark:hover:text-white">
+            <i data-lucide="github" style="width:16px;height:16px"></i> GitHub
+          </a>
         </div>
       </div>
-    </section>
 
-    <!-- About -->
-    <section class="section section-divided" id="about" aria-labelledby="about-heading">
-      <div class="container">
-        <div class="about-grid">
-          <div class="reveal">
-            <div class="section-header" style="margin-bottom: 0;">
-              <span class="section-kicker">About</span>
-              <h2 id="about-heading">Building practical analytics habits through real datasets.</h2>
-            </div>
-
-            <dl class="about-facts">
-              <div class="fact-row">
-                <dt>Location</dt>
-                <dd>Egypt</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Academic Track</dt>
-                <dd>B.Sc. Computer Science &amp; AI (2nd Year)</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Practical Training</dt>
-                <dd>DEPI Data Analytics Track</dd>
-              </div>
-              <div class="fact-row">
-                <dt>Target Roles</dt>
-                <dd>Internships &amp; Junior Data Analyst</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="about-narrative reveal">
-            <p class="lead-paragraph">
-              I am a second-year student at the Faculty of Computers and Artificial Intelligence at Al-Azhar University (Data Science specialization) and a Data Analytics trainee in the Digital Egypt Pioneers Initiative (DEPI).
-            </p>
-            <p>
-              My focus is on building reliable analytical workflows from the ground up. Across my university coursework and DEPI training, I have concentrated on the parts of data work that determine whether a dashboard can actually be trusted: auditing raw tables for duplicates and invalid values, standardizing messy text and dates, modeling relational Star Schemas in SQL Server, and computing clear business KPIs.
-            </p>
-            <p>
-              I test what I learn on complete end-to-end projects—from cleaning 4,000 noisy e-commerce order logs and 100,000 NYC taxi trip rows in Python to designing interactive multi-page dashboards in Power BI and Tableau. My goal is to join an analytics team as an intern or junior analyst where careful data preparation and clear visual communication support real business decisions.
-            </p>
-          </div>
+      <div class="reveal-scale relative mx-auto w-full max-w-sm lg:max-w-md">
+        <div class="absolute -inset-6 rounded-[2rem] bg-tealx/10 blur-3xl dark:bg-tealx-glow/10"></div>
+        <div class="glass relative aspect-[4/5] overflow-hidden rounded-[2rem]">
+          <img src="assets/profile.jpg" alt="Mahmoud Mohamed Abdelhafez, Data Analyst"
+            loading="eager" fetchpriority="high" decoding="async"
+            class="h-full w-full object-cover object-top" />
         </div>
 
-        <div class="workflow-strip reveal" aria-label="Analytical methodology">
-          <article class="workflow-step">
-            <span class="workflow-num">01</span>
-            <h3>Understand Context</h3>
-            <p>Define the business question, dataset grain, and which metrics actually inform decisions.</p>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-num">02</span>
-            <h3>Clean &amp; Model</h3>
-            <p>Audit missing values, duplicates, out-of-bounds records, and shape normalized tables or Star Schemas.</p>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-num">03</span>
-            <h3>Explore &amp; Quantify</h3>
-            <p>Calculate KPIs, segment drivers, correlations, and margin or operational anomalies.</p>
-          </article>
-          <article class="workflow-step">
-            <span class="workflow-num">04</span>
-            <h3>Communicate Clearly</h3>
-            <p>Design focused charts, interactive BI views, and concise recommendations for stakeholders.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Technical Skills -->
-    <section class="section section-divided" id="skills" aria-labelledby="skills-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">Technical Stack</span>
-          <h2 id="skills-heading">Tools and methods applied across projects.</h2>
-          <p class="section-lead">
-            Libraries and platforms listed here reflect technologies directly used in published repositories, separated from areas I am actively deepening.
-          </p>
-        </div>
-
-        <div class="skills-grid">
-          <article class="skill-panel reveal">
-            <div class="skill-panel-head">
-              <div class="skill-panel-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-              </div>
-              <span class="skill-status-label">Applied in Projects</span>
-            </div>
-            <h3>Programming &amp; Data Analysis</h3>
-            <p>Cleaning messy exports, engineering features, running statistical summaries, and automating multi-panel visual reports.</p>
-            <div class="skill-tags">
-              <span class="tag-primary">Python</span>
-              <span>Pandas</span>
-              <span>NumPy</span>
-              <span>Matplotlib</span>
-              <span>Seaborn</span>
-              <span>pyodbc</span>
-              <span>Jupyter Notebook</span>
-              <span>Data Cleaning</span>
-              <span>EDA</span>
-            </div>
-          </article>
-
-          <article class="skill-panel reveal">
-            <div class="skill-panel-head">
-              <div class="skill-panel-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>
-              </div>
-              <span class="skill-status-label">Applied in Projects</span>
-            </div>
-            <h3>Databases &amp; Modeling</h3>
-            <p>Designing normalized Star Schemas, staging CSV imports, writing analytical T-SQL queries, and building reporting views.</p>
-            <div class="skill-tags">
-              <span class="tag-primary">SQL</span>
-              <span class="tag-primary">SQL Server (T-SQL)</span>
-              <span>SSMS</span>
-              <span>Star Schema Design</span>
-              <span>CTEs &amp; Window Functions</span>
-              <span>Relational Views</span>
-              <span>BULK INSERT</span>
-            </div>
-          </article>
-
-          <article class="skill-panel reveal">
-            <div class="skill-panel-head">
-              <div class="skill-panel-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
-              </div>
-              <span class="skill-status-label">Applied in Projects</span>
-            </div>
-            <h3>Business Intelligence &amp; Visualization</h3>
-            <p>Translating cleaned datasets into executive KPI dashboards, drill-through views, calculated fields, and structured spreadsheets.</p>
-            <div class="skill-tags">
-              <span class="tag-primary">Power BI</span>
-              <span>Power Query (M)</span>
-              <span>DAX</span>
-              <span class="tag-primary">Tableau</span>
-              <span>Tableau Public</span>
-              <span class="tag-primary">Excel</span>
-              <span>PivotTables</span>
-              <span>Data Visualization</span>
-              <span>Business Analysis</span>
-            </div>
-          </article>
-
-          <article class="skill-panel skill-panel-learning reveal">
-            <div class="skill-panel-head">
-              <div class="skill-panel-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              </div>
-              <span class="skill-status-label">Currently Developing</span>
-            </div>
-            <h3>Next-Stage Analytical Depth</h3>
-            <p>Expanding beyond foundational dashboards into deeper semantic modeling, query optimization, and scalable data preparation.</p>
-            <div class="skill-tags">
-              <span>Advanced DAX Time Intelligence</span>
-              <span>SQL Query Optimization</span>
-              <span>Automated ETL Workflows</span>
-              <span>Statistical Hypothesis Testing</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Projects -->
-    <section class="section section-divided" id="projects" aria-labelledby="projects-heading">
-      <div class="container">
-        <div class="projects-toolbar reveal">
-          <div class="section-header">
-            <span class="section-kicker">Featured Projects</span>
-            <h2 id="projects-heading">Analytical case studies &amp; BI dashboards.</h2>
-            <p class="section-lead">
-              Every project below links to its live GitHub repository, verified metrics from actual notebooks or models, real dashboard visuals, and a dedicated case study breakdown.
-            </p>
-          </div>
-
-          <div class="filter-bar" role="group" aria-label="Filter projects by tool">
-            <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All (7)</button>
-            <button class="filter-btn" type="button" data-filter="powerbi" aria-pressed="false">Power BI</button>
-            <button class="filter-btn" type="button" data-filter="python" aria-pressed="false">Python</button>
-            <button class="filter-btn" type="button" data-filter="sql" aria-pressed="false">SQL Server</button>
-            <button class="filter-btn" type="button" data-filter="tableau" aria-pressed="false">Tableau</button>
-          </div>
-        </div>
-
-        <!-- Tier 1: Flagship Case Studies -->
-        <div class="flagship-stack" data-project-group="flagship">
-          <!-- Flagship 1: Power BI Superstore -->
-          <article class="project-flagship reveal" data-categories="powerbi">
-            <div class="project-media">
-              <div class="project-screenshot-frame">
-                <img src="assets/projects/power-bi-superstore/01_executive_overview.png" width="1687" height="927" loading="lazy" alt="Power BI Superstore Sales Dashboard Executive Overview showing $2.3M Sales, $286.4K Profit, 12.47% Margin, and dynamic metric controls">
-              </div>
-              <div class="project-media-caption">
-                <span>Executive Overview · 4 dashboard views documented</span>
-                <span>PBIX + Star Schema</span>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span class="project-tier-label">Flagship BI Case Study</span>
-                <span class="project-dataset-meta tnum">5,009 Orders · 793 Customers</span>
-              </div>
-
-              <h3>Power BI Superstore Sales Dashboard</h3>
-              <p class="project-desc">
-                Interactive 6-page Star Schema report built in Power BI Desktop featuring dynamic Sales vs. Profit metric switching, prior-year comparisons, discount band leakage diagnostics, and order-level drill-through.
-              </p>
-
-              <div class="project-insight-box">
-                <strong>Business Value:</strong> Quantifies where aggressive discounting (&gt;20% band drives -$135K net loss) and West region returns (11.73% vs. 2.92%–3.32% elsewhere) erode retail margins.
-              </div>
-
-              <div class="project-kpis">
-                <div class="kpi-item"><strong>$2.30M</strong><span>Total Sales</span></div>
-                <div class="kpi-item"><strong>$286.4K</strong><span>Total Profit</span></div>
-                <div class="kpi-item"><strong>12.47%</strong><span>Profit Margin</span></div>
-                <div class="kpi-item"><strong>5.91%</strong><span>Return Rate</span></div>
-              </div>
-
-              <div class="project-tools">
-                <span>Power BI</span>
-                <span>DAX</span>
-                <span>Power Query</span>
-                <span>Star Schema</span>
-              </div>
-
-              <div class="project-actions">
-                <a class="btn btn-primary btn-sm" href="projects/power-bi-superstore.html">View Case Study</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/power-bi-superstore-sales-dashboard" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Flagship 2: Bunn & Brew -->
-          <article class="project-flagship reveal" data-categories="python sql">
-            <div class="project-media">
-              <div class="project-screenshot-frame">
-                <img src="assets/projects/bunn-brew/dashboard_1_financial_commercial.png" width="2417" height="1706" loading="lazy" alt="Bunn &amp; Brew Financial and Commercial Performance dashboard showing EGP 12,032,474 gross revenue, channel share, and AOV by shipping threshold">
-              </div>
-              <div class="project-media-caption">
-                <span>Financial &amp; Commercial Dashboard · 3 executive panels</span>
-                <span>Python + T-SQL</span>
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span class="project-tier-label">Flagship End-to-End Analytics</span>
-                <span class="project-dataset-meta tnum">4,000 Raw → 3,870 Clean Orders</span>
-              </div>
-
-              <h3>Bunn &amp; Brew E-Commerce Analytics</h3>
-              <p class="project-desc">
-                End-to-end cleaning pipeline, SQL Server relational database (BunnBrewDB), and three Matplotlib/Seaborn executive dashboards auditing Egyptian specialty coffee and tea orders logged across Instagram DM, WhatsApp, and web checkout.
-              </p>
-
-              <div class="project-insight-box">
-                <strong>Business Value:</strong> Replaced chaotic bilingual manual logs with validated billing rules, showing free-shipping orders (&ge; 1,500 EGP) average EGP 8,206 vs. EGP 564 for paid delivery.
-              </div>
-
-              <div class="project-kpis">
-                <div class="kpi-item"><strong>EGP 12.03M</strong><span>Gross Revenue</span></div>
-                <div class="kpi-item"><strong>EGP 9.80M</strong><span>Net Realized</span></div>
-                <div class="kpi-item"><strong>80.5%</strong><span>Delivered Rate</span></div>
-                <div class="kpi-item"><strong>3.95 / 5.0</strong><span>CSAT Score</span></div>
-              </div>
-
-              <div class="project-tools">
-                <span>Python</span>
-                <span>Pandas</span>
-                <span>SQL Server</span>
-                <span>Matplotlib</span>
-                <span>Seaborn</span>
-              </div>
-
-              <div class="project-actions">
-                <a class="btn btn-primary btn-sm" href="projects/bunn-brew-analytics.html">View Case Study</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/bunn-brew-ecommerce-analytics" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Tier 2: Core Analytical Deep-Dives -->
-        <div class="projects-grid" data-project-group="core">
-          <!-- Core 3: NYC Taxi / Uber -->
-          <article class="project-card reveal" data-categories="python">
-            <div class="project-media">
-              <div class="project-screenshot-frame">
-                <img src="assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" width="2082" height="734" loading="lazy" alt="NYC Taxi hourly trip volume and distance vs fare scatter plot across 98,315 cleaned records">
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span class="project-tier-label">Data Cleaning &amp; EDA</span>
-                <span class="project-dataset-meta tnum">98,315 Clean Trips</span>
-              </div>
-
-              <h3>NYC Yellow Taxi / Uber Trip Analysis</h3>
-              <p class="project-desc">
-                Audited 100,000 NYC Yellow Taxi records—filtering negative fares, zero-passenger rows, extreme speeds, and out-of-bounds GPS coordinates—to analyze trip economics, rate codes, and payment behavior.
-              </p>
-
-              <div class="project-insight-box">
-                <strong>Key Finding:</strong> Distance (r = 0.89) and duration (r = 0.82) drive fare amounts; credit cards cover 66.7% of trips with a 20.84% average tip.
-              </div>
-
-              <div class="project-kpis">
-                <div class="kpi-item"><strong>$1.60M</strong><span>Total Revenue</span></div>
-                <div class="kpi-item"><strong>$13.18</strong><span>Avg Fare</span></div>
-                <div class="kpi-item"><strong>14.33 min</strong><span>Avg Duration</span></div>
-                <div class="kpi-item"><strong>$6.03</strong><span>Fare / Mile</span></div>
-              </div>
-
-              <div class="project-tools">
-                <span>Python</span>
-                <span>Pandas</span>
-                <span>NumPy</span>
-                <span>Matplotlib</span>
-                <span>Seaborn</span>
-              </div>
-
-              <div class="project-actions">
-                <a class="btn btn-primary btn-sm" href="projects/nyc-taxi-analysis.html">View Case Study</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis" target="_blank" rel="noopener noreferrer">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Core 4: Superstore Python EDA -->
-          <article class="project-card reveal" data-categories="python">
-            <div class="project-media">
-              <div class="project-screenshot-frame">
-                <img src="assets/projects/superstore-python/dashboard-1.png" width="1387" height="985" loading="lazy" alt="Superstore Sales Analysis Python Matplotlib dashboard comparing sales and profit by category and year">
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span class="project-tier-label">Exploratory Analysis</span>
-                <span class="project-dataset-meta tnum">9,994 Records</span>
-              </div>
-
-              <h3>Superstore Sales Analysis</h3>
-              <p class="project-desc">
-                Structured Python exploratory analysis of the Sample Superstore 2019 dataset covering date engineering, IQR outlier investigation, discount-margin correlation, and regional performance.
-              </p>
-
-              <div class="project-insight-box">
-                <strong>Key Finding:</strong> Technology leads sales (36.4%) and profit, while Tables (-$17.7K) lose money and discounts correlate negatively with profit (r = -0.22).
-              </div>
-
-              <div class="project-kpis">
-                <div class="kpi-item"><strong>$2,297,201</strong><span>Total Sales</span></div>
-                <div class="kpi-item"><strong>$286,397</strong><span>Total Profit</span></div>
-                <div class="kpi-item"><strong>5,009</strong><span>Total Orders</span></div>
-                <div class="kpi-item"><strong>12.47%</strong><span>Profit Margin</span></div>
-              </div>
-
-              <div class="project-tools">
-                <span>Python</span>
-                <span>Pandas</span>
-                <span>NumPy</span>
-                <span>Matplotlib</span>
-                <span>Seaborn</span>
-              </div>
-
-              <div class="project-actions">
-                <a class="btn btn-primary btn-sm" href="projects/superstore-python-eda.html">View Case Study</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/superstore-sales-analysis" target="_blank" rel="noopener noreferrer">GitHub</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- Core 5: SQL Server Superstore -->
-          <article class="project-card reveal" data-categories="sql python">
-            <div class="project-media">
-              <div class="project-screenshot-frame">
-                <img src="assets/projects/sql-server-superstore/dashboard_overview.png" width="1778" height="985" loading="lazy" alt="Central Superstore SQL Server and Python overview dashboard with category sales, top customers, and profit by discount band">
-              </div>
-            </div>
-
-            <div class="project-content">
-              <div class="project-meta-line">
-                <span class="project-tier-label">SQL Data Warehouse</span>
-                <span class="project-dataset-meta tnum">2,323 Line Items</span>
-              </div>
-
-              <h3>Central Superstore SQL Analytics</h3>
-              <p class="project-desc">
-                Designed a 5-dimension Star Schema in SQL Server (SSMS), built a staging-to-warehouse T-SQL pipeline, and connected Python via pyodbc to render an executive KPI dashboard.
-              </p>
-
-              <div class="project-insight-box">
-                <strong>Key Finding:</strong> Un-discounted orders achieve a 31.3% margin (+$76.1K), whereas high-discount orders drop to -135.3% (-$40.8K loss).
-              </div>
-
-              <div class="project-kpis">
-                <div class="kpi-item"><strong>$501,240</strong><span>Total Sales</span></div>
-                <div class="kpi-item"><strong>$39,706</strong><span>Total Profit</span></div>
-                <div class="kpi-item"><strong>1,175</strong><span>Orders</span></div>
-                <div class="kpi-item"><strong>7.92%</strong><span>Profit Margin</span></div>
-              </div>
-
-              <div class="project-tools">
-                <span>SQL Server</span>
-                <span>T-SQL</span>
-                <span>SSMS</span>
-                <span>Star Schema</span>
-                <span>pyodbc</span>
-              </div>
-
-              <div class="project-actions">
-                <a class="btn btn-primary btn-sm" href="projects/sql-server-superstore.html">View Case Study</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/sql-server-superstore-analytics" target="_blank" rel="noopener noreferrer">GitHub</a>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Tier 3: Cross-Platform BI Comparison (Same Dataset, Two Implementations) -->
-        <div class="comparison-band reveal" data-project-group="comparison">
-          <div class="comparison-band-head">
-            <h3>Global Country Data Comparison: Power BI &amp; Tableau</h3>
-            <p>
-              Two separate Business Intelligence implementations built on the same global socioeconomic dataset (229+ countries across GDP, health, energy, and trade) to compare semantic modeling and visual storytelling workflows across platforms.
-            </p>
-          </div>
-
-          <div class="comparison-grid" id="comparison-grid">
-            <!-- Implementation A: Power BI -->
-            <article class="project-card" data-categories="powerbi">
-              <div class="project-media">
-                <div class="project-screenshot-frame">
-                  <img src="assets/projects/power-bi-country/01_economic_health_overview.png" width="1437" height="807" loading="lazy" alt="Power BI Global Country Comparison Economic and Health Overview showing $55.64T GDP, 6.45bn population, and $8.82T exports">
-                </div>
-              </div>
-
-              <div class="project-content">
-                <div class="project-meta-line">
-                  <span class="project-tier-label">Power BI Implementation</span>
-                  <span class="project-dataset-meta tnum">229 Cleaned Countries</span>
-                </div>
-
-                <h3>Global Country Comparison — Power BI</h3>
-                <p class="project-desc">
-                  6-page interactive Power BI report featuring Power Query (M) cleaning from 264 raw rows down to 229 countries, 25+ DAX measures, income/longevity slicers, Azure Map visuals, and a Table/Chart view bookmark toggle.
-                </p>
-
-                <div class="project-kpis">
-                  <div class="kpi-item"><strong>$55.64T</strong><span>Total GDP</span></div>
-                  <div class="kpi-item"><strong>$8.82T</strong><span>Global Exports</span></div>
-                  <div class="kpi-item"><strong>67.65 yrs</strong><span>Avg Life Exp.</span></div>
-                  <div class="kpi-item"><strong>25+ DAX</strong><span>Custom Measures</span></div>
-                </div>
-
-                <div class="project-tools">
-                  <span>Power BI</span>
-                  <span>Power Query (M)</span>
-                  <span>DAX</span>
-                  <span>Azure Map</span>
-                </div>
-
-                <div class="project-actions">
-                  <a class="btn btn-primary btn-sm" href="projects/power-bi-country-comparison.html">View Case Study</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/power-bi-global-country-analysis" target="_blank" rel="noopener noreferrer">GitHub</a>
-                  <a class="btn btn-secondary btn-sm" href="https://drive.google.com/file/d/1mYR__azl7dSa7gGItMw7GjfXV7P8SWjp/view?usp=sharing" target="_blank" rel="noopener noreferrer">Video Demo</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- Implementation B: Tableau -->
-            <article class="project-card" data-categories="tableau">
-              <div class="project-media">
-                <div class="project-screenshot-frame">
-                  <img src="assets/projects/tableau-country/04_global_development_story.png" width="1253" height="783" loading="lazy" alt="Tableau Global Development Story combining choropleth map, GDP vs life expectancy scatter plot, and top economies treemap">
-                </div>
-              </div>
-
-              <div class="project-content">
-                <div class="project-meta-line">
-                  <span class="project-tier-label">Tableau Implementation</span>
-                  <span class="project-dataset-meta tnum">3 Dashboards + 1 Story</span>
-                </div>
-
-                <h3>Global Country Comparison — Tableau</h3>
-                <p class="project-desc">
-                  Published Tableau Public workbook pairing 3 coordinated dashboards with a Global Development Story—highlighting the 21-year longevity gap across income tiers, trade surpluses/deficits, and a 4-quadrant inflation/unemployment matrix.
-                </p>
-
-                <div class="project-kpis">
-                  <div class="kpi-item"><strong>229–237</strong><span>Territories</span></div>
-                  <div class="kpi-item"><strong>21 Years</strong><span>Longevity Gap</span></div>
-                  <div class="kpi-item"><strong>69 / 222</strong><span>Trade Surplus</span></div>
-                  <div class="kpi-item"><strong>Live</strong><span>Tableau Public</span></div>
-                </div>
-
-                <div class="project-tools">
-                  <span>Tableau Desktop</span>
-                  <span>Tableau Public</span>
-                  <span>Calculated Fields</span>
-                  <span>Story Points</span>
-                </div>
-
-                <div class="project-actions">
-                  <a class="btn btn-primary btn-sm" href="projects/tableau-country-comparison.html">View Case Study</a>
-                  <a class="btn btn-secondary btn-sm" href="https://public.tableau.com/views/Mini_Project_17928596175180/Map-GDPperCapita?:language=en-US&:display_count=n&:origin=viz_share_link" target="_blank" rel="noopener noreferrer">Live Dashboard</a>
-                  <a class="btn btn-secondary btn-sm" href="https://github.com/Mahmoud-Abdelhafez1/tableau-global-country-analysis" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <p class="filter-empty is-hidden" id="filter-empty">No projects match the selected filter.</p>
-      </div>
-    </section>
-
-    <!-- Education, Training & Verified Certifications -->
-    <section class="section section-divided" id="journey" aria-labelledby="journey-heading">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-kicker">Education &amp; Credentials</span>
-          <h2 id="journey-heading">Academic foundation, training, and verified certificates.</h2>
-        </div>
-
-        <div class="journey-timeline">
-          <article class="journey-card reveal">
-            <span class="journey-period">2025 – 2029 · Second Year</span>
-            <h3>Al-Azhar University</h3>
-            <p class="journey-subtitle">Faculty of Computers and Artificial Intelligence — Data Science</p>
-            <p>
-              Developing core computer science fundamentals in programming, algorithms, data structures, databases, and structured problem solving while specializing in Data Science.
-            </p>
-          </article>
-
-          <article class="journey-card reveal">
-            <span class="journey-period">DEPI Track · Practical Training</span>
-            <h3>Digital Egypt Pioneers Initiative (DEPI)</h3>
-            <p class="journey-subtitle">Data Analytics Track</p>
-            <p>
-              Hands-on applied training in data cleaning, exploratory analysis with Python and Pandas, SQL Server relational modeling, Microsoft Excel reporting, and interactive dashboarding in Power BI and Tableau.
-            </p>
-          </article>
-        </div>
-
-        <div class="certifications-wrap reveal">
-          <div class="certifications-head">
-            <h3>Verified Certificates</h3>
-            <p>Selected data, Python, and AI credentials with official verification IDs and links.</p>
-          </div>
-
-          <div class="certs-grid">
-            <article class="cert-card">
-              <div class="cert-top">
-                <span class="cert-issuer">IBM SkillsBuild · Credly</span>
-                <span class="cert-date">Aug 14, 2026</span>
-              </div>
-              <h4>Data Fundamentals</h4>
-              <p class="cert-detail">Foundational concepts in data analytics workflows, data preparation, visualization principles, and analytical roles.</p>
-              <div class="cert-meta">
-                <span class="cert-id">Credly Verified Badge</span>
-                <a class="cert-verify" href="https://www.credly.com/badges/bcc869a2-7e51-47c5-81b5-dc4fd5d34ab6" target="_blank" rel="noopener noreferrer">Verify Credential &#8599;</a>
-              </div>
-            </article>
-
-            <article class="cert-card">
-              <div class="cert-top">
-                <span class="cert-issuer">Google · Coursera</span>
-                <span class="cert-date">Nov 28, 2026</span>
-              </div>
-              <h4>Google AI Professional Certificate (8 Courses)</h4>
-              <p class="cert-detail">Completed all 8 courses including <em>AI for Data Analysis</em>, <em>AI for Research and Insights</em>, and <em>AI Fundamentals</em>.</p>
-              <div class="cert-meta">
-                <span class="cert-id">ID: FKQD4D3Y772G</span>
-                <a class="cert-verify" href="https://coursera.org/verify/professional-cert/FKQD4D3Y772G" target="_blank" rel="noopener noreferrer">Verify Certificate &#8599;</a>
-              </div>
-            </article>
-
-            <article class="cert-card">
-              <div class="cert-top">
-                <span class="cert-issuer">DataCamp</span>
-                <span class="cert-date">Oct 2026</span>
-              </div>
-              <h4>Intermediate Python &amp; Introduction to Python</h4>
-              <p class="cert-detail">Applied Python programming track covering data structures, control flow, dictionaries, and Matplotlib/Pandas foundations.</p>
-              <div class="cert-meta">
-                <span class="cert-id">Cert #50,429,711 &amp; #50,402,544</span>
-                <span class="cert-date">8 hrs completed</span>
-              </div>
-            </article>
-
-            <article class="cert-card">
-              <div class="cert-top">
-                <span class="cert-issuer">Oracle University &amp; ITIDA / TIEC</span>
-                <span class="cert-date">2026</span>
-              </div>
-              <h4>Oracle AI for You &amp; InnovEgypt Program</h4>
-              <p class="cert-detail">Completed Oracle University's <em>AI for You</em> assessment (100% score) alongside ITIDA/TIEC's 45-hour InnovEgypt startup program.</p>
-              <div class="cert-meta">
-                <span class="cert-id">InnovEgypt ID: C0595S26T1095</span>
-                <span class="cert-date">Verified Records</span>
-              </div>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Contact -->
-    <section class="section section-divided" id="contact" aria-labelledby="contact-heading">
-      <div class="container">
-        <div class="contact-panel reveal">
-          <div class="contact-copy">
-            <span class="section-kicker">Contact</span>
-            <h2 id="contact-heading">Open to internships, junior roles, and analytical collaborations.</h2>
-            <p>
-              If you are hiring for a Data Analyst Intern, looking for a Junior Data Analyst to support reporting and data preparation, or need help cleaning and visualizing a dataset, I would be glad to connect.
-            </p>
-            <div class="contact-opportunities">
-              <span>Data Analyst Internships</span>
-              <span>Junior Data Analyst Roles</span>
-              <span>Freelance Data Cleaning &amp; BI</span>
-            </div>
-          </div>
-
-          <div class="contact-channels">
-            <div class="channel-row">
-              <a class="channel-info" href="mailto:mahmoud.m.abdelhafez0@gmail.com">
-                <div class="channel-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-                </div>
-                <div class="channel-meta">
-                  <span>Email</span>
-                  <strong>mahmoud.m.abdelhafez0@gmail.com</strong>
-                </div>
-              </a>
-              <div class="channel-actions">
-                <button class="channel-pill-btn" type="button" id="copy-email-btn" data-email="mahmoud.m.abdelhafez0@gmail.com">
-                  <span id="copy-email-label">Copy</span>
-                </button>
-                <a class="channel-action" href="mailto:mahmoud.m.abdelhafez0@gmail.com">Send Email</a>
-              </div>
-            </div>
-
-            <a class="channel-row" href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">
-              <div class="channel-info">
-                <div class="channel-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z"/></svg>
-                </div>
-                <div class="channel-meta">
-                  <span>LinkedIn</span>
-                  <strong>Mahmoud Mohamed Abdelhafez</strong>
-                </div>
-              </div>
-              <span class="channel-action">Connect</span>
-            </a>
-
-            <a class="channel-row" href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">
-              <div class="channel-info">
-                <div class="channel-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                </div>
-                <div class="channel-meta">
-                  <span>GitHub</span>
-                  <strong>github.com/Mahmoud-Abdelhafez1</strong>
-                </div>
-              </div>
-              <span class="channel-action">Explore Code</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Mahmoud Mohamed Abdelhafez</strong> &middot; Aspiring Data Analyst
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com">Email</a>
-        <span>&copy; <span id="year">2026</span></span>
+        <div class="absolute -left-8 top-8 hidden animate-floatY sm:block" data-kpi data-value="7" data-suffix="" data-label="Projects"></div>
+        <div class="absolute -right-6 top-24 hidden animate-floatY sm:block" data-kpi data-value="4" data-suffix="" data-label="Certificates" style="animation-delay:.5s"></div>
+        <div class="absolute -left-6 bottom-8 hidden animate-floatY sm:block" data-kpi data-value="100000" data-suffix="+" data-label="Rows audited" style="animation-delay:.3s"></div>
+        <div class="absolute -right-8 bottom-24 hidden animate-floatY sm:block" data-kpi data-value="3" data-suffix="" data-label="BI platforms" style="animation-delay:.8s"></div>
       </div>
     </div>
-  </footer>
+  </section>
 
-  <script src="script.js"></script>
+  <!-- ABOUT -->
+  <section id="about" class="relative bg-white/30 py-20 dark:bg-transparent lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="section-eyebrow mb-3">About me</p>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">A dashboard is only as good as the table under it</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+        <div class="relative flex flex-col items-start" id="pipeline"></div>
+        <div class="reveal space-y-5">
+          <p class="font-body leading-relaxed text-slate-600 dark:text-paper-dim/85">
+            I&rsquo;m a second-year student at the Faculty of Computers and Artificial Intelligence at Al-Azhar
+            University, specialising in Data Science, and a trainee on the DEPI Data Analytics track.
+          </p>
+          <p class="font-body leading-relaxed text-slate-600 dark:text-paper-dim/85">
+            Most of my time goes into the steps that decide whether a number can be defended: auditing raw
+            tables for duplicates and out-of-range values, standardising Arabic and English text, resolving
+            mixed date formats, and designing relational star schemas in SQL Server.
+          </p>
+          <p class="font-body leading-relaxed text-slate-600 dark:text-paper-dim/85">
+            I test that on end-to-end projects &mdash; 4,000 noisy e-commerce orders and 100,000 NYC taxi
+            rows cleaned in Python, then reported in Power BI and Tableau. I also write C++ and Java through
+            my degree, which is where the habit of checking assumptions comes from.
+          </p>
+          <p class="font-body leading-relaxed text-slate-600 dark:text-paper-dim/85">
+            I&rsquo;m looking for an internship or junior analyst role where careful preparation and clear
+            visual communication support real decisions.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="relative py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="section-eyebrow mb-3">Skills &amp; tools</p>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Tools I have used in a published project</h2>
+        <p class="mt-4 font-body text-slate-600 dark:text-paper-dim/80">Everything here appears in a repository or case study. What I&rsquo;m still learning is listed separately.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3" id="skills-grid"></div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="relative bg-white/30 py-20 dark:bg-transparent lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="section-eyebrow mb-3">Experience &amp; education</p>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Where the training comes from</h2>
+      </div>
+
+      <div class="relative">
+        <div class="absolute bottom-2 left-[27px] top-2 w-px bg-gradient-to-b from-tealx/30 to-transparent dark:from-tealx-soft/40 sm:left-[31px]"></div>
+        <div class="space-y-10 sm:space-y-14" id="experience-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="relative py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="section-eyebrow mb-3">Projects</p>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Dashboards built to answer real questions</h2>
+        <p class="mt-4 font-body text-slate-600 dark:text-paper-dim/80">Each project started as a dataset that could not be trusted and ended as a decision-ready report.</p>
+      </div>
+      <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATES -->
+  <section id="certificates" class="relative bg-white/30 py-20 dark:bg-transparent lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-14 max-w-2xl">
+        <p class="section-eyebrow mb-3">Certificates</p>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Verified credentials only</h2>
+      </div>
+      <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4" id="certs-grid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="relative py-20 lg:py-28">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-12 text-center sm:mb-16">
+        <p class="section-eyebrow mb-3">Contact</p>
+        <h2 class="font-display text-3xl font-bold text-slate-900 dark:text-white sm:text-4xl">Hiring for a data internship?</h2>
+        <p class="mx-auto mt-4 max-w-lg font-body text-slate-600 dark:text-paper-dim/80">Open to analyst internships, junior roles, and freelance data cleaning or BI work. I reply within a day.</p>
+      </div>
+
+      <div class="reveal mx-auto grid max-w-4xl grid-cols-1 gap-4 md:grid-cols-2 sm:gap-6">
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com" data-cursor-hover class="glass glass-hover flex w-full items-center gap-4 rounded-2xl p-4 sm:p-5 active:scale-[0.98]">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tealx/10 dark:bg-tealx-soft/10"><i data-lucide="mail" class="text-tealx dark:text-tealx-glow" style="width:20px;height:20px"></i></div>
+          <div class="overflow-hidden">
+            <p class="truncate font-body text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-paper-dim/50">Email</p>
+            <p class="truncate font-body text-sm font-semibold text-slate-800 dark:text-white">mahmoud.m.abdelhafez0@gmail.com</p>
+          </div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer" data-cursor-hover class="glass glass-hover flex w-full items-center gap-4 rounded-2xl p-4 sm:p-5 active:scale-[0.98]">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tealx/10 dark:bg-tealx-soft/10"><i data-lucide="linkedin" class="text-tealx dark:text-tealx-glow" style="width:20px;height:20px"></i></div>
+          <div class="overflow-hidden">
+            <p class="truncate font-body text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-paper-dim/50">LinkedIn</p>
+            <p class="truncate font-body text-sm font-semibold text-slate-800 dark:text-white">Mahmoud Mohamed Abdelhafez</p>
+          </div>
+        </a>
+
+        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" data-cursor-hover class="glass glass-hover flex w-full items-center gap-4 rounded-2xl p-4 sm:p-5 active:scale-[0.98]">
+          <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-tealx/10 dark:bg-tealx-soft/10"><i data-lucide="github" class="text-tealx dark:text-tealx-glow" style="width:20px;height:20px"></i></div>
+          <div class="overflow-hidden">
+            <p class="truncate font-body text-xs font-bold uppercase tracking-wide text-slate-400 dark:text-paper-dim/50">GitHub</p>
+            <p class="truncate font-body text-sm font-semibold text-slate-800 dark:text-white">Mahmoud-Abdelhafez1</p>
+          </div>
+        </a>
+
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com?subject=Data%20Analyst%20opportunity" data-cursor-hover
+          class="flex w-full items-center justify-center gap-2 rounded-2xl bg-tealx p-4 font-body text-sm font-bold text-white shadow-md transition-all duration-300 hover:-translate-y-1 active:scale-[0.98] dark:bg-tealx-dark dark:text-ink-950 dark:shadow-glow sm:p-5">
+          <i data-lucide="send" style="width:20px;height:20px"></i> Send an email
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- CLOSING -->
+<section class="relative flex flex-col items-center justify-center overflow-hidden bg-white/40 py-20 dark:bg-ink-950 lg:py-24">
+  <div class="pointer-events-none absolute inset-0 grid-bg opacity-30 dark:opacity-20" style="mask-image:radial-gradient(ellipse at center,black 0%,transparent 70%);-webkit-mask-image:radial-gradient(ellipse at center,black 0%,transparent 70%)"></div>
+  <div class="reveal-scale relative flex flex-col items-center">
+    <div class="relative h-10 w-10">
+      <div class="absolute inset-0 animate-pulseGlow rounded-full bg-tealx dark:bg-tealx-glow" style="box-shadow:0 0 40px 10px rgba(13,148,136,.2)"></div>
+    </div>
+    <p class="mt-8 font-display text-xl font-bold text-slate-900 dark:text-white sm:text-2xl">Mahmoud Mohamed Abdelhafez</p>
+    <p class="section-eyebrow mt-2 text-tealx dark:text-tealx-glow">Data Analyst</p>
+    <p class="mt-4 font-body text-sm italic text-slate-500 dark:text-paper-dim/60">&ldquo;Messy data in. Clear decisions out.&rdquo;</p>
+  </div>
+</section>
+
+<footer class="relative border-t border-slate-200/50 bg-slate-50/50 dark:border-tealx-soft/10 dark:bg-ink-950">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-10 sm:grid-cols-2 sm:py-14 lg:grid-cols-3 lg:px-10">
+    <div>
+      <p class="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white">
+        <i data-lucide="bar-chart-2" class="text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i> Mahmoud Abdelhafez
+      </p>
+      <p class="mt-2 font-body text-sm text-slate-600 dark:text-paper-dim/70">Data Analyst &middot; Cairo, Egypt</p>
+      <p class="mt-4 font-mono text-xs font-medium text-tealx dark:text-tealx-soft">&ldquo;Messy data in. Clear decisions out.&rdquo;</p>
+    </div>
+    <div>
+      <p class="section-eyebrow mb-4 text-slate-400">Quick links</p>
+      <ul class="space-y-3" id="footer-links"></ul>
+    </div>
+    <div>
+      <p class="section-eyebrow mb-4 text-slate-400">Connect</p>
+      <div class="flex gap-3">
+        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="linkedin" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="github" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com" aria-label="Email" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="mail" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+      </div>
+    </div>
+  </div>
+  <div class="border-t border-slate-200/50 py-6 text-center font-body text-xs text-slate-500 dark:border-tealx-soft/10 dark:text-paper-dim/50">&copy; <span id="year">2026</span> Mahmoud Mohamed Abdelhafez.</div>
+</footer>
+
+<!-- PROJECT MODAL -->
+<div id="project-modal" class="fixed inset-0 z-[90] hidden items-start justify-center overflow-y-auto bg-slate-900/80 px-4 py-10 backdrop-blur-md dark:bg-ink-950/90 sm:px-6">
+  <div class="glass relative w-full max-w-3xl rounded-3xl bg-white p-6 shadow-2xl dark:bg-ink-800 sm:p-10" role="dialog" aria-modal="true">
+    <button id="project-modal-close" aria-label="Close project details" class="absolute right-4 top-4 rounded-full border border-slate-200 p-2 text-slate-500 transition-all hover:bg-slate-100 active:scale-90 dark:border-tealx-soft/20 dark:text-paper-dim/70 dark:hover:bg-tealx-soft/10 sm:right-6 sm:top-6">
+      <i data-lucide="x" style="width:20px;height:20px"></i>
+    </button>
+    <div id="project-modal-body"></div>
+  </div>
+</div>
+
+<!-- CERT MODAL -->
+<div id="cert-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/80 p-4 backdrop-blur-md dark:bg-ink-950/90 sm:p-6">
+  <div class="glass relative w-full max-w-xl rounded-3xl bg-white p-6 dark:bg-ink-800">
+    <button id="cert-modal-close" aria-label="Close certificate" class="absolute right-4 top-4 rounded-full border border-slate-200 p-2 text-slate-500 transition-all hover:bg-slate-100 active:scale-90 dark:border-tealx-soft/20 dark:text-paper-dim/70 dark:hover:bg-tealx-soft/10">
+      <i data-lucide="x" style="width:20px;height:20px"></i>
+    </button>
+    <div id="cert-modal-body"></div>
+  </div>
+</div>
+
+<script>
+/* ------------------------------------------------------------------
+   1. CONTENT DATA — edit these arrays only
+   ------------------------------------------------------------------ */
+const SKILLS = [
+  { title:'Programming & analysis', icon:'code-2',
+    skills:['Python','Pandas','NumPy','Matplotlib','Seaborn','Jupyter','pyodbc','Data cleaning','EDA'] },
+  { title:'Databases & modelling', icon:'database',
+    skills:['SQL','SQL Server (T-SQL)','SSMS','Star schema design','CTEs','Window functions','BULK INSERT'] },
+  { title:'Business intelligence', icon:'layout-dashboard',
+    skills:['Power BI','Power Query (M)','DAX','Tableau','Tableau Public','Excel','PivotTables'] },
+  { title:'Currently developing', icon:'book-open', muted:true,
+    skills:['Advanced DAX time intelligence','Query optimisation','Automated ETL','Hypothesis testing','C++ & Java (degree)'] },
+];
+
+const EXPERIENCE = [
+  { role:'Data Analytics Trainee', org:'Digital Egypt Pioneers Initiative (DEPI)', period:'Data Analytics track', current:true,
+    points:[
+      'Applied data cleaning and exploratory analysis in Python and Pandas on messy real-world datasets.',
+      'Modelled relational star schemas in SQL Server and wrote analytical T-SQL with CTEs and window functions.',
+      'Built interactive multi-page reports in Power BI and Tableau plus Excel reporting workbooks.'
+    ] },
+  { role:'B.Sc. Computer Science & Artificial Intelligence', org:'Al-Azhar University — Faculty of Computers and AI', period:'2025 – 2029 · Data Science specialisation', current:true,
+    points:[
+      'Core computer science: programming, algorithms, data structures, databases and structured problem solving.',
+      'Data Science track alongside C++ and Java coursework.'
+    ] },
+];
+
+const PROJECTS = [
+  { id:'bunn-brew', title:'Bunn & Brew — E-Commerce Analytics', image:'assets/projects/bunn-brew/dashboard_1_financial_commercial.png',
+    description:'Orders for an Egyptian specialty coffee shop were logged by hand across Instagram DMs, WhatsApp and web checkout — mixed Arabic and English, Arabic-Indic numerals, three date formats, duplicate references. I turned 4,000 raw rows into 3,870 validated orders, modelled them in SQL Server, and built three executive dashboards.',
+    tools:['Python','Pandas','SQL Server','Matplotlib'],
+    stats:[['EGP 12.03M','Gross revenue'],['80.5%','Delivered'],['3.95 / 5','CSAT'],['3,870','Clean orders']],
+    case:'projects/bunn-brew-analytics.html', repo:'https://github.com/Mahmoud-Abdelhafez1/bunn-brew-ecommerce-analytics' },
+
+  { id:'powerbi-superstore', title:'Superstore — Where are discounts losing money?', image:'assets/projects/power-bi-superstore/01_executive_overview.png',
+    description:'A six-page Power BI report over a star schema with 5,009 orders and 793 customers, using dynamic metric switching, prior-year comparison and order-level drill-through. The question was not "what are the sales?" but "which slice of revenue is destroying margin?"',
+    tools:['Power BI','DAX','Power Query','Star Schema'],
+    stats:[['$2.30M','Sales'],['12.47%','Margin'],['5.91%','Returns'],['−$135K','>20% discount band']],
+    case:'projects/power-bi-superstore.html', repo:'https://github.com/Mahmoud-Abdelhafez1/power-bi-superstore-sales-dashboard' },
+
+  { id:'nyc-taxi', title:'NYC Yellow Taxi — auditing 100,000 trips', image:'assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png',
+    description:'Before any chart, I had to decide what counted as a real trip: negative fares, zero passengers, impossible speeds and GPS coordinates outside New York were removed and documented, leaving 98,315 usable records.',
+    tools:['Python','Pandas','NumPy','Seaborn'],
+    stats:[['98,315','Clean trips'],['$13.18','Avg fare'],['r = 0.89','Distance vs fare'],['66.7%','Card payments']],
+    case:'projects/nyc-taxi-analysis.html', repo:'https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis' },
+
+  { id:'sql-superstore', title:'Central Superstore — SQL Server star schema', image:'assets/projects/sql-server-superstore/dashboard_overview.png',
+    description:'A five-dimension star schema in SQL Server built from a staging-to-warehouse T-SQL pipeline, then queried from Python through pyodbc to render an executive KPI dashboard.',
+    tools:['SQL Server','T-SQL','SSMS','pyodbc'],
+    stats:[['$501K','Sales'],['7.92%','Margin'],['1,175','Orders'],['5','Dimensions']],
+    case:'projects/sql-server-superstore.html', repo:'https://github.com/Mahmoud-Abdelhafez1/sql-server-superstore-analytics' },
+
+  { id:'superstore-python', title:'Superstore — Python exploratory analysis', image:'assets/projects/superstore-python/dashboard-1.png',
+    description:'Structured Python EDA over the Sample Superstore dataset: date engineering, IQR outlier investigation, discount–margin correlation, and regional performance comparison.',
+    tools:['Python','Pandas','Matplotlib','Seaborn'],
+    stats:[['9,994','Records'],['$2.30M','Sales'],['r = −0.22','Discount vs profit'],['−$17.7K','Tables']],
+    case:'projects/superstore-python-eda.html', repo:'https://github.com/Mahmoud-Abdelhafez1/superstore-sales-analysis' },
+
+  { id:'powerbi-country', title:'Global Country Comparison — Power BI', image:'assets/projects/power-bi-country/01_economic_health_overview.png',
+    description:'A six-page Power BI report built from Power Query cleaning (264 raw rows down to 229 countries), 25+ DAX measures, income and longevity slicers, Azure Maps visuals and a Table/Chart bookmark toggle.',
+    tools:['Power BI','Power Query','DAX','Azure Maps'],
+    stats:[['$55.64T','Total GDP'],['229','Countries'],['25+','DAX measures'],['6','Report pages']],
+    case:'projects/power-bi-country-comparison.html', repo:'https://github.com/Mahmoud-Abdelhafez1/power-bi-global-country-analysis' },
+
+  { id:'tableau-country', title:'Global Country Comparison — Tableau', image:'assets/projects/tableau-country/04_global_development_story.png',
+    description:'The same global socioeconomic dataset rebuilt as a Tableau workbook: three coordinated dashboards plus a Global Development Story, using calculated fields and story points.',
+    tools:['Tableau Desktop','Tableau Public','Calculated Fields','Story Points'],
+    stats:[['3','Dashboards'],['21 yrs','Longevity gap'],['69 / 222','Trade surplus'],['Live','On Tableau Public']],
+    case:'projects/tableau-country-comparison.html', repo:'https://github.com/Mahmoud-Abdelhafez1/tableau-global-country-analysis' },
+];
+
+const CERTS = [
+  { title:'Google AI Professional Certificate (8 courses)', org:'Google · Coursera', date:'Nov 2026',
+    verify:'https://coursera.org/verify/professional-cert/FKQD4D3Y772G', id:'FKQD4D3Y772G' },
+  { title:'Data Fundamentals', org:'IBM SkillsBuild · Credly', date:'Aug 2026',
+    verify:'https://www.credly.com/badges/bcc869a2-7e51-47c5-81b5-dc4fd5d34ab6', id:'Credly verified' },
+  { title:'Intermediate Python & Introduction to Python', org:'DataCamp', date:'Oct 2026',
+    verify:'', id:'#50,429,711 / #50,402,544' },
+  { title:'Oracle AI for You & InnovEgypt', org:'Oracle University · ITIDA / TIEC', date:'2026',
+    verify:'', id:'InnovEgypt C0595S26T1095' },
+];
+
+const PIPELINE = [
+  { label:'Raw data', icon:'database' },
+  { label:'Cleaning', icon:'sparkles' },
+  { label:'Analysis', icon:'line-chart' },
+  { label:'Visualisation', icon:'eye' },
+  { label:'Insight', icon:'lightbulb' },
+];
+
+const NAV = [
+  ['Home','home'],['About','about'],['Skills','skills'],['Experience','experience'],
+  ['Projects','projects'],['Certificates','certificates'],['Contact','contact']
+];
+
+/* ------------------------------------------------------------------
+   2. HELPERS
+   ------------------------------------------------------------------ */
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+
+/* ------------------------------------------------------------------
+   3. RENDER
+   ------------------------------------------------------------------ */
+function renderSkills(){
+  const wrap = $('#skills-grid');
+  SKILLS.forEach(cat => {
+    const badges = cat.skills.map(s => `<span class="rounded-full border border-slate-200 bg-white px-3 py-1.5 font-mono text-xs text-slate-600 shadow-sm transition-all duration-300 hover:border-tealx hover:text-tealx dark:border-tealx-soft/15 dark:bg-white/[0.02] dark:text-paper-dim/80 dark:hover:border-tealx-glow dark:hover:text-white ${cat.muted ? 'border-dashed' : ''}">${s}</span>`).join('');
+    wrap.appendChild(el(`
+      <div class="reveal glass glass-hover rounded-2xl p-6">
+        <div class="mb-5 flex items-center gap-3">
+          <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-tealx/10 dark:bg-tealx-soft/10">
+            <i data-lucide="${cat.icon}" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i>
+          </div>
+          <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">${cat.title}</h3>
+        </div>
+        <div class="flex flex-wrap gap-2">${badges}</div>
+      </div>`));
+  });
+}
+
+function renderExperience(){
+  const wrap = $('#experience-list');
+  EXPERIENCE.forEach(job => {
+    const badge = job.current
+      ? `<span class="rounded-full border border-tealx/40 bg-tealx/5 px-3 py-1 font-mono text-[11px] font-semibold text-tealx dark:border-tealx-glow/40 dark:bg-transparent dark:text-tealx-glow">Current</span>` : '';
+    const items = job.points.map(p => `<li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/80"><i data-lucide="check-circle-2" class="mt-0.5 shrink-0 text-tealx/70 dark:text-tealx-soft/70" style="width:16px;height:16px"></i>${p}</li>`).join('');
+    wrap.appendChild(el(`
+      <div class="reveal relative flex gap-4 sm:gap-8">
+        <div class="relative z-10 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-sm dark:bg-transparent sm:h-16 sm:w-16 glass">
+          <i data-lucide="briefcase" class="text-tealx dark:text-tealx-glow" style="width:20px;height:20px"></i>
+        </div>
+        <div class="glass glass-hover flex-1 rounded-2xl p-5 sm:p-8">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display text-lg font-bold text-slate-900 dark:text-white sm:text-xl">${job.role}</h3>
+            ${badge}
+          </div>
+          <p class="mt-1 font-body text-sm font-semibold text-tealx dark:text-tealx-soft">${job.org}</p>
+          <p class="section-eyebrow mt-1 !text-slate-400 dark:!text-paper-dim/50">${job.period}</p>
+          <ul class="mt-5 space-y-2.5">${items}</ul>
+        </div>
+      </div>`));
+  });
+}
+
+function renderProjects(){
+  const wrap = $('#projects-grid');
+  PROJECTS.forEach(p => {
+    const tools = p.tools.slice(0,3).map(t => `<span class="rounded-full bg-tealx/10 px-3 py-1 font-mono text-[11px] font-semibold text-tealx dark:bg-tealx-soft/10 dark:text-tealx-soft">${t}</span>`).join('');
+    wrap.appendChild(el(`
+      <article class="reveal glass glass-hover group flex flex-col overflow-hidden rounded-2xl bg-white dark:bg-transparent">
+        <button data-open-project="${p.id}" data-cursor-hover class="relative block aspect-[16/10] overflow-hidden bg-slate-100 text-left dark:bg-ink-800">
+          <img src="${p.image}" alt="${p.title} dashboard" loading="lazy" decoding="async"
+               class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <span class="absolute inset-0 flex items-center justify-center bg-slate-900/0 opacity-0 backdrop-blur-[2px] transition-all duration-300 group-hover:bg-slate-900/50 group-hover:opacity-100">
+            <span class="flex h-14 w-14 items-center justify-center rounded-full bg-tealx shadow-lg"><i data-lucide="maximize-2" class="text-white" style="width:22px;height:22px"></i></span>
+          </span>
+        </button>
+        <div class="flex flex-1 flex-col p-6">
+          <button data-open-project="${p.id}" data-cursor-hover class="text-left font-display text-lg font-bold text-slate-900 transition-colors hover:text-tealx dark:text-white dark:hover:text-tealx-glow">${p.title}</button>
+          <p class="mt-2 line-clamp-3 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/75">${p.description}</p>
+          <div class="mt-4 flex flex-wrap gap-2">${tools}</div>
+          <div class="mt-auto flex items-center justify-between gap-4 pt-6">
+            <button data-open-project="${p.id}" data-cursor-hover class="flex items-center gap-1.5 font-body text-sm font-bold text-tealx transition-transform hover:underline underline-offset-4 active:scale-95 dark:text-tealx-glow">
+              View details <i data-lucide="arrow-up-right" style="width:16px;height:16px"></i>
+            </button>
+            <a href="${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"
+               class="text-slate-400 transition-colors hover:text-tealx dark:text-paper-dim/50 dark:hover:text-tealx-glow">
+              <i data-lucide="github" style="width:18px;height:18px"></i>
+            </a>
+          </div>
+        </div>
+      </article>`));
+  });
+}
+
+function renderCerts(){
+  const wrap = $('#certs-grid');
+  CERTS.forEach((c, i) => {
+    const link = c.verify
+      ? `<a href="${c.verify}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 font-mono text-[11px] font-semibold text-tealx hover:underline dark:text-tealx-soft">Verify <i data-lucide="external-link" style="width:11px;height:11px"></i></a>`
+      : `<span class="mt-3 inline-block font-mono text-[11px] text-slate-400 dark:text-paper-dim/40">${c.id}</span>`;
+    wrap.appendChild(el(`
+      <article class="reveal glass glass-hover flex flex-col rounded-2xl p-5">
+        <div class="mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-tealx/10 dark:bg-tealx-soft/10">
+          <i data-lucide="award" class="text-tealx dark:text-tealx-glow" style="width:19px;height:19px"></i>
+        </div>
+        <h3 class="font-display text-sm font-bold leading-snug text-slate-900 dark:text-white">${c.title}</h3>
+        <p class="mt-1 font-body text-xs font-semibold text-tealx dark:text-tealx-soft">${c.org}</p>
+        <p class="mt-1 font-mono text-[11px] text-slate-500 dark:text-paper-dim/50">${c.date}</p>
+        <div class="mt-auto">${link}</div>
+      </article>`));
+  });
+}
+
+function renderPipeline(){
+  const wrap = $('#pipeline');
+  PIPELINE.forEach((stage, i) => {
+    const last = i === PIPELINE.length - 1;
+    const line = !last ? `<span class="absolute left-7 top-14 h-8 w-px bg-gradient-to-b from-tealx/40 to-transparent dark:from-tealx-soft/60 sm:h-10"></span>` : '';
+    wrap.appendChild(el(`
+      <div class="reveal group relative flex items-center gap-5 pb-8 last:pb-0 sm:pb-10">
+        <div class="glass flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white transition-transform duration-300 group-hover:scale-110 dark:bg-transparent sm:h-14 sm:w-14 ${last ? 'shadow-md dark:shadow-glow' : ''}">
+          <i data-lucide="${stage.icon}" class="${last ? 'text-tealx dark:text-tealx-glow' : 'text-slate-400 dark:text-tealx-soft'}" style="width:20px;height:20px"></i>
+        </div>
+        <p class="font-display text-base font-bold transition-colors duration-300 group-hover:text-tealx dark:text-white sm:text-lg">${stage.label}</p>
+        ${line}
+      </div>`));
+  });
+}
+
+function renderNav(){
+  const desktop = $('#nav-desktop');
+  desktop.innerHTML = NAV.map(([label, id], i) =>
+    `<li><button data-scroll="${id}" data-nav class="nav-link relative font-body text-sm font-medium ${i === 0 ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-paper-dim/70'} hover:text-tealx dark:hover:text-tealx-glow transition-colors">${label}</button></li>`
+  ).join('');
+  $('#mobile-links').innerHTML = NAV.map(([label, id]) =>
+    `<li><button data-scroll="${id}" class="mnav w-full rounded-lg px-3 py-3 text-left font-body text-base font-medium text-slate-600 transition-colors hover:bg-tealx/10 hover:text-tealx dark:text-paper-dim/80">${label}</button></li>`
+  ).join('');
+  $('#footer-links').innerHTML = NAV.map(([label, id]) =>
+    `<li><button data-scroll="${id}" class="font-body text-sm font-medium text-slate-500 transition-colors hover:text-tealx active:scale-95 dark:text-paper-dim/70 dark:hover:text-tealx-glow">${label}</button></li>`
+  ).join('');
+}
+
+/* ------------------------------------------------------------------
+   4. BOOT
+   ------------------------------------------------------------------ */
+document.addEventListener('DOMContentLoaded', () => {
+  $('#year').textContent = new Date().getFullYear();
+
+  renderNav();
+  renderSkills();
+  renderExperience();
+  renderProjects();
+  renderCerts();
+  renderPipeline();
+  lucide.createIcons();
+
+  /* ---------- reveal ---------- */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  $$('.reveal, .reveal-scale').forEach(n => io.observe(n));
+
+  /* ---------- kpi counters ---------- */
+  $$('[data-kpi]').forEach(node => {
+    const value = +node.dataset.value;
+    const suffix = node.dataset.suffix || '';
+    const label = node.dataset.label || '';
+    node.classList.add('glass', 'glass-hover', 'rounded-2xl', 'bg-white', 'px-5', 'py-4', 'dark:bg-transparent');
+    node.innerHTML = `<p class="font-mono text-2xl font-bold text-tealx dark:text-tealx-glow" data-count>0${suffix}</p>
+      <p class="mt-1 font-body text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-paper-dim/70">${label}</p>`;
+    const out = node.querySelector('[data-count]');
+    let done = false;
+    const obs = new IntersectionObserver((es) => es.forEach(e => {
+      if (!e.isIntersecting || done) return;
+      done = true;
+      const t0 = performance.now(), dur = 1300;
+      const tick = now => {
+        const p = Math.min(1, (now - t0) / dur);
+        out.textContent = Math.round((1 - Math.pow(1 - p, 3)) * value).toLocaleString() + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      obs.disconnect();
+    }), { threshold: 0.6 });
+    obs.observe(node);
+  });
+
+  /* ---------- typewriter ---------- */
+  const tw = $('#typewriter');
+  const phrases = [
+    'I clean messy data and turn it into decisions.',
+    'SQL Server · Python · Power BI.',
+    'From 4,000 raw orders to 3,870 validated rows.',
+    'Ask a business question. Answer it with data.'
+  ];
+  let pi = 0, ci = 0, deleting = false;
+  (function type(){
+    const cur = phrases[pi];
+    tw.textContent = cur.substring(0, ci + (deleting ? -1 : 1));
+    ci += deleting ? -1 : 1;
+    let speed = deleting ? 32 : 62;
+    if (!deleting && ci === cur.length) { speed = 2400; deleting = true; }
+    else if (deleting && ci === 0) { deleting = false; pi = (pi + 1) % phrases.length; speed = 420; }
+    setTimeout(type, speed);
+  })();
+
+  /* ---------- theme ---------- */
+  $('#theme-toggle').addEventListener('click', () => {
+    const dark = document.documentElement.classList.toggle('dark');
+    localStorage.setItem('theme', dark ? 'dark' : 'light');
+  });
+
+  /* ---------- scroll to top ---------- */
+  const top = $('#scroll-top');
+  addEventListener('scroll', () => {
+    const on = scrollY > 400;
+    top.classList.toggle('opacity-0', !on);
+    top.classList.toggle('translate-y-10', !on);
+    top.classList.toggle('pointer-events-none', !on);
+    top.classList.toggle('opacity-100', on);
+    top.classList.toggle('translate-y-0', on);
+  }, { passive: true });
+  top.addEventListener('click', () => scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ---------- navbar ---------- */
+  const navbar = $('#navbar');
+  addEventListener('scroll', () => {
+    const on = scrollY > 24;
+    navbar.classList.toggle('glass', on);
+    navbar.classList.toggle('shadow-sm', on);
+  }, { passive: true });
+
+  $$('[data-scroll]').forEach(btn => btn.addEventListener('click', e => {
+    const id = e.currentTarget.dataset.scroll;
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    closeMenu();
+  }));
+
+  const menuBtn = $('#menu-btn'), mobileMenu = $('#mobile-menu');
+  let menuOpen = false;
+  const closeMenu = () => {
+    menuOpen = false;
+    mobileMenu.style.maxHeight = '0px';
+    menuBtn.setAttribute('aria-expanded', 'false');
+    menuBtn.innerHTML = '<i data-lucide="menu" style="width:26px;height:26px"></i>';
+    lucide.createIcons();
+  };
+  menuBtn.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.style.maxHeight = menuOpen ? mobileMenu.scrollHeight + 'px' : '0px';
+    menuBtn.setAttribute('aria-expanded', String(menuOpen));
+    menuBtn.innerHTML = menuOpen
+      ? '<i data-lucide="x" style="width:26px;height:26px"></i>'
+      : '<i data-lucide="menu" style="width:26px;height:26px"></i>';
+    lucide.createIcons();
+  });
+
+  /* ---------- active nav ---------- */
+  const navButtons = $$('#nav-desktop [data-nav]');
+  const navIO = new IntersectionObserver(entries => entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const id = entry.target.id;
+    navButtons.forEach(btn => {
+      const active = btn.dataset.scroll === id;
+      btn.classList.toggle('text-tealx', active);
+      btn.classList.toggle('dark:text-white', active);
+      btn.classList.toggle('text-slate-500', !active);
+      btn.classList.toggle('dark:text-paper-dim/70', !active);
+      const dot = btn.querySelector('.nav-indicator');
+      if (active && !dot) btn.insertAdjacentHTML('beforeend', '<span class="nav-indicator absolute -bottom-1.5 left-0 h-[2px] w-full bg-tealx dark:bg-tealx-glow"></span>');
+      if (!active && dot) dot.remove();
+    });
+  }), { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+  ['home','about','skills','experience','projects','certificates','contact']
+    .forEach(id => { const s = document.getElementById(id); if (s) navIO.observe(s); });
+
+  /* ---------- project modal ---------- */
+  const pModal = $('#project-modal'), pBody = $('#project-modal-body');
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('[data-open-project]');
+    if (!btn) return;
+    const p = PROJECTS.find(x => x.id === btn.dataset.openProject);
+    if (!p) return;
+    const tools = p.tools.map(t => `<span class="rounded-full bg-tealx/10 px-3 py-1 font-mono text-xs font-semibold text-tealx dark:bg-tealx-soft/10 dark:text-tealx-soft">${t}</span>`).join('');
+    const stats = p.stats.map(([v, k]) => `<div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 dark:border-tealx-soft/10 dark:bg-white/[0.02]">
+        <p class="font-mono text-base font-bold text-slate-900 dark:text-white">${v}</p>
+        <p class="mt-0.5 font-body text-xs text-slate-500 dark:text-paper-dim/60">${k}</p></div>`).join('');
+    pBody.innerHTML = `
+      <div class="mb-7 aspect-[16/9] overflow-hidden rounded-2xl bg-slate-100 dark:bg-ink-800">
+        <img src="${p.image}" alt="${p.title}" class="h-full w-full object-contain" loading="lazy" />
+      </div>
+      <h3 class="font-display text-2xl font-bold leading-tight text-slate-900 dark:text-white">${p.title}</h3>
+      <div class="mt-4 flex flex-wrap gap-2">${tools}</div>
+      <p class="mt-6 font-body leading-relaxed text-slate-600 dark:text-paper-dim/85">${p.description}</p>
+      <div class="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">${stats}</div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="${p.case}" class="flex items-center gap-2 rounded-full bg-tealx px-6 py-3 font-body text-sm font-semibold text-white shadow-md transition-transform hover:scale-105 active:scale-95 dark:bg-tealx-dark dark:text-ink-950">
+          Read full case study <i data-lucide="arrow-right" style="width:15px;height:15px"></i>
+        </a>
+        <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 font-body text-sm font-semibold text-slate-700 transition-all hover:border-tealx hover:text-tealx dark:border-white/15 dark:text-white">
+          <i data-lucide="github" style="width:15px;height:15px"></i> Repository
+        </a>
+      </div>`;
+    lucide.createIcons();
+    pModal.classList.remove('hidden'); pModal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+  });
+  
+  const closeP = () => { pModal.classList.add('hidden'); pModal.classList.remove('flex'); document.body.style.overflow = ''; };
+  $('#project-modal-close').addEventListener('click', closeP);
+  pModal.addEventListener('click', e => { if (e.target === pModal) closeP(); });
+
+  /* ---------- cert modal ---------- */
+  const cModal = $('#cert-modal');
+  const closeC = () => { cModal.classList.add('hidden'); cModal.classList.remove('flex'); document.body.style.overflow = ''; };
+  $('#cert-modal-close').addEventListener('click', closeC);
+  cModal.addEventListener('click', e => { if (e.target === cModal) closeC(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { closeP(); closeC(); skipIntro(); }
+  });
+
+  /* ---------- custom cursor ---------- */
+  (function cursor(){
+    const wrap = $('#cursor-wrap');
+    if (!matchMedia('(hover:hover) and (pointer:fine)').matches) { wrap.remove(); return; }
+    const arrow = $('#cursor-arrow');
+    addEventListener('mousemove', e => {
+      wrap.classList.add('ready');
+      arrow.style.transform = `translate(${e.clientX + 1}px, ${e.clientY + 1}px) rotate(-8deg)`;
+    }, { passive: true });
+    document.addEventListener('mouseover', e => {
+      if (e.target.closest('[data-cursor-hover], a, button')) wrap.classList.add('hovering');
+    });
+    document.addEventListener('mouseout', e => {
+      if (e.target.closest('[data-cursor-hover], a, button')) wrap.classList.remove('hovering');
+    });
+  })();
+
+  /* ---------- cinematic intro ---------- */
+  const pre = $('#preloader');
+  const stage = $('#intro-stage');
+  const box = $('#intro-box');
+  const qEl = $('#intro-query');
+  const ai = $('#intro-ai');
+  const aiIntro = $('#intro-ai-intro');
+  const aiText = $('#intro-ai-text');
+  const action = $('#intro-action');
+  const results = $('#intro-results');
+  const merge = $('#intro-merge');
+  const ripple = $('#intro-ripple');
+  const identity = $('#intro-identity');
+
+  let skipped = false;
+  function skipIntro(){
+    if (skipped || !pre || pre.dataset.done) return;
+    skipped = true;
+    pre.classList.add('is-finishing');
+    document.body.style.overflow = '';
+    setTimeout(() => pre.remove(), 800);
+  }
+  $('#skip-intro').addEventListener('click', skipIntro);
+
+  async function typeInto(node, text, speed){
+    node.textContent = '';
+    for (const ch of text) {
+      if (skipped) return;
+      node.appendChild(document.createTextNode(ch));
+      await wait(speed);
+    }
+  }
+
+  (async function intro(){
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { skipIntro(); return; }
+
+    document.body.style.overflow = 'hidden';
+    lucide.createIcons();
+    const t0 = performance.now();
+
+    // التوقيت محسوب من بداية المقدمة، مش من نهاية كل حركة.
+    const at = async ms => {
+      const remaining = ms - (performance.now() - t0);
+      if (!skipped && remaining > 0) await wait(remaining);
+      return !skipped;
+    };
+
+    const label = $('#intro-label');
+    const skipButton = $('#skip-intro');
+    const page = [
+      $('#navbar'), $('#main-content'), $('#scroll-top'),
+      $('a[href="#main-content"]'), $('main + section'), $('footer')
+    ].filter(Boolean);
+
+    // امنع Tab من الوصول لأزرار الموقع خلف المقدمة.
+    page.forEach(node => { node.inert = true; });
+    skipButton.focus({ preventScroll: true });
+
+    const finish = () => {
+      page.forEach(node => { node.inert = false; });
+      skipIntro();
+
+      // لو الزائر دخل برابط لقسم معيّن، حافظ على مكانه.
+      const target = document.getElementById(location.hash.slice(1))
+        || $('#main-content');
+      target.setAttribute('tabindex', '-1');
+      target.focus({ preventScroll: true });
+    };
+
+    // زر الرسم البياني يفتح البورتفوليو فورًا، زي Skip intro.
+    action.addEventListener('click', finish, { once: true });
+    skipButton.addEventListener('click', finish, { once: true });
+
+    const escapeIntro = event => {
+      if (event.key === 'Escape') finish();
+    };
+    pre.addEventListener('keydown', escapeIntro);
+
+    try {
+      // ما نكررش المقدمة عند الرجوع من دراسة حالة في نفس التبويب،
+      // وما نعطّلش حد داخل مباشرة على #projects أو #contact.
+      let seen = false;
+      try { seen = sessionStorage.getItem('portfolio-intro-seen') === '1'; }
+      catch { /* الموقع يفضل شغال لو التخزين مقفول */ }
+
+      if (seen || location.hash) return;
+
+      try { sessionStorage.setItem('portfolio-intro-seen', '1'); }
+      catch { /* التخزين اختياري */ }
+
+      // 1. البحث عن الاسم
+      label.classList.add('visible');
+      box.classList.add('visible');
+
+      const query = document.createElement('span');
+      query.className = 'name-accent';
+      qEl.prepend(query); // يحافظ على مؤشر الكتابة الموجود في الـHTML
+
+      if (!(await at(180))) return;
+      await typeInto(query, 'Mahmoud Abdelhafez · Data Analyst', 23);
+      if (skipped) return;
+      action.classList.add('ready');
+
+      // 2. عرض ملخص قصير؛ النص يظهر مرة واحدة لقارئ الشاشة.
+      if (!(await at(1150))) return;
+      action.classList.add('is-clicked');
+      box.classList.add('is-searching');
+      stage.classList.add('query-submitted');
+      qEl.querySelector('.search-query-cursor')?.remove();
+
+      if (!(await at(1450))) return;
+      action.classList.remove('is-clicked');
+      aiIntro.textContent = 'Portfolio match';
+      aiText.textContent =
+        'Mahmoud cleans order data in Python, models it in SQL Server, ' +
+        'and builds dashboards that explain revenue, returns, and profit.';
+      ai.classList.add('visible');
+
+      // 3. استبدل الملخص بالبطاقة بدل ما الاتنين يتداخلوا على الموبايل.
+      if (!(await at(2600))) return;
+      ai.classList.add('hiding');
+
+      if (!(await at(2900))) return;
+      ai.hidden = true;
+      results.style.top = '18%';
+      results.classList.add('visible');
+
+      // 4. اقفل نتائج البحث واعرض الهوية النهائية.
+      if (!(await at(4250))) return;
+      results.classList.remove('visible');
+      box.style.opacity = '0';
+      box.style.pointerEvents = 'none';
+      action.tabIndex = -1;
+      if (document.activeElement === action) {
+        skipButton.focus({ preventScroll: true });
+      }
+      label.classList.remove('visible');
+
+      if (!(await at(4520))) return;
+      merge.classList.add('active', 'pulse');
+      ripple.classList.add('active');
+
+      if (!(await at(4800))) return;
+      merge.classList.remove('active', 'pulse');
+      identity.classList.add('visible');
+
+      await at(5750);
+    } finally {
+      pre.removeEventListener('keydown', escapeIntro);
+      // حتى لو حركة اتقطعت، ما نسيبش الصفحة مقفولة.
+      if (!skipped) finish();
+      else page.forEach(node => { node.inert = false; });
+    }
+  })();
+});
+
+</script>
 </body>
 </html>

@@ -1,222 +1,404 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NYC Yellow Taxi / Uber Trip Analysis | Mahmoud Mohamed Abdelhafez</title>
-  <meta name="description" content="Data quality auditing, geospatial GPS filtering, feature engineering, and fare economics across 100,000 NYC trip records.">
-  <meta name="author" content="Mahmoud Mohamed Abdelhafez">
-  <meta name="theme-color" content="#08101c">
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css">
-  <script>
-    document.documentElement.classList.add("js");
-  </script>
-</head>
-<body>
-  <a class="skip-link" href="#case-main">Skip to case study content</a>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NYC Yellow Taxi / Uber Trip Analysis | Mahmoud Mohamed Abdelhafez</title>
+<meta name="description" content="Data quality auditing, geospatial GPS filtering, feature engineering, and fare economics across 100,000 NYC trip records." />
+<meta name="author" content="Mahmoud Mohamed Abdelhafez" />
+<meta name="theme-color" content="#04100F" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304100F'/%3E%3Cpath d='M20 42 L20 28 M32 42 L32 20 M44 42 L44 32' stroke='%2334D3C8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%237DF3E8'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+  if (localStorage.getItem('theme') === 'light') {
+    document.documentElement.classList.remove('dark');
+  } else {
+    document.documentElement.classList.add('dark');
+  }
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          ink: { 950:'#04100F', 900:'#061917', 800:'#08211F', 700:'#0B2B28', 600:'#103A36' },
+          tealx: { glow:'#7DF3E8', DEFAULT:'#0d9488', dark:'#34D3C8', soft:'#5EEAD4' },
+          paper: { DEFAULT:'#FFFFFF', dim:'#D6E4E2' },
+        },
+        fontFamily: {
+          display: ['"Manrope"','sans-serif'],
+          body: ['"Inter"','sans-serif'],
+          mono: ['"IBM Plex Mono"','monospace'],
+        },
+        boxShadow: {
+          glow: '0 0 40px -10px rgba(125,243,232,0.35)',
+          'glow-sm': '0 0 18px -6px rgba(125,243,232,0.45)',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  *{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;overflow-x:hidden;cursor:none;transition:background-color .4s ease,color .4s ease}
+  @media (max-width:1024px),(hover:none){body{cursor:auto}}
+  ::selection{background:rgba(13,148,136,.28)}
+  .dark ::selection{background:rgba(125,243,232,.26);color:#fff}
+  ::-webkit-scrollbar{width:8px}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:8px}
+  .dark ::-webkit-scrollbar-thumb{background:#103A36}
+  ::-webkit-scrollbar-thumb:hover{background:#0d9488}
 
-  <header class="site-header subpage-header">
-    <nav class="container nav" aria-label="Case study navigation">
-      <a class="brand" href="../index.html" aria-label="Mahmoud Mohamed Abdelhafez portfolio home">
-        <span class="brand-mark" aria-hidden="true">M</span>
-        <span>Mahmoud Abdelhafez</span>
+  .glass{background:rgba(255,255,255,.62);border:1px solid rgba(13,148,136,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 4px 15px -2px rgba(13,148,136,.06);transition:all .35s ease}
+  .dark .glass{background:rgba(11,43,40,.55);border:1px solid rgba(125,243,232,.12);box-shadow:0 8px 32px -12px rgba(0,0,0,.5)}
+  .glass-hover:hover{transform:translateY(-4px);border-color:rgba(13,148,136,.32);box-shadow:0 10px 30px -10px rgba(13,148,136,.22)}
+  .dark .glass-hover:hover{border-color:rgba(125,243,232,.4);box-shadow:0 0 40px -8px rgba(125,243,232,.28)}
+
+  .grid-bg{background-image:linear-gradient(rgba(13,148,136,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,.055) 1px,transparent 1px);background-size:44px 44px}
+  .dark .grid-bg{background-image:linear-gradient(rgba(125,243,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,243,232,.05) 1px,transparent 1px)}
+
+  .section-eyebrow{font-family:'IBM Plex Mono',monospace;letter-spacing:.22em;text-transform:uppercase;font-size:.7rem;font-weight:600;color:#0d9488}
+  .dark .section-eyebrow{color:#5eead4;font-weight:400}
+
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  .gallery-thumb.active{border-color:#0d9488;box-shadow:0 0 0 2px rgba(13,148,136,.25)}
+  .dark .gallery-thumb.active{border-color:#7DF3E8;box-shadow:0 0 24px -6px rgba(125,243,232,.4)}
+
+  .cursor-arrow{position:fixed;left:0;top:0;width:24px;height:24px;opacity:0;pointer-events:none;z-index:999;
+    transform-origin:5px 4px;filter:drop-shadow(0 5px 10px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(125,243,232,.28));
+    transition:opacity .18s ease,transform .16s ease}
+  #cursor-wrap.ready .cursor-arrow{opacity:1}
+  #cursor-wrap.hovering .cursor-arrow{transform:rotate(-8deg) scale(1.12)}
+
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .reveal{opacity:1!important;transform:none!important}
+  }
+</style>
+</head>
+
+<body class="bg-[#F1F7F6] text-[#071816] dark:bg-ink-900 dark:text-white antialiased">
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+
+<div id="cursor-wrap" class="pointer-events-none fixed inset-0 z-[100] hidden lg:block" aria-hidden="true">
+  <div class="cursor-arrow" id="cursor-arrow">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;overflow:visible">
+      <defs>
+        <linearGradient id="cg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#7DF3E8"/><stop offset="100%" stop-color="#38BDF8"/>
+        </linearGradient>
+      </defs>
+      <path d="M5.6 3 19.6 15.6l-6.6 1.1 3.4 5.3-2.6 1.6-3.4-5.4-4.1 5L5.6 3Z" fill="url(#cg)" stroke="#04100F" stroke-width="1.1" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<button id="scroll-top" aria-label="Scroll to top"
+  class="fixed bottom-6 right-6 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-tealx dark:bg-tealx-dark text-white dark:text-ink-950 shadow-lg opacity-0 translate-y-10 pointer-events-none transition-all duration-300 hover:scale-110 active:scale-95">
+  <i data-lucide="arrow-up" style="width:22px;height:22px"></i>
+</button>
+
+<a href="#case-main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[210] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-900">Skip to case study content</a>
+
+<header id="navbar" class="fixed inset-x-0 top-0 z-50 glass shadow-sm transition-all duration-500">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-10" aria-label="Case study navigation">
+    <a href="../index.html" data-cursor-hover class="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white transition-transform hover:scale-105 active:scale-95">
+      <i data-lucide="bar-chart-2" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i>
+      Mahmoud<span class="text-tealx dark:text-tealx-glow">.</span>
+    </a>
+
+    <ul class="hidden items-center gap-8 lg:flex">
+      <li><a href="../index.html#home" class="font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Home</a></li>
+      <li><a href="../index.html#about" class="font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">About</a></li>
+      <li><a href="../index.html#skills" class="font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Skills</a></li>
+      <li><a href="../index.html#experience" class="font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Experience</a></li>
+      <li><a href="../index.html#projects" class="relative font-body text-sm font-medium text-tealx dark:text-white">Projects<span class="absolute -bottom-1.5 left-0 h-[2px] w-full bg-tealx dark:bg-tealx-glow"></span></a></li>
+      <li><a href="../index.html#certificates" class="font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Certificates</a></li>
+      <li><a href="../index.html#contact" class="font-body text-sm font-medium text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-colors">Contact</a></li>
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle" aria-label="Toggle dark mode"
+        class="rounded-full p-2 text-slate-500 dark:text-paper-dim/70 hover:text-tealx dark:hover:text-tealx-glow transition-all hover:rotate-12 hover:scale-110 active:scale-95 glass">
+        <i data-lucide="moon" class="block dark:hidden" style="width:18px;height:18px"></i>
+        <i data-lucide="sun" class="hidden dark:block" style="width:18px;height:18px"></i>
+      </button>
+      <button id="menu-btn" class="p-1 text-slate-900 dark:text-white lg:hidden transition-transform active:scale-90" aria-label="Open menu" aria-expanded="false">
+        <i data-lucide="menu" style="width:26px;height:26px"></i>
+      </button>
+    </div>
+  </nav>
+
+  <div id="mobile-menu" class="glass overflow-hidden lg:hidden" style="max-height:0;transition:max-height .35s ease">
+    <ul class="flex flex-col gap-1 px-6 pb-6 pt-2">
+      <li><a href="../index.html#home" class="block w-full rounded-lg px-3 py-3 font-body text-base font-medium text-slate-600 transition-colors hover:bg-tealx/10 hover:text-tealx dark:text-paper-dim/80">Home</a></li>
+      <li><a href="../index.html#about" class="block w-full rounded-lg px-3 py-3 font-body text-base font-medium text-slate-600 transition-colors hover:bg-tealx/10 hover:text-tealx dark:text-paper-dim/80">About</a></li>
+      <li><a href="../index.html#skills" class="block w-full rounded-lg px-3 py-3 font-body text-base font-medium text-slate-600 transition-colors hover:bg-tealx/10 hover:text-tealx dark:text-paper-dim/80">Skills</a></li>
+      <li><a href="../index.html#experience" class="block w-full rounded-lg px-3 py-3 font-body text-base font-medium text-slate-600 transition-colors hover:bg-tealx/10 hover:text-tealx dark:text-paper-dim/80">Experience</a></li>
+      <li><a href="../index.html#projects" class="block w-full rounded-lg px-3 py-3 font-body text-base font-medium text-tealx dark:text-tealx-glow">Projects</a></li>
+      <li><a href="../index.html#certificates" class="block w-full rounded-lg px-3 py-3 font-body text-base font-medium text-slate-600 transition-colors hover:bg-tealx/10 hover:text-tealx dark:text-paper-dim/80">Certificates</a></li>
+      <li><a href="../index.html#contact" class="block w-full rounded-lg px-3 py-3 font-body text-base font-medium text-slate-600 transition-colors hover:bg-tealx/10 hover:text-tealx dark:text-paper-dim/80">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="case-main">
+  <section class="relative overflow-hidden pt-28 pb-14 lg:pt-36 lg:pb-16">
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute inset-0 grid-bg opacity-60" style="mask-image:radial-gradient(ellipse at center,black 10%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at center,black 10%,transparent 75%)"></div>
+    </div>
+
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-10">
+      <a href="../index.html#projects" data-cursor-hover class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-tealx transition-transform hover:-translate-x-1 dark:text-tealx-glow">
+        <i data-lucide="arrow-left" style="width:14px;height:14px"></i> Back to Projects
       </a>
 
-      <button class="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="case-nav-links">
-        <span class="nav-toggle-lines" aria-hidden="true">
-          <span></span>
-          <span></span>
-          <span></span>
-        </span>
+      <p class="section-eyebrow mt-6 flex items-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-tealx dark:bg-tealx-glow"></span>
+        Data Cleaning &amp; EDA Case Study
+      </p>
+
+      <h1 class="mt-3 max-w-4xl font-display text-3xl font-extrabold leading-[1.1] text-slate-900 dark:text-white sm:text-4xl lg:text-5xl">
+        NYC Yellow Taxi / Uber Trip Analysis
+      </h1>
+
+      <p class="mt-5 max-w-3xl font-body text-base leading-relaxed text-slate-600 dark:text-paper-dim/80 sm:text-lg">
+        Data quality auditing, geospatial GPS filtering, feature engineering, and fare economics across 100,000 NYC trip records.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis" target="_blank" rel="noopener noreferrer" data-cursor-hover
+          class="inline-flex items-center gap-2 rounded-full bg-tealx px-6 py-3 font-body text-sm font-semibold text-white shadow-md transition-all duration-300 hover:-translate-y-1 active:scale-95 dark:bg-tealx-dark dark:text-ink-950 dark:shadow-glow">
+          <i data-lucide="github" style="width:16px;height:16px"></i> View GitHub Repository
+        </a>
+        <a href="../index.html#projects" data-cursor-hover
+          class="inline-flex items-center gap-2 rounded-full border border-tealx/25 bg-white/50 px-6 py-3 font-body text-sm font-semibold text-slate-700 transition-all duration-300 hover:-translate-y-1 hover:border-tealx dark:border-tealx-soft/30 dark:bg-transparent dark:text-white dark:hover:border-tealx-glow active:scale-95">
+          All Projects
+        </a>
+      </div>
+
+      <div class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4" aria-label="Verified project metrics">
+        <div class="glass glass-hover rounded-2xl p-5">
+          <p class="font-mono text-2xl font-bold text-tealx dark:text-tealx-glow">98,315</p>
+          <p class="mt-1 font-body text-xs font-medium text-slate-500 dark:text-paper-dim/70">Clean Trips (98.3%)</p>
+        </div>
+        <div class="glass glass-hover rounded-2xl p-5">
+          <p class="font-mono text-2xl font-bold text-tealx dark:text-tealx-glow">$1,604,427</p>
+          <p class="mt-1 font-body text-xs font-medium text-slate-500 dark:text-paper-dim/70">Total Trip Revenue</p>
+        </div>
+        <div class="glass glass-hover rounded-2xl p-5">
+          <p class="font-mono text-2xl font-bold text-tealx dark:text-tealx-glow">$13.18</p>
+          <p class="mt-1 font-body text-xs font-medium text-slate-500 dark:text-paper-dim/70">Average Fare ($6.03/mi)</p>
+        </div>
+        <div class="glass glass-hover rounded-2xl p-5">
+          <p class="font-mono text-2xl font-bold text-tealx dark:text-tealx-glow">14.33 min</p>
+          <p class="mt-1 font-body text-xs font-medium text-slate-500 dark:text-paper-dim/70">Average Duration</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 lg:py-14" aria-labelledby="visualizations-heading">
+    <div class="mx-auto max-w-7xl px-6 lg:px-10">
+      <div class="reveal mb-8 max-w-2xl">
+        <p class="section-eyebrow mb-2">Visualizations</p>
+        <h2 id="visualizations-heading" class="font-display text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl">Dashboard &amp; chart gallery.</h2>
+        <p class="mt-2 font-body text-sm text-slate-600 dark:text-paper-dim/80">Select any view below to switch panels, or click the main preview to inspect full size.</p>
+      </div>
+
+      <div class="reveal glass rounded-3xl p-4 sm:p-6">
+        <div id="gallery-main-frame" role="button" tabindex="0" data-cursor-hover aria-label="Open enlarged screenshot view"
+          class="group relative flex aspect-[16/9] max-h-[600px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-2xl bg-slate-100 dark:bg-ink-950/70">
+          <img id="gallery-main-img" src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" alt="Hourly trips volume and Trip Distance vs Fare Amount scatter plot" class="h-full w-full object-contain" />
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/70 pb-4 dark:border-tealx-soft/15">
+          <p id="gallery-caption" class="font-body text-sm leading-relaxed text-slate-700 dark:text-paper-dim/90">
+            Hourly Demand &amp; Distance vs. Fare: Volume across available hours (00:00–14:00, 8 AM peak) and linear distance–fare scaling with JFK $52 flat-rate band.
+          </p>
+          <span class="inline-flex items-center gap-1.5 font-mono text-xs text-tealx dark:text-tealx-soft">
+            <i data-lucide="maximize-2" style="width:13px;height:13px"></i> Click preview to enlarge
+          </span>
+        </div>
+
+        <div class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5" role="group" aria-label="Select dashboard view">
+          <button class="gallery-thumb active group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white/60 p-2 text-left transition-all hover:border-tealx dark:border-tealx-soft/15 dark:bg-ink-950/50"
+            type="button" data-src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png"
+            data-alt="Hourly trips volume and Trip Distance vs Fare Amount scatter plot"
+            data-caption="Hourly Demand &amp; Distance vs. Fare: Volume across available hours (00:00–14:00, 8 AM peak) and linear distance–fare scaling with JFK $52 flat-rate band."
+            aria-pressed="true">
+            <img src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" loading="lazy" alt="Hourly &amp; Fare Scaling thumbnail" class="aspect-[16/10] w-full rounded-lg object-cover" />
+            <span class="mt-2 font-body text-xs font-semibold text-slate-700 dark:text-paper-dim/90">Hourly &amp; Fare Scaling</span>
+          </button>
+
+          <button class="gallery-thumb group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white/60 p-2 text-left transition-all hover:border-tealx dark:border-tealx-soft/15 dark:bg-ink-950/50"
+            type="button" data-src="../assets/projects/nyc-taxi/executive_kpis.png"
+            data-alt="Executive KPI summary card grid for 98,315 cleaned NYC taxi trips"
+            data-caption="Executive KPI Scorecard: Post-cleaning totals across revenue, average fare, distance, duration, fare per mile, and credit card tipping."
+            aria-pressed="false">
+            <img src="../assets/projects/nyc-taxi/executive_kpis.png" loading="lazy" alt="Executive KPIs thumbnail" class="aspect-[16/10] w-full rounded-lg object-cover" />
+            <span class="mt-2 font-body text-xs font-semibold text-slate-700 dark:text-paper-dim/90">Executive KPIs</span>
+          </button>
+
+          <button class="gallery-thumb group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white/60 p-2 text-left transition-all hover:border-tealx dark:border-tealx-soft/15 dark:bg-ink-950/50"
+            type="button" data-src="../assets/projects/nyc-taxi/payment_and_rate_analysis.png"
+            data-alt="Trips by payment type and average fare by NYC TLC rate code"
+            data-caption="Payment &amp; Rate Code Economics: Credit Card (66.7%) vs. Cash (33.1%) share alongside flat-rate airport and metered fare averages."
+            aria-pressed="false">
+            <img src="../assets/projects/nyc-taxi/payment_and_rate_analysis.png" loading="lazy" alt="Payment &amp; Rate Codes thumbnail" class="aspect-[16/10] w-full rounded-lg object-cover" />
+            <span class="mt-2 font-body text-xs font-semibold text-slate-700 dark:text-paper-dim/90">Payment &amp; Rate Codes</span>
+          </button>
+
+          <button class="gallery-thumb group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white/60 p-2 text-left transition-all hover:border-tealx dark:border-tealx-soft/15 dark:bg-ink-950/50"
+            type="button" data-src="../assets/projects/nyc-taxi/correlation_matrix.png"
+            data-alt="Correlation heatmap of NYC taxi trip metrics"
+            data-caption="Correlation Heatmap: Strong fare correlation with distance (r = 0.89) and duration (r = 0.82), versus near-zero impact from passenger count (r = 0.01)."
+            aria-pressed="false">
+            <img src="../assets/projects/nyc-taxi/correlation_matrix.png" loading="lazy" alt="Correlation Matrix thumbnail" class="aspect-[16/10] w-full rounded-lg object-cover" />
+            <span class="mt-2 font-body text-xs font-semibold text-slate-700 dark:text-paper-dim/90">Correlation Matrix</span>
+          </button>
+
+          <button class="gallery-thumb group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white/60 p-2 text-left transition-all hover:border-tealx dark:border-tealx-soft/15 dark:bg-ink-950/50"
+            type="button" data-src="../assets/projects/nyc-taxi/pickup_density_map.png"
+            data-alt="Geospatial scatter density map of NYC taxi pickups"
+            data-caption="Pickup Density Map: Validated NYC bounding-box GPS pickups concentrated across Manhattan and JFK/LaGuardia airport corridors."
+            aria-pressed="false">
+            <img src="../assets/projects/nyc-taxi/pickup_density_map.png" loading="lazy" alt="Pickup Density Map thumbnail" class="aspect-[16/10] w-full rounded-lg object-cover" />
+            <span class="mt-2 font-body text-xs font-semibold text-slate-700 dark:text-paper-dim/90">Pickup Density Map</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 lg:py-16" aria-label="Analytical case study breakdown">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-6 px-6 lg:grid-cols-2 lg:px-10">
+      <article class="reveal glass rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Business Problem</h2>
+        <p class="mt-3 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85 sm:text-base">
+          Raw transportation telemetry frequently contains invalid meter entries—such as negative fares, zero-passenger logs, impossible speeds, and zeroed or out-of-bounds GPS coordinates—that corrupt revenue and operational KPIs unless systematically filtered.
+        </p>
+      </article>
+
+      <article class="reveal glass rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Dataset</h2>
+        <p class="mt-3 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85 sm:text-base">
+          100,000 trip records across 19 columns (<code class="font-mono text-xs text-tealx dark:text-tealx-soft">uber_data.csv</code>) accompanied by the official NYC TLC Yellow Taxi Data Dictionary. Timestamp auditing shows this 100k-row sample spans two partial dates (March 1 and March 10, 2016, hours 00:00–14:00).
+        </p>
+      </article>
+
+      <article class="reveal glass rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Data Cleaning &amp; Preparation</h2>
+        <ul class="mt-4 space-y-2.5">
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="check-circle-2" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-soft" style="width:16px;height:16px"></i><span>Removed 101 records with fare_amount &lt;= 0 and 3 records with zero passengers.</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="check-circle-2" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-soft" style="width:16px;height:16px"></i><span>Filtered 990 out-of-bounds GPS rows outside NYC boundaries (latitude 40.0–41.5, longitude -75.0 to -73.0).</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="check-circle-2" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-soft" style="width:16px;height:16px"></i><span>Removed 30 extreme-speed anomalies (&gt;100 mph) and invalid duration/distance entries, retaining 98,315 validated trips (98.3%).</span></li>
+        </ul>
+      </article>
+
+      <article class="reveal glass rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Analysis Methodology</h2>
+        <ul class="mt-4 space-y-2.5">
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="check-circle-2" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-soft" style="width:16px;height:16px"></i><span>Parsed pickup and dropoff timestamps to engineer duration_min, pickup_hour, speed_mph, fare_per_mile, and tip_percentage.</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="check-circle-2" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-soft" style="width:16px;height:16px"></i><span>Mapped numeric payment_type and RatecodeID identifiers using the official NYC TLC data dictionary.</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="check-circle-2" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-soft" style="width:16px;height:16px"></i><span>Computed Pearson correlation matrices and geospatial pickup plots while explicitly documenting partial-day sampling constraints.</span></li>
+        </ul>
+      </article>
+
+      <article class="reveal glass rounded-2xl p-6 sm:p-8 lg:col-span-2">
+        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Tools Used</h2>
+        <div class="mt-4 flex flex-wrap gap-2.5">
+          <span class="rounded-full border border-slate-200 bg-white px-4 py-1.5 font-mono text-xs text-slate-700 dark:border-tealx-soft/20 dark:bg-white/[0.03] dark:text-paper-dim/90">Python (Pandas, NumPy)</span>
+          <span class="rounded-full border border-slate-200 bg-white px-4 py-1.5 font-mono text-xs text-slate-700 dark:border-tealx-soft/20 dark:bg-white/[0.03] dark:text-paper-dim/90">Matplotlib &amp; Seaborn (Visualizations &amp; Correlation Heatmaps)</span>
+          <span class="rounded-full border border-slate-200 bg-white px-4 py-1.5 font-mono text-xs text-slate-700 dark:border-tealx-soft/20 dark:bg-white/[0.03] dark:text-paper-dim/90">Jupyter Notebook</span>
+          <span class="rounded-full border border-slate-200 bg-white px-4 py-1.5 font-mono text-xs text-slate-700 dark:border-tealx-soft/20 dark:bg-white/[0.03] dark:text-paper-dim/90">NYC TLC Yellow Taxi Data Dictionary</span>
+        </div>
+      </article>
+
+      <article class="reveal glass rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Key Analytical Findings</h2>
+        <ul class="mt-4 space-y-2.5">
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="trending-up" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Cleaned trips generated $1,604,426.87 total revenue, averaging $13.18 fare, 3.04 miles distance, 14.33 minutes duration, and $6.03 fare per mile.</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="trending-up" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Trip distance (r = 0.89) and duration (r = 0.82) strongly drive fare_amount, while passenger_count (r = 0.01) has virtually no correlation with price.</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="trending-up" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Credit cards represent 66.7% of trips (65,622 rides) and record a 20.84% average tip, whereas cash tips are not captured in meter logs.</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="trending-up" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Standard metered trips account for 97.44% of volume ($12.09 avg fare), while JFK flat-rate ($52.00) and Newark ($66.81 avg) trips represent high-ticket airport runs.</span></li>
+        </ul>
+      </article>
+
+      <article class="reveal glass rounded-2xl p-6 sm:p-8">
+        <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Business Recommendations</h2>
+        <ul class="mt-4 space-y-2.5">
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="lightbulb" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Enforce ingestion checks to reject &lt;= $0 fares, zero passengers, and out-of-bounds GPS coordinates before KPI aggregation.</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="lightbulb" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Monitor JFK and Newark airport rate codes separately from standard street-hail metrics due to distinct flat-rate and long-haul economics.</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="lightbulb" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Encourage digital card settlements to preserve tip transparency and streamline reconciliation.</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="border-t border-slate-200/50 py-12 dark:border-tealx-soft/10" aria-label="More case studies">
+    <div class="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-6 sm:grid-cols-2 lg:px-10">
+      <a href="bunn-brew-analytics.html" data-cursor-hover class="glass glass-hover flex flex-col rounded-2xl p-6">
+        <span class="font-mono text-xs uppercase tracking-wider text-tealx dark:text-tealx-soft">&larr; Previous Project</span>
+        <strong class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">Bunn &amp; Brew E-Commerce End-to-End Analytics</strong>
+      </a>
+      <a href="superstore-python-eda.html" data-cursor-hover class="glass glass-hover flex flex-col rounded-2xl p-6 sm:text-right">
+        <span class="font-mono text-xs uppercase tracking-wider text-tealx dark:text-tealx-soft">Next Project &rarr;</span>
+        <strong class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">Superstore Sales Analysis (Python EDA)</strong>
+      </a>
+    </div>
+  </section>
+</main>
+
+<div id="lightbox" class="fixed inset-0 z-[90] hidden items-center justify-center bg-slate-900/85 p-4 backdrop-blur-md dark:bg-ink-950/95 sm:p-6" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
+  <div class="glass relative flex max-h-[92vh] w-full max-w-6xl flex-col rounded-3xl bg-white p-4 shadow-2xl dark:bg-ink-800 sm:p-6">
+    <div class="mb-4 flex items-center justify-between gap-4">
+      <p id="lightbox-title" class="font-body text-sm font-medium text-slate-700 dark:text-paper-dim/90"></p>
+      <button id="lightbox-close" type="button" class="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 px-3.5 py-1.5 font-mono text-xs font-semibold text-slate-600 transition-colors hover:border-tealx hover:text-tealx dark:border-tealx-soft/20 dark:text-paper-dim/80 dark:hover:border-tealx-glow dark:hover:text-white">
+        <i data-lucide="x" style="width:14px;height:14px"></i> Close (Esc)
       </button>
-
-      <ul class="nav-links" id="case-nav-links">
-        <li><a href="../index.html#about">About</a></li>
-        <li><a href="../index.html#skills">Skills</a></li>
-        <li><a class="active" href="../index.html#projects">Projects</a></li>
-        <li><a href="../index.html#journey">Credentials</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
-        <li class="nav-mobile-only"><a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub Profile</a></li>
-        <li class="nav-mobile-only"><a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a class="nav-icon-link" href="https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-          <span>Project Repo</span>
-        </a>
-      </div>
-    </nav>
-  </header>
-
-  <main id="case-main">
-    <section class="case-hero">
-      <div class="container">
-        <a class="breadcrumb" href="../index.html#projects">&larr; Back to Featured Projects</a>
-        <div>
-          <span class="section-kicker">Data Cleaning &amp; EDA Case Study</span>
-        </div>
-        <h1>NYC Yellow Taxi / Uber Trip Analysis</h1>
-        <p class="case-subtitle">Data quality auditing, geospatial GPS filtering, feature engineering, and fare economics across 100,000 NYC trip records.</p>
-
-        <div class="case-actions">
-          <a class="btn btn-primary" href="https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.18-.02-2.14-3.2.69-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>View GitHub Repository</span></a> <a class="btn btn-secondary" href="../index.html#projects">All Projects</a>
-        </div>
-
-        <div class="case-kpi-strip" aria-label="Verified project metrics">
-          <div class="case-kpi-card"><strong>98,315</strong><span>Clean Trips (98.3%)</span></div>
-          <div class="case-kpi-card"><strong>$1,604,427</strong><span>Total Trip Revenue</span></div>
-          <div class="case-kpi-card"><strong>$13.18</strong><span>Average Fare ($6.03/mi)</span></div>
-          <div class="case-kpi-card"><strong>14.33 min</strong><span>Average Duration</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-gallery-section" aria-labelledby="visualizations-heading">
-      <div class="container">
-        <div class="section-header" style="margin-bottom: 24px;">
-          <span class="section-kicker">Visualizations</span>
-          <h2 id="visualizations-heading">Dashboard &amp; chart gallery.</h2>
-          <p class="section-lead">Select any view below to switch panels, or click the main preview to inspect full size.</p>
-        </div>
-
-        <div class="gallery-stage">
-          <div class="gallery-main-frame" id="gallery-main-frame" role="button" tabindex="0" aria-label="Open enlarged screenshot view">
-            <img id="gallery-main-img" src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" alt="Hourly trips volume and Trip Distance vs Fare Amount scatter plot">
-          </div>
-          <div class="gallery-caption-bar">
-            <p class="gallery-caption" id="gallery-caption">Hourly Demand &amp; Distance vs. Fare: Volume across available hours (00:00–14:00, 8 AM peak) and linear distance–fare scaling with JFK $52 flat-rate band.</p>
-            <span class="gallery-zoom-hint">Click preview to enlarge</span>
-          </div>
-          <div class="gallery-thumbs" role="group" aria-label="Select dashboard view">
-            <button class="gallery-thumb active" type="button" data-src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" data-alt="Hourly trips volume and Trip Distance vs Fare Amount scatter plot" data-caption="Hourly Demand &amp; Distance vs. Fare: Volume across available hours (00:00–14:00, 8 AM peak) and linear distance–fare scaling with JFK $52 flat-rate band." aria-pressed="true">
-              <img src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" loading="lazy" alt="Hourly &amp; Fare Scaling thumbnail">
-              <span>Hourly &amp; Fare Scaling</span>
-            </button>
-            <button class="gallery-thumb" type="button" data-src="../assets/projects/nyc-taxi/executive_kpis.png" data-alt="Executive KPI summary card grid for 98,315 cleaned NYC taxi trips" data-caption="Executive KPI Scorecard: Post-cleaning totals across revenue, average fare, distance, duration, fare per mile, and credit card tipping." aria-pressed="false">
-              <img src="../assets/projects/nyc-taxi/executive_kpis.png" loading="lazy" alt="Executive KPIs thumbnail">
-              <span>Executive KPIs</span>
-            </button>
-            <button class="gallery-thumb" type="button" data-src="../assets/projects/nyc-taxi/payment_and_rate_analysis.png" data-alt="Trips by payment type and average fare by NYC TLC rate code" data-caption="Payment &amp; Rate Code Economics: Credit Card (66.7%) vs. Cash (33.1%) share alongside flat-rate airport and metered fare averages." aria-pressed="false">
-              <img src="../assets/projects/nyc-taxi/payment_and_rate_analysis.png" loading="lazy" alt="Payment &amp; Rate Codes thumbnail">
-              <span>Payment &amp; Rate Codes</span>
-            </button>
-            <button class="gallery-thumb" type="button" data-src="../assets/projects/nyc-taxi/correlation_matrix.png" data-alt="Correlation heatmap of NYC taxi trip metrics" data-caption="Correlation Heatmap: Strong fare correlation with distance (r = 0.89) and duration (r = 0.82), versus near-zero impact from passenger count (r = 0.01)." aria-pressed="false">
-              <img src="../assets/projects/nyc-taxi/correlation_matrix.png" loading="lazy" alt="Correlation Matrix thumbnail">
-              <span>Correlation Matrix</span>
-            </button>
-            <button class="gallery-thumb" type="button" data-src="../assets/projects/nyc-taxi/pickup_density_map.png" data-alt="Geospatial scatter density map of NYC taxi pickups" data-caption="Pickup Density Map: Validated NYC bounding-box GPS pickups concentrated across Manhattan and JFK/LaGuardia airport corridors." aria-pressed="false">
-              <img src="../assets/projects/nyc-taxi/pickup_density_map.png" loading="lazy" alt="Pickup Density Map thumbnail">
-              <span>Pickup Density Map</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="case-body" aria-label="Analytical case study breakdown">
-      <div class="container case-grid">
-        <article class="case-block">
-          <h2>Business Problem</h2>
-          <p>Raw transportation telemetry frequently contains invalid meter entries—such as negative fares, zero-passenger logs, impossible speeds, and zeroed or out-of-bounds GPS coordinates—that corrupt revenue and operational KPIs unless systematically filtered.</p>
-        </article>
-
-        <article class="case-block">
-          <h2>Dataset</h2>
-          <p>100,000 trip records across 19 columns (uber_data.csv) accompanied by the official NYC TLC Yellow Taxi Data Dictionary. Timestamp auditing shows this 100k-row sample spans two partial dates (March 1 and March 10, 2016, hours 00:00–14:00).</p>
-        </article>
-
-        <article class="case-block">
-          <h2>Data Cleaning &amp; Preparation</h2>
-          <ul class="case-list">
-            <li>Removed 101 records with fare_amount &lt;= 0 and 3 records with zero passengers.</li>
-            <li>Filtered 990 out-of-bounds GPS rows outside NYC boundaries (latitude 40.0–41.5, longitude -75.0 to -73.0).</li>
-            <li>Removed 30 extreme-speed anomalies (&gt;100 mph) and invalid duration/distance entries, retaining 98,315 validated trips (98.3%).</li>
-          </ul>
-        </article>
-
-        <article class="case-block">
-          <h2>Analysis Methodology</h2>
-          <ul class="case-list">
-            <li>Parsed pickup and dropoff timestamps to engineer duration_min, pickup_hour, speed_mph, fare_per_mile, and tip_percentage.</li>
-            <li>Mapped numeric payment_type and RatecodeID identifiers using the official NYC TLC data dictionary.</li>
-            <li>Computed Pearson correlation matrices and geospatial pickup plots while explicitly documenting partial-day sampling constraints.</li>
-          </ul>
-        </article>
-
-        <article class="case-block full-span">
-          <h2>Tools Used</h2>
-          <ul class="case-list">
-            <li>Python (Pandas, NumPy)</li>
-            <li>Matplotlib &amp; Seaborn (Visualizations &amp; Correlation Heatmaps)</li>
-            <li>Jupyter Notebook</li>
-            <li>NYC TLC Yellow Taxi Data Dictionary</li>
-          </ul>
-        </article>
-
-        <article class="case-block">
-          <h2>Key Analytical Findings</h2>
-          <ul class="case-list">
-            <li>Cleaned trips generated $1,604,426.87 total revenue, averaging $13.18 fare, 3.04 miles distance, 14.33 minutes duration, and $6.03 fare per mile.</li>
-            <li>Trip distance (r = 0.89) and duration (r = 0.82) strongly drive fare_amount, while passenger_count (r = 0.01) has virtually no correlation with price.</li>
-            <li>Credit cards represent 66.7% of trips (65,622 rides) and record a 20.84% average tip, whereas cash tips are not captured in meter logs.</li>
-            <li>Standard metered trips account for 97.44% of volume ($12.09 avg fare), while JFK flat-rate ($52.00) and Newark ($66.81 avg) trips represent high-ticket airport runs.</li>
-          </ul>
-        </article>
-
-        <article class="case-block">
-          <h2>Business Recommendations</h2>
-          <ul class="case-list">
-            <li>Enforce ingestion checks to reject &lt;= $0 fares, zero passengers, and out-of-bounds GPS coordinates before KPI aggregation.</li>
-            <li>Monitor JFK and Newark airport rate codes separately from standard street-hail metrics due to distinct flat-rate and long-haul economics.</li>
-            <li>Encourage digital card settlements to preserve tip transparency and streamline reconciliation.</li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="case-pager" aria-label="More case studies">
-      <div class="container pager-grid">
-        <a class="pager-link prev" href="bunn-brew-analytics.html">
-          <span>&larr; Previous Project</span>
-          <strong>Bunn &amp; Brew E-Commerce End-to-End Analytics</strong>
-        </a>
-        <a class="pager-link next" href="superstore-python-eda.html">
-          <span>Next Project &rarr;</span>
-          <strong>Superstore Sales Analysis (Python EDA)</strong>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lightbox-title">
-    <div class="lightbox-inner">
-      <div class="lightbox-head">
-        <p class="lightbox-title" id="lightbox-title"></p>
-        <button class="lightbox-close" id="lightbox-close" type="button">Close (Esc)</button>
-      </div>
-      <img class="lightbox-img" id="lightbox-img" src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" alt="Hourly trips volume and Trip Distance vs Fare Amount scatter plot">
+    </div>
+    <div class="flex flex-1 items-center justify-center overflow-hidden rounded-2xl bg-slate-100 dark:bg-ink-950/70">
+      <img id="lightbox-img" src="../assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png" alt="Hourly trips volume and Trip Distance vs Fare Amount scatter plot" class="max-h-[78vh] w-full object-contain" />
     </div>
   </div>
+</div>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-brand">
-        <strong>Mahmoud Mohamed Abdelhafez</strong> &middot; Aspiring Data Analyst
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com">Email</a>
-        <span>&copy; <span id="year">2026</span></span>
+<footer class="relative border-t border-slate-200/50 bg-slate-50/50 dark:border-tealx-soft/10 dark:bg-ink-950">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 py-10 sm:grid-cols-2 sm:py-14 lg:grid-cols-3 lg:px-10">
+    <div>
+      <p class="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white">
+        <i data-lucide="bar-chart-2" class="text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i> Mahmoud Abdelhafez
+      </p>
+      <p class="mt-2 font-body text-sm text-slate-600 dark:text-paper-dim/70">Data Analyst &middot; Cairo, Egypt</p>
+      <p class="mt-4 font-mono text-xs font-medium text-tealx dark:text-tealx-soft">&ldquo;Messy data in. Clear decisions out.&rdquo;</p>
+    </div>
+    <div>
+      <p class="section-eyebrow mb-4 text-slate-400">Quick links</p>
+      <ul class="space-y-2.5">
+        <li><a href="../index.html#home" class="font-body text-sm font-medium text-slate-500 transition-colors hover:text-tealx dark:text-paper-dim/70 dark:hover:text-tealx-glow">Home</a></li>
+        <li><a href="../index.html#about" class="font-body text-sm font-medium text-slate-500 transition-colors hover:text-tealx dark:text-paper-dim/70 dark:hover:text-tealx-glow">About</a></li>
+        <li><a href="../index.html#projects" class="font-body text-sm font-medium text-slate-500 transition-colors hover:text-tealx dark:text-paper-dim/70 dark:hover:text-tealx-glow">Projects</a></li>
+        <li><a href="../index.html#contact" class="font-body text-sm font-medium text-slate-500 transition-colors hover:text-tealx dark:text-paper-dim/70 dark:hover:text-tealx-glow">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="section-eyebrow mb-4 text-slate-400">Connect</p>
+      <div class="flex gap-3">
+        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="linkedin" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="github" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com" aria-label="Email" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="mail" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
       </div>
     </div>
-  </footer>
+  </div>
+  <div class="border-t border-slate-200/50 py-6 text-center font-body text-xs text-slate-500 dark:border-tealx-soft/10 dark:text-paper-dim/50">&copy; <span id="year">2026</span> Mahmoud Mohamed Abdelhafez.</div>
+</footer>
 
-  <script src="../script.js"></script>
+<script src="../script.js"></script>
 </body>
 </html>

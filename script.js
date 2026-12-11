@@ -4,8 +4,14 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  if (typeof window.replaceBrandIcons === 'function') {
+    window.replaceBrandIcons(document);
+  }
   if (window.lucide && typeof window.lucide.createIcons === 'function') {
     window.lucide.createIcons();
+  }
+  if (typeof window.replaceBrandIcons === 'function') {
+    window.replaceBrandIcons(document);
   }
 
   // Theme Toggle (synced with index.html via localStorage 'theme')
@@ -30,6 +36,9 @@
       menuBtn.innerHTML = open
         ? '<i data-lucide="x" style="width:26px;height:26px"></i>'
         : '<i data-lucide="menu" style="width:26px;height:26px"></i>';
+      if (typeof window.replaceBrandIcons === 'function') {
+        window.replaceBrandIcons(menuBtn);
+      }
       if (window.lucide && typeof window.lucide.createIcons === 'function') {
         window.lucide.createIcons();
       }

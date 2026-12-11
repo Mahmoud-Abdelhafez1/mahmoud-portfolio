@@ -10,9 +10,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304100F'/%3E%3Cpath d='M20 42 L20 28 M32 42 L32 20 M44 42 L44 32' stroke='%2334D3C8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%237DF3E8'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://unpkg.com" />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
 <script>
   if (localStorage.getItem('theme') === 'light') {
     document.documentElement.classList.remove('dark');
@@ -314,7 +314,7 @@
       <article class="reveal glass rounded-2xl p-6 sm:p-8">
         <h2 class="font-display text-xl font-bold text-slate-900 dark:text-white">Key Analytical Findings</h2>
         <ul class="mt-4 space-y-2.5">
-          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="trending-up" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>No-discount orders generated +$321K in profit and Low (0–20%) discounts added +$101K, whereas High (&gt;20%) discounts caused -$135K in net losses.</span></li>
+          <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="trending-up" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>No-discount orders generated a 31.31% profit margin (+$321K) and Low (0–20%) discounts added +$101K, whereas High (&gt;20%) discounts across 456 orders caused -$40,793.46 in net losses (−135.26% margin).</span></li>
           <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="trending-up" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Technology leads revenue ($836.2K) and Copiers generate the highest sub-category profit (+$55.6K), while Tables (-$17.7K) and Supplies (-$1.2K) operate at a loss.</span></li>
           <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="trending-up" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Overall return rate is 5.91% ($180.50K lost sales), heavily concentrated in the West region (11.73% return rate vs. 2.92%–3.32% elsewhere).</span></li>
           <li class="flex items-start gap-2.5 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/85"><i data-lucide="trending-up" class="mt-0.5 shrink-0 text-tealx dark:text-tealx-glow" style="width:16px;height:16px"></i><span>Consumer accounts represent 50.56% ($1.2M) of sales, with customers averaging $458.61 per order and 6.32 orders overall.</span></li>
@@ -334,13 +334,13 @@
 
   <section class="border-t border-slate-200/50 py-12 dark:border-tealx-soft/10" aria-label="More case studies">
     <div class="mx-auto grid max-w-7xl grid-cols-1 gap-4 px-6 sm:grid-cols-2 lg:px-10">
-      <a href="tableau-country-comparison.html" data-cursor-hover class="glass glass-hover flex flex-col rounded-2xl p-6">
+      <a href="glossy-for-her.html" data-cursor-hover class="glass glass-hover flex flex-col rounded-2xl p-6">
         <span class="font-mono text-xs uppercase tracking-wider text-tealx dark:text-tealx-soft">&larr; Previous Project</span>
-        <strong class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">Global Country Comparison — Tableau</strong>
+        <strong class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">Glossy For Her — Retail BI Capstone (DEPI)</strong>
       </a>
-      <a href="bunn-brew-analytics.html" data-cursor-hover class="glass glass-hover flex flex-col rounded-2xl p-6 sm:text-right">
+      <a href="nyc-taxi-analysis.html" data-cursor-hover class="glass glass-hover flex flex-col rounded-2xl p-6 sm:text-right">
         <span class="font-mono text-xs uppercase tracking-wider text-tealx dark:text-tealx-soft">Next Project &rarr;</span>
-        <strong class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">Bunn &amp; Brew E-Commerce End-to-End Analytics</strong>
+        <strong class="mt-2 font-display text-lg font-bold text-slate-900 dark:text-white">NYC Yellow Taxi Trip Analysis</strong>
       </a>
     </div>
   </section>
@@ -381,15 +381,17 @@
     <div>
       <p class="section-eyebrow mb-4 text-slate-400">Connect</p>
       <div class="flex gap-3">
-        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="linkedin" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
-        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="github" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
-        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com" aria-label="Email" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="mail" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="glass glass-hover inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-90"><i data-lucide="linkedin" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass glass-hover inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-90"><i data-lucide="github" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com" aria-label="Email" class="glass glass-hover inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-90"><i data-lucide="mail" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
       </div>
     </div>
   </div>
   <div class="border-t border-slate-200/50 py-6 text-center font-body text-xs text-slate-500 dark:border-tealx-soft/10 dark:text-paper-dim/50">&copy; <span id="year">2026</span> Mahmoud Mohamed Abdelhafez.</div>
 </footer>
 
-<script src="../script.js"></script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../assets/brand-icons.js" defer></script>
+<script src="../script.js" defer></script>
 </body>
 </html>

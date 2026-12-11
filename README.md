@@ -8,9 +8,9 @@ Personal portfolio website for **Mahmoud Mohamed Abdelhafez** — Aspiring Data 
 
 ## Featured Case Studies
 
-1. **[Power BI Superstore Sales & Profit Dashboard](https://github.com/Mahmoud-Abdelhafez1/power-bi-superstore-sales-dashboard)** — 6-page Star Schema Power BI report with DAX dynamic metric switching (`$2.30M` sales, `12.47%` profit margin, discount band & regional return diagnostics).
-2. **[Bunn & Brew E-Commerce Analytics](https://github.com/Mahmoud-Abdelhafez1/bunn-brew-ecommerce-analytics)** — 9-step Python cleaning pipeline (`4,000` raw → `3,870` validated orders), SQL Server schema (`BunnBrewDB`), and 3 executive dashboards (`EGP 12.03M` gross revenue).
-3. **[NYC Yellow Taxi / Uber Trip Analysis](https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis)** — Geospatial & fare validation across `100,000` records (`98,315` clean trips, `$1.60M` revenue, distance–fare correlation `r = 0.89`).
+1. **[Glossy For Her — Retail BI Capstone (DEPI)](https://github.com/Mahmoud-Abdelhafez1/glossy-for-her-sql-tableau-bi)** — SQL Server Star Schema, 13 T-SQL analytical scripts, semantic BI views, and a 4-page Tableau workbook (`5,481` retail invoices, `901,987 EGP` net sales, `21.35%` margin).
+2. **[Power BI Superstore Sales & Profit Dashboard](https://github.com/Mahmoud-Abdelhafez1/power-bi-superstore-sales-dashboard)** — 6-page Star Schema Power BI report with DAX dynamic metric switching (`$2.30M` sales, `12.47%` profit margin, discount band & regional return diagnostics).
+3. **[NYC Yellow Taxi / Uber Trip Analysis](https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis)** — Geospatial & fare validation across `100,000` records (`98,315` clean trips, `$1.60M` revenue, distance–fare `r = 0.95`, duration–fare `r = 0.85`).
 4. **[Superstore Sales Analysis (Python EDA)](https://github.com/Mahmoud-Abdelhafez1/superstore-sales-analysis)** — Exploratory analysis across `9,994` retail records (`$2,297,200.86` sales, `$286,397.02` profit, category & discount analysis).
 5. **[Central Superstore SQL Server Analytics](https://github.com/Mahmoud-Abdelhafez1/sql-server-superstore-analytics)** — 5-dimension SQL Server Star Schema, T-SQL analytical queries, and `pyodbc`/Matplotlib executive dashboard (`1,175` orders, `$501,239.75` sales).
 6. **[Global Country Comparison — Power BI](https://github.com/Mahmoud-Abdelhafez1/power-bi-global-country-analysis)** — 6-page Power BI semantic model (`229` countries, `25+` DAX measures across GDP, health, energy, and trade).
@@ -34,8 +34,8 @@ mahmoud-portfolio/
 │   ├── profile.jpg             # Profile portrait
 │   └── projects/               # Verified project dashboard & chart screenshots
 └── projects/                   # Dedicated case-study pages for each project
+    ├── glossy-for-her.html
     ├── power-bi-superstore.html
-    ├── bunn-brew-analytics.html
     ├── nyc-taxi-analysis.html
     ├── superstore-python-eda.html
     ├── sql-server-superstore.html

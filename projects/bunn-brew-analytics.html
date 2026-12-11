@@ -10,9 +10,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304100F'/%3E%3Cpath d='M20 42 L20 28 M32 42 L32 20 M44 42 L44 32' stroke='%2334D3C8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%237DF3E8'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://unpkg.com" />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
 <script>
   if (localStorage.getItem('theme') === 'light') {
     document.documentElement.classList.remove('dark');
@@ -382,15 +382,17 @@
     <div>
       <p class="section-eyebrow mb-4 text-slate-400">Connect</p>
       <div class="flex gap-3">
-        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="linkedin" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
-        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="github" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
-        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com" aria-label="Email" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="mail" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="glass glass-hover inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-90"><i data-lucide="linkedin" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass glass-hover inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-90"><i data-lucide="github" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com" aria-label="Email" class="glass glass-hover inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-90"><i data-lucide="mail" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
       </div>
     </div>
   </div>
   <div class="border-t border-slate-200/50 py-6 text-center font-body text-xs text-slate-500 dark:border-tealx-soft/10 dark:text-paper-dim/50">&copy; <span id="year">2026</span> Mahmoud Mohamed Abdelhafez.</div>
 </footer>
 
-<script src="../script.js"></script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="../assets/brand-icons.js" defer></script>
+<script src="../script.js" defer></script>
 </body>
 </html>

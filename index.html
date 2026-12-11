@@ -18,9 +18,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304100F'/%3E%3Cpath d='M20 42 L20 28 M32 42 L32 20 M44 42 L44 32' stroke='%2334D3C8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%237DF3E8'/%3E%3C/svg%3E" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="preconnect" href="https://unpkg.com" />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <script src="https://cdn.tailwindcss.com"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
 <script>
   if (localStorage.getItem('theme') === 'light') {
     document.documentElement.classList.remove('dark');
@@ -462,12 +462,13 @@
         <div class="absolute -inset-6 rounded-[2rem] bg-tealx/10 blur-3xl dark:bg-tealx-glow/10"></div>
         <div class="glass relative aspect-[4/5] overflow-hidden rounded-[2rem]">
           <img src="assets/profile.jpg" alt="Mahmoud Mohamed Abdelhafez, Data Analyst"
+            width="640" height="640"
             loading="eager" fetchpriority="high" decoding="async"
             class="h-full w-full object-cover object-top" />
         </div>
 
         <div class="absolute -left-8 top-8 hidden animate-floatY sm:block" data-kpi data-value="7" data-suffix="" data-label="Projects"></div>
-        <div class="absolute -right-6 top-24 hidden animate-floatY sm:block" data-kpi data-value="4" data-suffix="" data-label="Certificates" style="animation-delay:.5s"></div>
+        <div class="absolute -right-6 top-24 hidden animate-floatY sm:block" data-kpi data-value="5" data-suffix="" data-label="Certificates" style="animation-delay:.5s"></div>
         <div class="absolute -left-6 bottom-8 hidden animate-floatY sm:block" data-kpi data-value="100000" data-suffix="+" data-label="Rows audited" style="animation-delay:.3s"></div>
         <div class="absolute -right-8 bottom-24 hidden animate-floatY sm:block" data-kpi data-value="3" data-suffix="" data-label="BI platforms" style="animation-delay:.8s"></div>
       </div>
@@ -631,9 +632,9 @@
     <div>
       <p class="section-eyebrow mb-4 text-slate-400">Connect</p>
       <div class="flex gap-3">
-        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="linkedin" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
-        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="github" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
-        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com" aria-label="Email" class="glass glass-hover rounded-full p-3 active:scale-90"><i data-lucide="mail" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="https://www.linkedin.com/in/mahmoud-mohamed-abdelhafez" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="glass glass-hover inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-90"><i data-lucide="linkedin" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="https://github.com/Mahmoud-Abdelhafez1" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="glass glass-hover inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-90"><i data-lucide="github" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
+        <a href="mailto:mahmoud.m.abdelhafez0@gmail.com" aria-label="Email" class="glass glass-hover inline-flex h-11 w-11 items-center justify-center rounded-full active:scale-90"><i data-lucide="mail" class="text-tealx dark:text-tealx-glow" style="width:18px;height:18px"></i></a>
       </div>
     </div>
   </div>
@@ -676,7 +677,7 @@ const SKILLS = [
 ];
 
 const EXPERIENCE = [
-  { role:'Data Analytics Trainee', org:'Digital Egypt Pioneers Initiative (DEPI)', period:'Data Analytics track', current:true,
+  { role:'Data Analytics Trainee', org:'Digital Egypt Pioneers Initiative (DEPI)', period:'Jul 2026 – Dec 2026', current:true,
     points:[
       'Applied data cleaning and exploratory analysis in Python and Pandas on messy real-world datasets.',
       'Modelled relational star schemas in SQL Server and wrote analytical T-SQL with CTEs and window functions.',
@@ -690,22 +691,23 @@ const EXPERIENCE = [
 ];
 
 const PROJECTS = [
-  { id:'bunn-brew', title:'Bunn & Brew — E-Commerce Analytics', image:'assets/projects/bunn-brew/dashboard_1_financial_commercial.png',
-    description:'Orders for an Egyptian specialty coffee shop were logged by hand across Instagram DMs, WhatsApp and web checkout — mixed Arabic and English, Arabic-Indic numerals, three date formats, duplicate references. I turned 4,000 raw rows into 3,870 validated orders, modelled them in SQL Server, and built three executive dashboards.',
-    tools:['Python','Pandas','SQL Server','Matplotlib'],
-    stats:[['EGP 12.03M','Gross revenue'],['80.5%','Delivered'],['3.95 / 5','CSAT'],['3,870','Clean orders']],
-    case:'projects/bunn-brew-analytics.html', repo:'https://github.com/Mahmoud-Abdelhafez1/bunn-brew-ecommerce-analytics' },
+  { id:'glossy-for-her', title:'Glossy For Her — Retail BI Capstone (DEPI)', image:'assets/projects/glossy-for-her/01_executive_overview.png',
+    description:'DEPI graduation project (team of 5): audited 5,481 retail POS invoices across 1,424 catalogue SKUs after excluding 62.5K EGP of internal non-retail movements. Built a SQL Server star schema, 13 T-SQL analytical scripts, BI views, and a 4-page Tableau workbook tracing a 74.8% monthly sales drop to traffic rather than price.',
+    tools:['SQL Server','T-SQL','Tableau','Python'],
+    stats:[['65.2%','Drop in daily invoices'],['74.8%','Drop in monthly net sales'],['97.9% → 62.9%','Stock availability'],['5,481','Retail invoices']],
+    case:'projects/glossy-for-her.html', repo:'https://github.com/Mahmoud-Abdelhafez1/glossy-for-her-sql-tableau-bi',
+    tableau:'https://public.tableau.com/app/profile/mahmoud.mohamed1313/viz/Glossy_For_her/P1_Executive' },
 
   { id:'powerbi-superstore', title:'Superstore — Where are discounts losing money?', image:'assets/projects/power-bi-superstore/01_executive_overview.png',
     description:'A six-page Power BI report over a star schema with 5,009 orders and 793 customers, using dynamic metric switching, prior-year comparison and order-level drill-through. The question was not "what are the sales?" but "which slice of revenue is destroying margin?"',
     tools:['Power BI','DAX','Power Query','Star Schema'],
-    stats:[['$2.30M','Sales'],['12.47%','Margin'],['5.91%','Returns'],['−$135K','>20% discount band']],
+    stats:[['$2.30M','Sales'],['12.47%','Margin'],['5.91%','Returns'],['−$40.8K','Loss on >20% discount orders']],
     case:'projects/power-bi-superstore.html', repo:'https://github.com/Mahmoud-Abdelhafez1/power-bi-superstore-sales-dashboard' },
 
   { id:'nyc-taxi', title:'NYC Yellow Taxi — auditing 100,000 trips', image:'assets/projects/nyc-taxi/trips_by_hour_and_distance_fare.png',
-    description:'Before any chart, I had to decide what counted as a real trip: negative fares, zero passengers, impossible speeds and GPS coordinates outside New York were removed and documented, leaving 98,315 usable records.',
+    description:'Before any chart, I had to decide what counted as a real trip: negative fares, zero passengers, impossible speeds and GPS coordinates outside New York were removed and documented, leaving 98,315 usable records. Distance explained fares strongly (r = 0.95) and duration slightly less (r = 0.85).',
     tools:['Python','Pandas','NumPy','Seaborn'],
-    stats:[['98,315','Clean trips'],['$13.18','Avg fare'],['r = 0.89','Distance vs fare'],['66.7%','Card payments']],
+    stats:[['98,315','Clean trips'],['$13.18','Avg fare'],['r = 0.95','Distance vs fare'],['r = 0.85','Duration vs fare']],
     case:'projects/nyc-taxi-analysis.html', repo:'https://github.com/Mahmoud-Abdelhafez1/nyc-taxi-uber-trip-analysis' },
 
   { id:'sql-superstore', title:'Central Superstore — SQL Server star schema', image:'assets/projects/sql-server-superstore/dashboard_overview.png',
@@ -730,7 +732,8 @@ const PROJECTS = [
     description:'The same global socioeconomic dataset rebuilt as a Tableau workbook: three coordinated dashboards plus a Global Development Story, using calculated fields and story points.',
     tools:['Tableau Desktop','Tableau Public','Calculated Fields','Story Points'],
     stats:[['3','Dashboards'],['21 yrs','Longevity gap'],['69 / 222','Trade surplus'],['Live','On Tableau Public']],
-    case:'projects/tableau-country-comparison.html', repo:'https://github.com/Mahmoud-Abdelhafez1/tableau-global-country-analysis' },
+    case:'projects/tableau-country-comparison.html', repo:'https://github.com/Mahmoud-Abdelhafez1/tableau-global-country-analysis',
+    tableau:'https://public.tableau.com/views/Mini_Project_17928596175180/Map-GDPperCapita?:language=en-US&:display_count=n&:origin=viz_share_link' },
 ];
 
 const CERTS = [
@@ -742,6 +745,8 @@ const CERTS = [
     verify:'', id:'#50,429,711 / #50,402,544' },
   { title:'Oracle AI for You & InnovEgypt', org:'Oracle University · ITIDA / TIEC', date:'2026',
     verify:'', id:'InnovEgypt C0595S26T1095' },
+  { title:'Looker Learning Path (7 badges)', org:'Google Cloud Skills Boost', date:'Aug – Sep 2026',
+    verify:'', id:'Looker, LookML & Looker Studio' },
 ];
 
 const PIPELINE = [
@@ -764,6 +769,11 @@ const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const el = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstElementChild; };
+function refreshIcons(root = document){
+  if (typeof window.replaceBrandIcons === 'function') window.replaceBrandIcons(root);
+  if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
+  if (typeof window.replaceBrandIcons === 'function') window.replaceBrandIcons(root);
+}
 
 /* ------------------------------------------------------------------
    3. RENDER
@@ -831,7 +841,7 @@ function renderProjects(){
               View details <i data-lucide="arrow-up-right" style="width:16px;height:16px"></i>
             </button>
             <a href="${p.repo}" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository"
-               class="text-slate-400 transition-colors hover:text-tealx dark:text-paper-dim/50 dark:hover:text-tealx-glow">
+               class="inline-flex h-9 w-9 items-center justify-center rounded-full text-slate-400 transition-colors hover:bg-tealx/10 hover:text-tealx dark:text-paper-dim/50 dark:hover:bg-tealx-soft/10 dark:hover:text-tealx-glow">
               <i data-lucide="github" style="width:18px;height:18px"></i>
             </a>
           </div>
@@ -900,7 +910,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderProjects();
   renderCerts();
   renderPipeline();
-  lucide.createIcons();
+  refreshIcons();
 
   /* ---------- reveal ---------- */
   const io = new IntersectionObserver((entries) => {
@@ -938,7 +948,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const phrases = [
     'I clean messy data and turn it into decisions.',
     'SQL Server · Python · Power BI.',
-    'From 4,000 raw orders to 3,870 validated rows.',
+    'From 100,000 raw trips to 98,315 validated rows.',
     'Ask a business question. Answer it with data.'
   ];
   let pi = 0, ci = 0, deleting = false;
@@ -991,7 +1001,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileMenu.style.maxHeight = '0px';
     menuBtn.setAttribute('aria-expanded', 'false');
     menuBtn.innerHTML = '<i data-lucide="menu" style="width:26px;height:26px"></i>';
-    lucide.createIcons();
+    refreshIcons();
   };
   menuBtn.addEventListener('click', () => {
     menuOpen = !menuOpen;
@@ -1000,7 +1010,7 @@ document.addEventListener('DOMContentLoaded', () => {
     menuBtn.innerHTML = menuOpen
       ? '<i data-lucide="x" style="width:26px;height:26px"></i>'
       : '<i data-lucide="menu" style="width:26px;height:26px"></i>';
-    lucide.createIcons();
+    refreshIcons();
   });
 
   /* ---------- active nav ---------- */
@@ -1045,11 +1055,14 @@ document.addEventListener('DOMContentLoaded', () => {
         <a href="${p.case}" class="flex items-center gap-2 rounded-full bg-tealx px-6 py-3 font-body text-sm font-semibold text-white shadow-md transition-transform hover:scale-105 active:scale-95 dark:bg-tealx-dark dark:text-ink-950">
           Read full case study <i data-lucide="arrow-right" style="width:15px;height:15px"></i>
         </a>
+        ${p.tableau ? `<a href="${p.tableau}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-full border border-tealx/30 px-6 py-3 font-body text-sm font-semibold text-tealx transition-all hover:border-tealx hover:bg-tealx/5 dark:border-tealx-soft/40 dark:text-tealx-glow">
+          <i data-lucide="external-link" style="width:15px;height:15px"></i> View on Tableau Public
+        </a>` : ''}
         <a href="${p.repo}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 rounded-full border border-slate-300 px-6 py-3 font-body text-sm font-semibold text-slate-700 transition-all hover:border-tealx hover:text-tealx dark:border-white/15 dark:text-white">
           <i data-lucide="github" style="width:15px;height:15px"></i> Repository
         </a>
       </div>`;
-    lucide.createIcons();
+    refreshIcons(pModal);
     pModal.classList.remove('hidden'); pModal.classList.add('flex');
     document.body.style.overflow = 'hidden';
   });
@@ -1122,7 +1135,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { skipIntro(); return; }
 
     document.body.style.overflow = 'hidden';
-    lucide.createIcons();
+    refreshIcons();
     const t0 = performance.now();
 
     // التوقيت محسوب من بداية المقدمة، مش من نهاية كل حركة.
@@ -1242,5 +1255,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 </script>
+<script src="https://unpkg.com/lucide@latest" defer></script>
+<script src="assets/brand-icons.js" defer></script>
 </body>
 </html>

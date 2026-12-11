@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>404 — Page Not Found | Mahmoud Mohamed Abdelhafez</title>
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#04100F" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304100F'/%3E%3Cpath d='M20 42 L20 28 M32 42 L32 20 M44 42 L44 32' stroke='%2334D3C8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='14' r='4' fill='%237DF3E8'/%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  if (localStorage.getItem('theme') === 'light') {
+    document.documentElement.classList.remove('dark');
+  } else {
+    document.documentElement.classList.add('dark');
+  }
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        colors: {
+          ink: { 950:'#04100F', 900:'#061917', 800:'#08211F', 700:'#0B2B28', 600:'#103A36' },
+          tealx: { glow:'#7DF3E8', DEFAULT:'#0d9488', dark:'#34D3C8', soft:'#5EEAD4' },
+          paper: { DEFAULT:'#FFFFFF', dim:'#D6E4E2' },
+        },
+        fontFamily: {
+          display: ['"Manrope"','sans-serif'],
+          body: ['"Inter"','sans-serif'],
+          mono: ['"IBM Plex Mono"','monospace'],
+        },
+        boxShadow: {
+          glow: '0 0 40px -10px rgba(125,243,232,0.35)',
+        },
+      },
+    },
+  };
+</script>
+<style>
+  .glass{background:rgba(255,255,255,.62);border:1px solid rgba(13,148,136,.12);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .dark .glass{background:rgba(11,43,40,.55);border:1px solid rgba(125,243,232,.12)}
+  .grid-bg{background-image:linear-gradient(rgba(13,148,136,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(13,148,136,.055) 1px,transparent 1px);background-size:44px 44px}
+  .dark .grid-bg{background-image:linear-gradient(rgba(125,243,232,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(125,243,232,.05) 1px,transparent 1px)}
+</style>
+</head>
+<body class="relative flex min-h-screen items-center justify-center bg-[#F1F7F6] px-6 text-[#071816] antialiased dark:bg-ink-900 dark:text-white">
+  <div class="pointer-events-none fixed inset-0 grid-bg opacity-60" aria-hidden="true"></div>
+  <main class="glass relative max-w-md rounded-3xl p-8 text-center shadow-xl sm:p-10">
+    <p class="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-tealx dark:text-tealx-glow">Error 404</p>
+    <h1 class="mt-3 font-display text-3xl font-extrabold text-slate-900 dark:text-white">الصفحة مش موجودة</h1>
+    <p class="mt-3 font-body text-sm leading-relaxed text-slate-600 dark:text-paper-dim/80">
+      The page you are looking for does not exist or has been moved.
+    </p>
+    <a href="/mahmoud-portfolio/"
+      class="mt-7 inline-flex items-center justify-center rounded-full bg-tealx px-6 py-3 font-body text-sm font-semibold text-white shadow-md transition-transform hover:scale-105 active:scale-95 dark:bg-tealx-dark dark:text-ink-950 dark:shadow-glow">
+      Back to Home
+    </a>
+  </main>
+</body>
+</html>
